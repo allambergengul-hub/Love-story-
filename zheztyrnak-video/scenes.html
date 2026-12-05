@@ -269,9 +269,11 @@ const SUB={
  4:'Her name is <b>Zheztyrnak</b>. In Kazakh, it means simply:<br><b>copper claw.</b>',
  5:'A young woman — so beautiful<br>that men forget to be afraid.'
 };
-const q=new URLSearchParams(location.search);const n=+(q.get('s')||1);
+window.addEventListener('load',()=>{
+window.q=new URLSearchParams(location.search);const n=+(q.get('s')||1);
 const vb=(q.get('vb')||`0,0,${W},${H}`).split(',').join(' ');
 document.getElementById('art').innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${DEFS}</defs><svg x="0" y="0" width="${W}" height="${H}" viewBox="${vb}" preserveAspectRatio="xMidYMid slice">${S[n]()}</svg>${grainVig}</svg>`;
 document.getElementById('sub').innerHTML=q.has('nosub')?'':(SUB[n]||'');
 document.fonts.ready.then(()=>document.body.dataset.ready=1);
-</script></body></html>
+});
+</script><script src="scenes2.js"></script></body></html>

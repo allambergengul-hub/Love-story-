@@ -1,3 +1,8 @@
 zheztyrnak-video/seq/
 zheztyrnak-video/base/
 zheztyrnak-video/audio/mix.wav
+zheztyrnak-video/full/base/
+zheztyrnak-video/full/segs/
+zheztyrnak-video/full/*.wav
+zheztyrnak-video/full/tts/
+zheztyrnak-video/full/*.log
