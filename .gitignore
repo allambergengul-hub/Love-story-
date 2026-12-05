@@ -7,3 +7,9 @@ zheztyrnak-video/full/*.wav
 zheztyrnak-video/full/tts/
 zheztyrnak-video/full/*.log
 zheztyrnak-video/Zheztyrnak_full_episode.mp4
+albasty-video/full/base/
+albasty-video/full/segs/
+albasty-video/full/*.wav
+albasty-video/full/*.log
+albasty-video/full/__pycache__/
+albasty-video/*.mp4
