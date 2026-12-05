@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:700;src:url(fonts/Montserrat-700.ttf)}
+@font-face{font-family:Cinzel;font-weight:800;src:url(fonts/Cinzel-800.ttf)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#050308}
+#face{position:absolute;right:-170px;top:-40px;width:1420px;height:800px;background:url(thumb_face.png) center/cover;
+ filter:contrast(1.25) saturate(1.3) brightness(1.08)}
+#red{position:absolute;inset:0;background:
+ radial-gradient(circle 360px at 905px 330px,rgba(255,90,20,.0),rgba(0,0,0,0) 60%),
+ linear-gradient(90deg,#07040a 0%,#07040a 30%,rgba(7,4,10,.75) 42%,rgba(7,4,10,0) 58%),
+ radial-gradient(ellipse 700px 500px at 900px 760px,rgba(255,80,10,.45),transparent 70%)}
+#eyes{position:absolute;inset:0;mix-blend-mode:screen}
+#txt{position:absolute;left:46px;top:70px;width:560px;font-family:Mont;font-weight:700;line-height:.95;text-transform:uppercase}
+.a{font-size:96px;color:#fff;text-shadow:0 6px 0 #000,0 0 24px #000}
+.b{font-size:132px;color:#ff7a1f;text-shadow:0 6px 0 #3a0f00,0 0 40px rgba(255,90,0,.6)}
+.tag{margin-top:22px;display:inline-block;background:#d8231a;color:#fff;font-size:34px;padding:8px 18px 6px;letter-spacing:2px;transform:rotate(-2deg);box-shadow:0 6px 0 #000}
+#claw{position:absolute;inset:0}
+</style></head><body>
+<div id="face"></div><div id="red"></div>
+<svg id="eyes" width="1280" height="720"><defs><radialGradient id="eg"><stop offset="0" stop-color="#ffb347" stop-opacity=".95"/><stop offset=".3" stop-color="#ff5a00" stop-opacity=".55"/><stop offset="1" stop-color="#ff2000" stop-opacity="0"/></radialGradient></defs>
+<circle id="e1" cx="0" cy="0" r="60" fill="url(#eg)"/><circle id="e2" cx="0" cy="0" r="60" fill="url(#eg)"/></svg>
+<svg id="claw" width="1280" height="720"><defs>
+<linearGradient id="cu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0b0"/><stop offset=".5" stop-color="#ff8a3a"/><stop offset="1" stop-color="#8a2a08"/></linearGradient>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<g filter="url(#gl)" id="cl"></g></svg>
+<div id="txt"><div class="a">Don't</div><div class="a">answer</div><div class="b">her</div><div class="tag">Kazakh legend</div></div>
+<script>
+let g='';for(let k=0;k<4;k++){const x0=930+k*52,y0=380+k*10,x1=x0+170,y1=y0+330,w=18;
+const mx=x0+(x1-x0)*.35,my=y0+(y1-y0)*.35,L=Math.hypot(x1-x0,y1-y0),nx=-(y1-y0)/L,ny=(x1-x0)/L;
+g+=`<path d="M${x0} ${y0} Q${mx+nx*w} ${my+ny*w} ${x1} ${y1} Q${mx-nx*w*.4} ${my-ny*w*.4} ${x0} ${y0}Z" fill="url(#cu)"/>`}
+document.getElementById('cl').innerHTML=g;
+const q=new URLSearchParams(location.search);if(q.has('ex')){const [a,b,c,d]=q.get('ex').split(',');
+e1.setAttribute('cx',a);e1.setAttribute('cy',b);e2.setAttribute('cx',c);e2.setAttribute('cy',d);}
+</script></body></html>
