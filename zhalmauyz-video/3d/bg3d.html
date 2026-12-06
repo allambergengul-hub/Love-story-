@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+canvas{position:absolute;left:0;top:0}#ov{position:absolute;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body><svg id="ov" width="1920" height="1080"></svg>
+<script type="module">
+import * as THREE from 'three';
+const W=1920,H=1080;
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+R.setSize(W,H);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;R.outputColorSpace=THREE.SRGBColorSpace;
+document.body.insertBefore(R.domElement,document.getElementById('ov'));
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1224);scene.fog=new THREE.FogExp2(0x101a30,0.045);
+const cam=new THREE.PerspectiveCamera(38,W/H,0.1,400);
+
+// noise
+function hash(x,y){const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)}
+function vnoise(x,y){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf);
+ return (hash(xi,yi)*(1-u)+hash(xi+1,yi)*u)*(1-v)+(hash(xi,yi+1)*(1-u)+hash(xi+1,yi+1)*u)*v}
+function fbm(x,y){let a=0,f=1,s=.5;for(let i=0;i<5;i++){a+=vnoise(x*f,y*f)*s;f*=2;s*=.5}return a}
+
+// snow ground with drifts
+const g=new THREE.PlaneGeometry(220,220,260,260);g.rotateX(-Math.PI/2);
+const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);const d=Math.hypot(x,z);
+ let h=fbm(x*.08,z*.08)*1.6+fbm(x*.5,z*.5)*.18-0.9;if(d<9)h*=Math.max(0,(d-5)/4);if(z<-40)h+=(-40-z)*.08*fbm(x*.02,1);p.setY(i,h)}
+g.computeVertexNormals();
+const snowMat=new THREE.MeshStandardMaterial({color:0xdfe6f4,roughness:.92,metalness:0});
+const ground=new THREE.Mesh(g,snowMat);ground.receiveShadow=true;scene.add(ground);
+
+// yurt
+const yurt=new THREE.Group();scene.add(yurt);
+const felt=new THREE.MeshStandardMaterial({color:0xa8a4ac,roughness:1});
+const wall=new THREE.Mesh(new THREE.CylinderGeometry(4,4,1.9,96,1,true,0.14,Math.PI*2-0.28),felt);wall.position.y=.95;wall.castShadow=wall.receiveShadow=true;yurt.add(wall);
+const pts=[];for(let i=0;i<=24;i++){const t=i/24;pts.push(new THREE.Vector2(4*(1-t)*(1+.08*Math.sin(t*Math.PI))+0.35*t,1.9+2.0*Math.sin(t*Math.PI/2)*(1-t*.08)))}
+const dome=new THREE.Mesh(new THREE.LatheGeometry(pts,64),new THREE.MeshStandardMaterial({color:0xb4b0ba,roughness:1,side:THREE.DoubleSide}));dome.castShadow=dome.receiveShadow=true;yurt.add(dome);
+const snowcap=new THREE.Mesh(new THREE.LatheGeometry(pts.slice(10).map(v=>new THREE.Vector2(v.x+.03,v.y+.04)),64),new THREE.MeshStandardMaterial({color:0xeef2fa,roughness:.9}));yurt.add(snowcap);
+for(const [y,c] of [[1.55,0xa02a1e],[1.1,0x2a2420],[.45,0x2a2420]]){const b=new THREE.Mesh(new THREE.TorusGeometry(4.02,.05,8,96),new THREE.MeshStandardMaterial({color:c,roughness:.8}));b.rotation.x=Math.PI/2;b.position.y=y;yurt.add(b)}
+const shan=new THREE.Mesh(new THREE.CylinderGeometry(.45,.45,.15,24),new THREE.MeshStandardMaterial({color:0x2a2018}));shan.position.y=3.95;yurt.add(shan);
+const inside=new THREE.PointLight(0xff8a30,25,8,1.2);inside.position.set(0,1.0,1.0);scene.add(inside);
+const back=new THREE.Mesh(new THREE.PlaneGeometry(6,1.8),new THREE.MeshStandardMaterial({color:0x000000,emissive:0xff9a40,emissiveIntensity:1.6}));back.position.set(0,.9,-2);yurt.add(back);
+// door opening (emissive) and frame
+const doorMat=new THREE.MeshStandardMaterial({color:0x000000,emissive:0xffa040,emissiveIntensity:2.2,transparent:true,opacity:.0});
+const door=new THREE.Mesh(new THREE.PlaneGeometry(1.0,1.55),doorMat);door.position.set(0,.78,1.2);yurt.add(door);
+const frameMat=new THREE.MeshStandardMaterial({color:0x3a2414,roughness:.8});
+for(const [w,h,x,y] of [[.12,1.75,-.56,.87],[.12,1.75,.56,.87],[1.24,.12,0,1.68]]){const f=new THREE.Mesh(new THREE.BoxGeometry(w,h,.12),frameMat);f.position.set(x,y,4.06);f.castShadow=true;yurt.add(f)}
+// smoke from the top
+// warm light spilling out of the door + the seven-headed shadow caster
+const doorLight=new THREE.SpotLight(0xff8a30,38,45,Math.PI/3,.55,1.0);doorLight.position.set(0,1.5,1.9);doorLight.target.position.set(0,0,10);
+doorLight.castShadow=true;doorLight.shadow.mapSize.set(2048,2048);doorLight.shadow.bias=-.0004;doorLight.shadow.radius=4;scene.add(doorLight,doorLight.target);
+const ghost=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
+const crone=new THREE.Group();crone.position.set(0,0,3.3);crone.scale.setScalar(.66);scene.add(crone);
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.16,.28,1.0,16),ghost);body.position.y=.5;crone.add(body);
+const mh=new THREE.Mesh(new THREE.SphereGeometry(.15,16,12),ghost);mh.position.y=1.12;crone.add(mh);
+for(let k=-3;k<=3;k++){if(!k)continue;const a=k*.30;const neck=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.75,8),ghost);
+ neck.position.set(Math.sin(a)*.32,1.12+Math.cos(a)*.3,0);neck.rotation.z=-a;crone.add(neck);
+ const hd=new THREE.Mesh(new THREE.SphereGeometry(.15,14,10),ghost);hd.scale.set(1,1.2,1);hd.position.set(Math.sin(a)*.66,1.12+Math.cos(a)*.62,0);crone.add(hd)}
+crone.traverse(o=>{if(o.isMesh)o.castShadow=true});
+// moonlight + ambient
+const moon=new THREE.DirectionalLight(0x9ab4f0,1.1);moon.position.set(-30,40,-20);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);
+Object.assign(moon.shadow.camera,{left:-20,right:20,top:20,bottom:-20});scene.add(moon);
+scene.add(new THREE.HemisphereLight(0x4a5a90,0x0a0c14,.8));
+// glow sprite at the door
+function glowTex(c){const cv=document.createElement('canvas');cv.width=cv.height=256;const x=cv.getContext('2d');const gr=x.createRadialGradient(128,128,0,128,128,128);
+ gr.addColorStop(0,c);gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,256,256);return new THREE.CanvasTexture(cv)}
+const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,170,80,.9)'),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));glow.scale.set(5,5,1);glow.position.set(0,1,4.3);scene.add(glow);
+// distant yurt-less hills silhouettes
+const hillMat=new THREE.MeshStandardMaterial({color:0x1a2440,roughness:1});
+for(let i=0;i<8;i++){const h=new THREE.Mesh(new THREE.SphereGeometry(18+i*3,24,12,0,Math.PI*2,0,Math.PI/2),hillMat);h.scale.y=.18;h.position.set(-90+i*26,-1,-90-(i%3)*15);scene.add(h)}
+// falling snow (two layers)
+const flakeTex=glowTex('rgba(255,255,255,1)');
+function flakes(n,size,spread){const geo=new THREE.BufferGeometry();const a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=(Math.random()-.5)*spread;a[i*3+1]=Math.random()*14;a[i*3+2]=Math.random()*-spread+16}
+ geo.setAttribute('position',new THREE.BufferAttribute(a,3));const m=new THREE.Points(geo,new THREE.PointsMaterial({size,map:flakeTex,transparent:true,depthWrite:false,opacity:.85,color:0xe8eeff}));scene.add(m);return m}
+const sn1=flakes(9000,.09,60),sn2=flakes(900,.35,30);
+const base1=sn1.geometry.attributes.position.array.slice(),base2=sn2.geometry.attributes.position.array.slice();
+function stepSnow(m,base,t,sp){const a=m.geometry.attributes.position.array;for(let i=0;i<a.length;i+=3){a[i]=base[i]+t*sp*1.6+Math.sin(t+i)*.1;a[i+1]=((base[i+1]-t*sp)%14+14)%14;a[i+2]=base[i+2]}m.geometry.attributes.position.needsUpdate=true}
+
+// 2D characters overlay (flat, hand-drawn style), placed by projecting 3D points
+const ov=document.getElementById('ov');
+function proj(x,y,z){const v=new THREE.Vector3(x,y,z).project(cam);return [(v.x+1)/2*W,(1-v.y)/2*H]}
+function kids(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">
+ <g><path d="M-150 0 C-156 -120 -140 -200 -100 -232 C-80 -246 -46 -246 -30 -226 C-6 -190 -4 -100 -10 0Z" fill="#2a1c18"/>
+ <path d="M-100 -232 C-80 -246 -46 -246 -30 -226" stroke="#ffb060" stroke-width="5" fill="none"/>
+ <path d="M-118 -236 C-126 -300 -96 -330 -66 -330 C-36 -330 -8 -300 -16 -236 C-30 -220 -100 -218 -118 -236Z" fill="#2e4a7a"/>
+ <path d="M-118 -236 C-126 -300 -96 -330 -66 -330" stroke="#ffb060" stroke-width="4" fill="none" opacity=".8"/>
+ <path d="M-104 -230 C-104 -200 -110 -170 -120 -150 L-90 -160 C-86 -190 -84 -210 -84 -230Z" fill="#2e4a7a"/></g>
+ <path d="M-10 -150 C20 -150 40 -142 60 -130" stroke="#2a1c18" stroke-width="22" stroke-linecap="round" fill="none"/>
+ <g><path d="M30 0 C26 -80 34 -140 64 -160 C84 -172 110 -168 118 -146 C128 -100 128 -50 124 0Z" fill="#2c3a2c"/>
+ <path d="M64 -160 C84 -172 110 -168 118 -146" stroke="#ffb060" stroke-width="5" fill="none"/>
+ <path d="M48 -168 C40 -220 62 -250 92 -250 C122 -250 140 -222 134 -170 C120 -156 62 -154 48 -168Z" fill="#5a2a1e"/>
+ <path d="M44 -176 C34 -150 36 -120 46 -100 L58 -112 C54 -136 54 -156 58 -172Z M136 -176 C146 -150 144 -120 134 -100 L122 -112 C126 -136 126 -156 122 -172Z" fill="#c8b8a0"/>
+ <path d="M48 -196 C70 -214 114 -214 136 -196" stroke="#d8c8b0" stroke-width="12" fill="none"/>
+ <path d="M40 -60 L134 -64" stroke="#a02a1e" stroke-width="10"/></g></g>`}
+function croneSVG(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">
+ <path d="M-56 0 C-66 -60 -64 -120 -40 -160 C-30 -178 -10 -190 10 -186 C40 -180 58 -150 62 -110 C66 -60 64 -20 60 0Z" fill="#120a08"/>
+ <ellipse cx="-6" cy="-206" rx="32" ry="38" fill="#e6dcc8"/><ellipse cx="-2" cy="-200" rx="20" ry="26" fill="#5a3a2a"/>
+ <path d="M-20 -204 q6 -4 12 0 M4 -204 q6 -4 12 0" stroke="#1a0a06" stroke-width="3" fill="none"/><path d="M-12 -186 q10 6 20 0" stroke="#2a0e0a" stroke-width="3" fill="none"/>
+ <path d="M-40 -150 C-70 -120 -84 -80 -86 -40" stroke="#120a08" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M-86 -40 L-92 20" stroke="#3a2a1a" stroke-width="6"/>
+ <path d="M-56 0 C-66 -60 -64 -120 -40 -160 M62 -110 C66 -60 64 -20 60 0" stroke="#ffc070" stroke-width="4" fill="none" opacity=".85"/></g>`}
+
+window.render=(t=0)=>{
+ const d=t/6; // slow dolly in + slight crane down
+ cam.position.set(2.2-d*1.1,1.35-d*.15,16-d*3.2);cam.lookAt(0,1.5,0);
+ doorLight.intensity=38+Math.sin(t*9)*2+Math.sin(t*23)*1.5;glow.material.opacity=.85+Math.sin(t*7)*.08;
+ stepSnow(sn1,base1,t,1.1);stepSnow(sn2,base2,t,1.6);
+ R.render(scene,cam);
+ const [cx,cy]=proj(0,0,4.05),[,cy2]=proj(0,1.55,4.05);const cs=(cy-cy2)/230;
+ const [kx,ky]=proj(2.4,0,9.6),[,ky2]=proj(2.4,1.25,9.6);const ks=(ky-ky2)/330;
+ ov.innerHTML=croneSVG(cx,cy,cs*.72)+`<ellipse cx="${kx}" cy="${ky+8}" rx="${190*ks}" ry="${22*ks}" fill="#05070e" opacity=".45"/>`+kids(kx,ky+10,ks);
+};
+window.render(0);document.body.dataset.ready=1;
+</script></body></html>
