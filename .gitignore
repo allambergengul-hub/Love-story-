@@ -14,3 +14,8 @@ albasty-video/full/*.log
 albasty-video/full/__pycache__/
 albasty-video/*.mp4
 zhalmauyz-video/3d/node_modules/
+albasty-video/v3d/node_modules/
+albasty-video/v3d/out/
+albasty-video/full3d/
+albasty-video/full/segs3/
+albasty-video/full/mix3_full.wav

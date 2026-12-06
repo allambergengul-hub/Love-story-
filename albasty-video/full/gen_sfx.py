@@ -18,6 +18,11 @@ C={'hit':(4,"Deep cinematic horror impact boom with reverse whoosh, trailer hit"
 'roomnew':(20,"Quiet modern apartment at night, refrigerator hum, distant city traffic, ambience"),
 'village':(20,"Quiet Kazakh village during the day, distant sheep, chickens, soft wind, ambience"),
 'night':(20,"Village at night, crickets, distant dog, soft wind, ambience"),
+'scare':(2,"Violent horror jump scare stinger, screeching dissonant violins and a deep boom, very sudden"),
+'whisper':(8,"Creepy overlapping female whispers in a dark room, unintelligible, close to the ear, horror"),
+'flicker':(3,"Kerosene oil lamp flame sputtering and flickering, glass rattling slightly"),
+'drone':(20,"Dark horror drone, deep unsettling low hum with distant metallic scrapes, ambience"),
+'breath':(4,"Slow raspy inhuman breathing very close, wet, horror"),
 'heart':(10,"Slow heavy heartbeat, muffled, close, horror")}
 for k,(d,p) in C.items():
   if os.path.exists(f'sfx/{k}.mp3'):continue
