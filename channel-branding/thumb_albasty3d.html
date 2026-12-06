@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:700;src:url(fonts/Montserrat-700.ttf)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}
+#bg{position:absolute;inset:0;background:url(t3d_0.jpg) 30% 60%/1500px auto;filter:brightness(1.35) contrast(1.15) saturate(1.1)}
+#face{position:absolute;left:560px;top:-40px;width:760px;height:800px;background:url(scare_face.jpg) 50% 30%/1420px auto;
+ -webkit-mask-image:radial-gradient(ellipse 48% 52% at 52% 48%,#000 55%,transparent 100%);filter:contrast(1.25) brightness(1.15)}
+#red{position:absolute;inset:0;background:radial-gradient(ellipse at 78% 45%,rgba(160,0,0,.0) 30%,rgba(60,0,0,.45) 100%)}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.85) 0%,rgba(0,0,0,.55) 38%,rgba(0,0,0,0) 55%)}
+svg{position:absolute;inset:0}
+#txt{position:absolute;left:46px;top:70px;width:600px;font-family:Mont;font-weight:700;line-height:.93;text-transform:uppercase}
+.a{font-size:118px;color:#fff;text-shadow:0 6px 0 #000,0 0 26px #000}
+.b{font-size:150px;color:#f2c94c;text-shadow:0 7px 0 #3a2a00,0 0 44px rgba(240,200,60,.55)}
+.tag{margin-top:26px;display:inline-block;background:#d8231a;color:#fff;font-size:34px;padding:8px 18px 6px;letter-spacing:2px;transform:rotate(-2deg);box-shadow:0 6px 0 #000}
+</style></head><body><div id="bg"></div><div id="shade"></div><div id="face"></div><div id="red"></div>
+<svg width="1280" height="720"><defs><radialGradient id="ey"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#ffe9a0" stop-opacity=".9"/><stop offset="1" stop-color="#f2d040" stop-opacity="0"/></radialGradient></defs>
+<g id="e"></g></svg>
+<div id="txt"><div class="a">Don't</div><div class="a">wake</div><div class="b">up</div><div class="tag">Kazakh legend</div></div>
+<script>
+// glowing pupils over the face sockets
+const f=document.getElementById('face').getBoundingClientRect();
+const sx=1420/1920,ox=f.left+760/2-1420*.5+0,oy=-40-(1080*sx-800)*.3;
+const P=[[842,440],[1078,440]].map(([x,y])=>[ox+x*sx+ (760-1420)*0,oy+y*sx]);
+document.getElementById('e').innerHTML=P.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="34" fill="url(#ey)"/><circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`).join('');
+</script></body></html>
