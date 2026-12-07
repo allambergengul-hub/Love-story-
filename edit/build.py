@@ -11,12 +11,16 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CLIPS = os.path.join(ROOT, "clips")
-TMP = os.path.join(ROOT, "_segments")
+TMP = os.path.join(ROOT, "_segments_" + (sys.argv[1].lower() if len(sys.argv) > 1 else "1080"))
 OUT = os.path.join(ROOT, "out")
 SONG = os.path.join(ROOT, "..", "music", "Танец_Ирбика_+3.mp3")
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 
-W, H, FPS = 1920, 1080, 30
+# Resolution: python3 edit/build.py 1080   (default)  or   python3 edit/build.py 4k
+RES = (sys.argv[1].lower() if len(sys.argv) > 1 else "1080")
+W, H = (3840, 2160) if RES == "4k" else (1920, 1080)
+FPS = 30
+TAG = "4K" if RES == "4k" else "1080p"
 
 # id, start, end (seconds in the song)
 SCENES = [
@@ -68,7 +72,7 @@ def render_scene(sid, start, end, idx):
     out = os.path.join(TMP, f"{idx:02d}_{sid}.mp4")
     clip = os.path.join(CLIPS, f"scene_{sid}.mp4")
     scale = (f"scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,"
-             f"crop={W}:{H},setsar=1")
+             f"crop={W}:{H},setsar=1,unsharp=5:5:0.6:5:5:0.0")
     if os.path.exists(clip):
         opt = OPTIONS.get(sid, {"mode": "trim", "offset": 0.0})
         src = duration(clip)
@@ -83,7 +87,7 @@ def render_scene(sid, start, end, idx):
                   f"fps={FPS},{scale}")
         run(["ffmpeg", "-v", "error", "-y", "-i", clip, "-vf", vf, "-an",
              "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium",
-             "-crf", "18", "-pix_fmt", "yuv420p", out])
+             "-crf", "16", "-pix_fmt", "yuv420p", out])
         return True
     label = f"Сахна {sid} — әлі дайын емес"
     vf = (f"drawtext=fontfile={FONT}:text='{label}':fontcolor=white:fontsize=64:"
@@ -107,9 +111,9 @@ def main():
     with open(lst, "w") as f:
         for p in segs:
             f.write(f"file '{p}'\n")
-    full = os.path.join(OUT, "Танец_Ирбика_монтаж.mp4")
+    full = os.path.join(OUT, f"Танец_Ирбика_монтаж_{TAG}.mp4")
     run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst,
-         "-i", SONG, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
+         "-i", SONG, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-tag:v", "avc1", "-movflags", "+faststart", "-c:a", "aac",
          "-b:a", "256k", "-shortest", full])
     ready = [sid for sid, ok in done if ok]
     print("Дайын сахналар:", ", ".join(ready) or "жоқ")
