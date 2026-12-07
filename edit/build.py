@@ -31,11 +31,13 @@ SCENES = [
 
 # Per-scene options:
 #   mode "fit"  -> speed the whole clip up/down to exactly fill the slot
-#   mode "trim" -> play at normal speed from `offset`, cut at slot end
+#   mode "trim" -> play from `offset` at `speed` (default 1.0), cut at slot end
 #                  (if the clip is too short it is slowed down to fit)
 OPTIONS = {
     "01": {"mode": "fit"},
-    "02": {"mode": "trim", "offset": 0.0},
+    "02": {"mode": "trim", "offset": 0.2},
+    # shout starts at 6.0s in the clip, song shout at 7.3s -> slow down 0.82x
+    "03": {"mode": "trim", "offset": 0.0, "speed": 0.82},
 }
 
 
@@ -66,11 +68,13 @@ def render_scene(sid, start, end, idx):
         src = duration(clip)
         offset = opt.get("offset", 0.0)
         avail = src - offset
-        if opt["mode"] == "fit" or avail < target:
+        user_speed = opt.get("speed", 1.0)
+        if opt["mode"] == "fit" or avail / user_speed < target:
             speed = avail / target
             vf = f"trim=start={offset},setpts=(PTS-STARTPTS)/{speed:.5f},fps={FPS},{scale}"
         else:
-            vf = f"trim=start={offset},setpts=PTS-STARTPTS,fps={FPS},{scale}"
+            vf = (f"trim=start={offset},setpts=(PTS-STARTPTS)/{user_speed:.5f},"
+                  f"fps={FPS},{scale}")
         run(["ffmpeg", "-v", "error", "-y", "-i", clip, "-vf", vf, "-an",
              "-frames:v", str(n), "-c:v", "libx264", "-preset", "medium",
              "-crf", "18", "-pix_fmt", "yuv420p", out])
