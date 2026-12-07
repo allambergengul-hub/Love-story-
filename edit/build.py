@@ -38,6 +38,12 @@ OPTIONS = {
     "02": {"mode": "trim", "offset": 0.2},
     # shout starts at 6.0s in the clip, song shout at 7.3s -> slow down 0.82x
     "03": {"mode": "trim", "offset": 0.0, "speed": 0.82},
+    # singing starts ~1.2s early in the clip -> slow down so it lands on "Ра-та-та"
+    "04": {"mode": "trim", "offset": 0.0, "speed": 0.85},
+    # face visible from 2.0s -> align with "где поёт река"
+    "05": {"mode": "trim", "offset": 0.35},
+    # stretching/singing at 4.5s -> align with "утром просыпается"
+    "06": {"mode": "trim", "offset": 0.75},
 }
 
 
