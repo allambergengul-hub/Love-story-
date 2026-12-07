@@ -19,3 +19,9 @@ albasty-video/v3d/out/
 albasty-video/full3d/
 albasty-video/full/segs3/
 albasty-video/full/mix3_full.wav
+zhalmauyz-video/v3d/node_modules/
+zhalmauyz-video/full/base/
+zhalmauyz-video/full/segs/
+zhalmauyz-video/full/*.wav
+zhalmauyz-video/full/__pycache__/
+zhalmauyz-video/*.mp4
