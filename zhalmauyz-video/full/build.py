@@ -17,6 +17,8 @@ def parse(x):
   return dict(s=s,vb=vb or '0,0,1920,1080',par=par,hint=HINT2.get(s,'bl'))
 moves=[[1.0,1.08,0,0,50,50],[1.08,1.0,0,0,50,50],[1.1,1.1,40,-40,50,50],[1.1,1.1,-40,40,50,50],[1.0,1.07,0,0,50,40],[1.0,1.1,0,0,50,55]]
 def idx(txt):return next(i for i,l in enumerate(L) if txt in l[1])
+DANGER={'seven','heads','teeth','hungry','iron','copper','scrape','screaming','screamed','fast','asel!','drink','drinking','shadow','shadows','blood','awake','never','knife','sharpening','dark','storm','buran','nobody','fours','dead'}
+KEY={'asel','nurlan','zhalmauyz','kempir','yurt','comb','whetstone','mirror','grandmother','children','light','forest','mountain','lake','sun','morning','1951','winter','three','eighty-four','karaganda','truck','yurts','lamb','lambs','fire'}
 HARD=set(range(idx('I know you are awake'),idx('the sun came up')+1))|set(range(0,7))
 shots=[];subs=[];voice=[];sfx=[];cues=[];lt=[]
 t=0.0;n=0
@@ -26,8 +28,13 @@ def addshot(i,x,t0,t1,extra):
   sh.update(i=n,line=i,t0=round(t0,3),t1=round(t1,3),m=moves[n%len(moves)] if d>1.6 else [1.0,1.04,0,0,50,50])
   if 'd3' in sh:sh['d3'].update(k=.14 if d>1.6 else .05,dx=[0,.35,-.35][n%3],rev=1 if n%4==3 else 0)
   sh.update(extra);shots.append(sh);n+=1;return sh
+SKIP={3,9,10,11,14,15,16,18,19,20,21}
 for i,(spk,text,shot,ex) in enumerate(L):
   lt.append(t)
+  if i in SKIP:continue
+  ex=dict(ex)
+  if i==0:ex['lead']=0.3
+  if i==7:ex['dur']=3.2
   if 'cue' in ex:cues.append((ex['cue'],t))
   if spk in('TITLE','BLACK'):
     d=ex['dur'];addshot(i,shot,t,t+d,{'title':1} if spk=='TITLE' else {})
@@ -60,6 +67,16 @@ for i,(spk,text,shot,ex) in enumerate(L):
   for c in chunks:
     if merged and (len(merged[-1])<16 or len(c)<10) and len(merged[-1])+len(c)<60:merged[-1]+=' '+c
     else:merged.append(c)
+  m2=[]
+  for c in merged:
+    ws_=c.split(' ');cur=''
+    for w in ws_:
+      if cur and len(cur)+1+len(w)>44:m2.append(cur);cur=w
+      else:cur=(cur+' '+w).strip()
+    if cur:
+      if m2 and len(cur)<10 and len(m2[-1])+len(cur)<52:m2[-1]+=' '+cur
+      else:m2.append(cur)
+  merged=m2
   pos=0;cs=[]
   for c in merged:
     ws=[];
@@ -74,13 +91,19 @@ for i,(spk,text,shot,ex) in enumerate(L):
     s0=ws[0][1]-0.12;e0=(cs[j+1][0][1]-0.1) if j+1<len(cs) else vs+speech_end+0.45
     sh=next((m for m in made if m['t0']<=ws[0][1]<m['t1']),made[-1])
     txt=' '.join(w for w,_ in ws);punch=len(txt)<=26 and (any(w.strip('.,!?…') in hl for w,_ in ws) or len(cs)==1 and len(txt)<=18)
-    place=('cbot' if sh['hint'] in('tl','tr','top') else 'ctop') if punch else (sh['hint'] if j%2==0 else MIRROR[sh['hint']])
-    words=[dict(w=w,t=tt,h=1 if w.strip('…,.!?') and w.strip('…,.!?') in hl.split() else 0) for w,tt in ws]
+    place='bot'
+    hs={x.strip('…,.!?"').lower() for x in hl.split()}-{'a','the','her','has','of','and','is','in','to','one','ever'}
+    def hv(w):
+      k=w.strip('…,.!?"\'').lower().replace("'s",'')
+      if k in DANGER:return 2
+      if k in hs or k in KEY:return 1
+      return 0
+    words=[dict(w=w,t=tt,h=hv(w)) for w,tt in ws]
     lab={'Z':'The old woman','ZZ':'The old woman','G':'Grandmother','A':'Asel'}.get(spk)
-    subs.append(dict(s=round(s0,3),e=round(e0,3),words=words,place=place,big=1 if punch else 0,lab=lab or '',rot=round(((i*7+j*3)%5-2)*.6,1)))
+    subs.append(dict(s=round(s0,3),e=round(e0,3),words=words,place=place,big=1 if punch else 0,lab=lab or '',rot=0))
   for name in ([ex['sfx']] if 'sfx' in ex else []):sfx.append((name,vs+0.05,1.0))
   t=t1
-shots[0]['fadeIn']=1.6
+shots[0]['fadeIn']=0.25
 shots[-1]['fadeOut']=3.0;shots[-1]['t1']+=1.2;T=shots[-1]['t1']
 # scare flashes
 FL=[(idx('they turned toward the children'),1.2),(idx('sharpening her teeth'),2.2),(idx('ASEL!'),0.25),(idx('There are no yurts'),2.0)]

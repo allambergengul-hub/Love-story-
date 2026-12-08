@@ -15,6 +15,25 @@ html,body{margin:0;background:#000;width:1920px;height:1080px;overflow:hidden}
 #sub i{font-style:normal;color:#9fb0cc;font-weight:600}
 #black{position:absolute;inset:0;background:#000}
 #ksub{position:absolute;inset:0;pointer-events:none}
+.kb{position:absolute;text-wrap:balance;font-family:Mont;font-weight:700;color:#fff;line-height:1.18;letter-spacing:.3px;
+ -webkit-text-stroke:7px #000;paint-order:stroke fill;text-shadow:0 5px 0 #000,0 0 22px rgba(0,0,0,.9)}
+.kb .w{display:inline-block;opacity:0;margin:0 .13em;padding:0 .04em}
+.kb .h{color:#ffee32;text-transform:uppercase}
+.kb .d{color:#fff;background:#e3121b;-webkit-text-stroke:0;text-shadow:0 2px 0 #5a0000;border-radius:10px;padding:.02em .22em .04em;box-shadow:0 6px 0 #000,0 0 30px rgba(255,20,20,.55);text-transform:uppercase}
+.kb .lab{display:block;font-size:.42em;font-weight:700;color:#7fe3ff;letter-spacing:5px;text-transform:uppercase;margin-bottom:4px;-webkit-text-stroke:4px #000}
+.kb.big{letter-spacing:1px}
+
+#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}
+.cam{position:absolute;inset:0;transform-origin:50% 50%;overflow:hidden}
+.cam img{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.ov{position:absolute;pointer-events:none}
+#subOld{display:none;
+ font-family:Mont;font-weight:600;font-size:46px;line-height:1.32;color:#f4f1ea;letter-spacing:.3px;
+ background:rgba(4,6,12,.62);padding:12px 30px 14px;border-radius:12px;text-shadow:0 2px 6px rgba(0,0,0,.9)}
+#sub b{color:#e9a25d;font-weight:700}
+#sub i{font-style:normal;color:#9fb0cc;font-weight:600}
+#black{position:absolute;inset:0;background:#000}
+#ksub{position:absolute;inset:0;pointer-events:none}
 .kb{position:absolute;text-wrap:balance;font-family:Mont;font-weight:700;color:#f6f2ea;line-height:1.12;letter-spacing:.5px;
  text-shadow:0 3px 0 rgba(0,0,0,.85),0 0 18px rgba(0,0,0,.95),0 0 40px rgba(0,0,0,.7)}
 .kb .w{display:inline-block;opacity:0;transform:translateY(14px);margin-right:.26em}
@@ -55,10 +74,10 @@ function cam(el,m,p){const e=ease(p);el.style.transformOrigin=`${m[4]}% ${m[5]}%
 const GR=[...Array(6)].map(()=>{const c=document.createElement('canvas');c.width=480;c.height=270;const x=c.getContext('2d'),d=x.createImageData(480,270);
  for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0);return c.toDataURL()});
 const PL={tl:'left:120px;top:110px;text-align:left',tr:'right:120px;top:110px;text-align:right',bl:'left:120px;bottom:130px;text-align:left',br:'right:120px;bottom:130px;text-align:right',
- top:'left:50%;top:90px;text-align:center;transform:translateX(-50%)',left:'left:120px;top:42%;text-align:left',right:'right:120px;top:42%;text-align:right',center:'left:50%;top:50%;text-align:center;transform:translate(-50%,-50%)',ctop:'left:50%;top:21%;text-align:center;transform:translate(-50%,-50%)',cbot:'left:50%;top:77%;text-align:center;transform:translate(-50%,-50%)'};
-function kHTML(sb){const n=sb.words.map(w=>w.w).join(' ').length;const fs=sb.big?96:(n<40?64:n<70?54:46);const mw=sb.big?1500:(n<40?820:900);
+ top:'left:50%;top:90px;text-align:center;transform:translateX(-50%)',left:'left:120px;top:42%;text-align:left',right:'right:120px;top:42%;text-align:right',center:'left:50%;top:50%;text-align:center;transform:translate(-50%,-50%)',bot:'left:50%;bottom:64px;text-align:center;transform:translateX(-50%)',ctop:'left:50%;top:21%;text-align:center;transform:translate(-50%,-50%)',cbot:'left:50%;top:77%;text-align:center;transform:translate(-50%,-50%)'};
+function kHTML(sb){const n=sb.words.map(w=>w.w).join(' ').length;const fs=sb.big?84:(n<30?66:60);const mw=1560;
  const tr=(PL[sb.place].includes('transform')?PL[sb.place].replace(')',`) rotate(${sb.rot}deg)`):PL[sb.place]+`;transform:rotate(${sb.rot}deg)`);
- return `<div class="kb${sb.big?' big':''}" style="${tr};font-size:${fs}px;max-width:${mw}px">${sb.lab?`<span class="lab">${sb.lab}</span>`:''}${sb.words.map(w=>`<span class="w${w.h?' h':''}">${w.w}</span>`).join('')}</div>`}
+ return `<div class="kb${sb.big?' big':''}" style="${tr};font-size:${fs}px;max-width:${mw}px">${sb.lab?`<span class="lab">${sb.lab}</span>`:''}${sb.words.map(w=>`<span class="w${w.h==2?' d':w.h?' h':''}">${w.w}</span>`).join('')}</div>`}
 let cur=-1;
 const GL=document.getElementById('gl');
 function setShot(i){const prev=cur;cur=i;const sh=SHOTS[i],A=document.getElementById('imgA'),B=document.getElementById('imgB');
@@ -91,7 +110,7 @@ window.frame=function(T){
  const KS=document.getElementById('ksub'),sb=SUBS.find(x=>T>=x.s&&T<x.e);
  if(sb){if(KS.dataset.k!=sb.s){KS.dataset.k=sb.s;KS.innerHTML=kHTML(sb)}const el=KS.firstChild;
   el.style.opacity=Math.min(cl((T-sb.s)/.15),cl((sb.e-T)/.25));
-  el.querySelectorAll('.w').forEach((w,k)=>{const u=cl((T-sb.words[k].t+.06)/.18);w.style.opacity=u;w.style.transform=`translateY(${(1-u)*14}px) scale(${sb.big&&sb.words[k].h?1+.25*(1-u):1})`});
+  el.querySelectorAll('.w').forEach((w,k)=>{const u=cl((T-sb.words[k].t+.06)/.18);w.style.opacity=u;w.style.transform=`translateY(${(1-u)*10}px) scale(${w.classList.length>1?1+.35*(1-u):1})`});
  }else{KS.innerHTML='';KS.dataset.k=''}
  const imgs=[...document.querySelectorAll('img[src]')];
  return Promise.all(imgs.map(im=>im.complete?1:new Promise(q=>im.onload=q))).then(()=>new Promise(r=>requestAnimationFrame(()=>r())));
