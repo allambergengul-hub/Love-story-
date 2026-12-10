@@ -25,3 +25,9 @@ zhalmauyz-video/full/segs/
 zhalmauyz-video/full/*.wav
 zhalmauyz-video/full/__pycache__/
 zhalmauyz-video/*.mp4
+obyr-video/v3d/node_modules
+obyr-video/full/base/
+obyr-video/full/segs/
+obyr-video/full/*.wav
+obyr-video/full/__pycache__/
+obyr-video/*.mp4

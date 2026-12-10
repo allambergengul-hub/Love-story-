@@ -1,0 +1,6 @@
+0 1986 segs/s0.mp4
+1986 3882 segs/s1.mp4
+3882 5980 segs/s2.mp4
+5980 8102 segs/s3.mp4
+8102 9984 segs/s4.mp4
+9984 11595 segs/s5.mp4
