@@ -31,3 +31,9 @@ obyr-video/full/segs/
 obyr-video/full/*.wav
 obyr-video/full/__pycache__/
 obyr-video/*.mp4
+mystan-video/v3d/node_modules
+mystan-video/full/base/
+mystan-video/full/segs/
+mystan-video/full/*.wav
+mystan-video/full/__pycache__/
+mystan-video/*.mp4
