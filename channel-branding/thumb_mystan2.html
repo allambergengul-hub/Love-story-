@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:700;src:url(fonts/Montserrat-700.ttf)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000;position:relative}
+#wall{position:absolute;inset:0;background:url(my_wall.png) center/cover;filter:brightness(.55) saturate(.8) blur(1.5px)}
+#face{position:absolute;left:520px;top:-40px;width:820px;height:820px;background:url(my_face2.png) 50% 46%/1550px auto no-repeat;filter:brightness(1.9) contrast(1.35) saturate(1.1);
+ -webkit-mask-image:radial-gradient(ellipse 42% 48% at 50% 47%,#000 55%,transparent 100%)}
+#glow{position:absolute;inset:0;background:radial-gradient(ellipse 40% 55% at 72% 55%,rgba(255,60,20,.28),transparent 70%)}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.55) 38%,rgba(0,0,0,0) 58%)}
+#thread{position:absolute;inset:0}
+#txt{position:absolute;left:44px;top:70px;font-family:Mont;font-weight:700;text-transform:uppercase;line-height:.92}
+.a{font-size:92px;color:#fff;text-shadow:0 6px 0 #000,0 0 24px #000}
+.b{font-size:170px;color:#ffe14a;text-shadow:0 8px 0 #3a2a00,0 0 50px rgba(255,210,60,.6)}
+.tag{margin-top:22px;display:inline-block;background:#e3121b;color:#fff;font-size:44px;padding:10px 20px 8px;transform:rotate(-2deg);box-shadow:0 6px 0 #000}
+#ball{position:absolute;left:600px;top:430px;width:200px;height:200px}
+</style></head><body><div id="wall"></div><div id="face"></div><div id="glow"></div><div id="shade"></div>
+<svg id="thread" width="1280" height="720"><path d="M260 330 C420 260 560 380 700 470" stroke="#e8e4dc" stroke-width="3" fill="none"/><path d="M260 330 C420 260 560 380 700 470" stroke="#fff" stroke-width="10" fill="none" opacity=".18"/>
+<g transform="translate(700 520)"><circle r="62" fill="#a8a49c"/><g fill="none" stroke="#5a5650" stroke-width="5" opacity=".8"><ellipse rx="40" ry="61" transform="rotate(20)"/><ellipse rx="25" ry="61" transform="rotate(-50)"/><ellipse rx="55" ry="61" transform="rotate(80)"/><ellipse rx="15" ry="61" transform="rotate(130)"/></g>
+<g transform="translate(20 70) rotate(8)"><rect x="-80" y="0" width="160" height="46" rx="4" fill="#efe4c8"/><text x="0" y="33" text-anchor="middle" font-family="Mont" font-weight="700" font-size="28" fill="#b0100c">YOU?</text></g></g></svg>
+<div id="txt"><div class="a">She only</div><div class="a">wants</div><div class="b">ONE</div><div class="b">HAIR</div><div class="tag">KAZAKH LEGEND</div></div>
+</body></html>
