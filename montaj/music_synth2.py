@@ -53,8 +53,9 @@ for k,(b,ch) in enumerate(prog):
         if m: piano(m,t+j*step/4,0.16+0.05*sec,4,0.58)
         a=[ch[0],ch[1],ch[2],ch[1]][j]; piano(a,t+j*step/4+step/8,0.06+0.02*sec,2.5,0.35)
 # accents: door, transition, climax
-for tb,v in [(4.4,0.5),(13.6,0.55),(18.0,0.65),(26.8,0.9)]: boom(tb,v)
-swell(13.6-2.0,2.0,0.05); swell(26.8-2.4,2.4,0.06)
+BO=[float(x) for x in sys.argv[2].split(",")]
+for tb,v in zip(BO,[0.5,0.55,0.9]): boom(tb,v)
+swell(BO[1]-2.0,2.0,0.05); swell(BO[2]-2.4,2.4,0.06)
 x=np.stack([L,R],1)
 fi=int(1.5*SR); fo=int(3.5*SR)
 x[:fi]*=np.linspace(0,1,fi)[:,None]; x[-fo:]*=np.linspace(1,0,fo)[:,None]**1.5
