@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:700;src:url(fonts/Montserrat-700.ttf)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#02060c;position:relative}
+#face{position:absolute;left:470px;top:-60px;width:860px;height:860px;background:url(sa_face.png) 50% 48%/1600px auto no-repeat;filter:brightness(1.12) contrast(1.35) saturate(1.2) hue-rotate(-10deg);
+ -webkit-mask-image:radial-gradient(ellipse 44% 50% at 50% 47%,#000 55%,transparent 100%)}
+#ice{position:absolute;inset:0}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,4,10,.95) 0%,rgba(0,4,10,.6) 36%,rgba(0,0,0,0) 56%)}
+#txt{position:absolute;left:44px;top:66px;font-family:Mont;font-weight:700;text-transform:uppercase;line-height:.92}
+.a{font-size:96px;color:#fff;text-shadow:0 6px 0 #000,0 0 24px #000}
+.b{font-size:150px;color:#6fe0ff;text-shadow:0 8px 0 #002030,0 0 50px rgba(80,210,255,.7)}
+.tag{margin-top:24px;display:inline-block;background:#e3121b;color:#fff;font-size:36px;padding:8px 18px 6px;transform:rotate(-2deg);box-shadow:0 6px 0 #000}
+</style></head><body><div id="face"></div>
+<svg id="ice" width="1280" height="720"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".45" stop-color="#e0a82a"/><stop offset="1" stop-color="#7a4a08"/></linearGradient></defs>
+<rect width="1280" height="720" fill="#9ad4f0" opacity=".1"/>
+<g stroke="#e8f8ff" fill="none" opacity=".75"><path d="M900 330 L960 250 L1010 260 L1080 170 L1120 60" stroke-width="3"/><path d="M900 330 L820 300 L760 330 L690 280" stroke-width="2.5"/><path d="M900 330 L940 420 L900 500 L960 600 L940 720" stroke-width="3"/><path d="M900 330 L1040 380 L1130 360 L1280 420" stroke-width="2.5"/><path d="M960 250 L930 160 L950 70" stroke-width="1.5"/><path d="M940 420 L1050 470 L1100 560" stroke-width="1.5"/><path d="M820 300 L780 210" stroke-width="1.5"/></g>
+<g transform="translate(860 600) rotate(-14) scale(.62)"><path d="M-200 -40 C-200 -90 200 -90 200 -40 L200 -20 L-200 -20Z" fill="url(#g)" stroke="#5a3604" stroke-width="4"/>
+<g fill="url(#g)" stroke="#6a4206" stroke-width="2"><rect x="-196" y="-22" width="8" height="92" rx="3"/><rect x="-170" y="-22" width="8" height="92" rx="3"/><rect x="-144" y="-22" width="8" height="92" rx="3"/><rect x="-118" y="-22" width="8" height="92" rx="3"/><rect x="-92" y="-22" width="8" height="92" rx="3"/><rect x="-66" y="-22" width="8" height="92" rx="3"/><rect x="-40" y="-22" width="8" height="92" rx="3"/><rect x="-14" y="-22" width="8" height="92" rx="3"/><rect x="12" y="-22" width="8" height="92" rx="3"/><rect x="38" y="-22" width="8" height="92" rx="3"/><rect x="64" y="-22" width="8" height="92" rx="3"/><rect x="90" y="-22" width="8" height="92" rx="3"/><rect x="116" y="-22" width="8" height="92" rx="3"/><rect x="142" y="-22" width="8" height="92" rx="3"/><rect x="168" y="-22" width="8" height="92" rx="3"/><rect x="192" y="-22" width="8" height="92" rx="3"/></g></g>
+<ellipse cx="860" cy="600" rx="200" ry="70" fill="#ffd060" opacity=".18" style="filter:blur(20px)"/></svg>
+<div id="shade"></div>
+<div id="txt"><div class="a">She wants</div><div class="a">it back</div><div class="b">DON'T</div><div class="b">ANSWER</div><div class="tag">KAZAKH LEGEND</div></div>
+</body></html>
