@@ -37,3 +37,9 @@ mystan-video/full/segs/
 mystan-video/full/*.wav
 mystan-video/full/__pycache__/
 mystan-video/*.mp4
+suanasy-video/v3d/node_modules
+suanasy-video/full/base/
+suanasy-video/full/segs/
+suanasy-video/full/*.wav
+suanasy-video/full/__pycache__/
+suanasy-video/*.mp4
