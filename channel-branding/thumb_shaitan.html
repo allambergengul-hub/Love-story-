@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:700;src:url(fonts/Montserrat-700.ttf)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0c0604;position:relative}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 72% 55%,#7a3a14 0%,#2a1008 55%,#080302 100%)}
+#face{position:absolute;left:520px;top:-40px;width:820px;height:820px;background:url(sh_face.png) 50% 46%/1500px auto no-repeat;filter:brightness(.92) contrast(1.3) sepia(.35) saturate(1.3);
+ -webkit-mask-image:radial-gradient(ellipse 42% 50% at 50% 47%,#000 58%,transparent 100%)}
+#dust{position:absolute;inset:0}
+#shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,3,2,.96) 0%,rgba(8,3,2,.65) 38%,rgba(0,0,0,0) 58%)}
+#txt{position:absolute;left:44px;top:62px;font-family:Mont;font-weight:700;text-transform:uppercase;line-height:.92}
+.a{font-size:92px;color:#fff;text-shadow:0 6px 0 #000,0 0 24px #000}
+.b{font-size:150px;color:#ff8a2a;text-shadow:0 8px 0 #2a0800,0 0 50px rgba(255,120,30,.75)}
+.tag{margin-top:24px;display:inline-block;background:#e3121b;color:#fff;font-size:36px;padding:8px 18px 6px;transform:rotate(-2deg);box-shadow:0 6px 0 #000}
+</style></head><body><div id="bg"></div>
+<svg id="dust" width="1280" height="720"><g fill="none" stroke="#c8925a">
+<script>/* dust rings drawn below */</script>
+</g></svg>
+<div id="face"></div>
+<svg style="position:absolute;inset:0" width="1280" height="720"><defs><linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c8d0da"/><stop offset="1" stop-color="#6a7480"/></linearGradient></defs>
+<g transform="translate(930 640) rotate(-28) scale(.55)"><path d="M0 -24 L420 -18 C460 -10 470 0 480 6 L0 26Z" fill="url(#bl)" stroke="#4a5460" stroke-width="3"/><rect x="-30" y="-34" width="34" height="68" rx="6" fill="#c8a040"/>
+<path d="M-280 -26 C-300 -26 -310 -10 -310 0 C-310 14 -300 28 -280 28 L-30 30 L-30 -30Z" fill="#e8dcc0"/><path d="M380 -14 l6 60 M420 -10 l4 46 M340 -16 l3 34" stroke="#3a0404" stroke-width="12" stroke-linecap="round"/></g>
+<ellipse cx="1020" cy="590" rx="190" ry="60" fill="#ffffff" opacity=".08" style="filter:blur(18px)"/></svg>
+<div id="shade"></div>
+<div id="txt"><div class="a">He wants</div><div class="a">his knife</div><div class="b">BACK</div><div class="tag">KAZAKH LEGEND</div></div>
+<script>const g=document.querySelector('#dust g');let s='';for(let i=0;i<70;i++){const t=Math.random(),y=720-t*760,w=60+t*420;s+=`<ellipse cx="${940+Math.sin(t*9)*40+(Math.random()-.5)*60}" cy="${y}" rx="${w*(.5+Math.random()*.5)}" ry="${8+Math.random()*16}" stroke-width="${2+Math.random()*6}" opacity="${.15+Math.random()*.35}"/>`}g.innerHTML=s</script>
+</body></html>
