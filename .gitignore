@@ -43,3 +43,9 @@ suanasy-video/full/segs/
 suanasy-video/full/*.wav
 suanasy-video/full/__pycache__/
 suanasy-video/*.mp4
+shaitan-video/v3d/node_modules
+shaitan-video/full/base/
+shaitan-video/full/segs/
+shaitan-video/full/*.wav
+shaitan-video/full/__pycache__/
+shaitan-video/*.mp4
