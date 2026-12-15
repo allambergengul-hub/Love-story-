@@ -49,3 +49,9 @@ shaitan-video/full/segs/
 shaitan-video/full/*.wav
 shaitan-video/full/__pycache__/
 shaitan-video/*.mp4
+zheztyrnak2-video/v3d/node_modules
+zheztyrnak2-video/full/base/
+zheztyrnak2-video/full/segs/
+zheztyrnak2-video/full/*.wav
+zheztyrnak2-video/full/__pycache__/
+zheztyrnak2-video/*.mp4
