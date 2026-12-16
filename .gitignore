@@ -55,3 +55,9 @@ zheztyrnak2-video/full/segs/
 zheztyrnak2-video/full/*.wav
 zheztyrnak2-video/full/__pycache__/
 zheztyrnak2-video/*.mp4
+tobekoz-video/v3d/node_modules
+tobekoz-video/full/base/
+tobekoz-video/full/segs/
+tobekoz-video/full/*.wav
+tobekoz-video/full/__pycache__/
+tobekoz-video/*.mp4
