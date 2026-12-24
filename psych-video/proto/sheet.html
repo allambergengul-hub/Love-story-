@@ -4,22 +4,22 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:radial-
 .l{position:absolute;font-family:Mont;font-weight:700;color:#e9eefc;font-size:28px;letter-spacing:1px;transform:translateX(-50%);text-transform:uppercase;opacity:.85}
 h1{position:absolute;left:60px;top:30px;margin:0;font-family:Mont;font-weight:700;color:#fff;font-size:54px}
 h1 span{color:#ffb347}
-</style><script src="char.js"></script></head><body><h1>Meet <span>"HMM"</span> — character sheet</h1>
+</style><script src="char.js"></script></head><body>
 <svg id="sv" width="1920" height="1080" style="position:absolute;inset:0"></svg>
 <script>
 const P=[
- ['Hello',{curl:'q',mouth:'smile',blush:1,arms:[[-25,10],[130,25]],hands:['fist','open'],look:[.2,0]}],
- ['Thinking',{curl:'q',mouth:'flat',look:[.6,-1],arms:[[-12,8],[10,-168]],brows:0,headTilt:-6}],
+ ['Hello',{curl:'q',mouth:'smile',arms:[[-25,10],[130,25]],hands:['fist','open'],look:[.2,0]}],
+ ['Thinking',{curl:'q',mouth:'flat',look:[.6,-1],arms:[[-12,8],{e:[44,-205],h:[12,-292]}],armFront:'R',brows:0,headTilt:-6}],
  ['Overthinking',{curl:'spiral',eyes:'wide',mouth:'teeth',sweat:1,tilt:8,legs:[[-35,55],[40,-25]],arms:[[-55,-75],[65,80]],brows:2,look:[-.4,0]}],
  ['Shock',{curl:'ex',eyes:'wide',mouth:'o',arms:[[-135,-25],[135,25]],hands:['open','open'],brows:1.5}],
  ['Sad',{curl:'droop',eyes:'half',mouth:'frown',headTilt:9,look:[0,.9],arms:[[-4,0],[4,0]],brows:1.5}],
- ['Idea!',{curl:'bulb',mouth:'grin',eyes:'normal',look:[.3,-.8],arms:[[-20,10],[172,0]],hands:['fist','point'],legs:[[-8,6],[10,-8]]}],
+ ['Idea!',{curl:'bulb',mouth:'grin',eyes:'normal',look:[.3,-.8],arms:[[-20,10],[172,0]],hands:['fist','point'],armFront:'R',legs:[[-8,6],[10,-8]]}],
  ['Investigating',{curl:'q',mouth:'flat',look:[1,.3],tilt:6,prop:'glass',arms:[[-10,20],[120,-60]],brows:-.5}],
  ['3 AM',{curl:'droop',eyes:'half',mouth:'flat',look:[.4,.9],prop:'phone',arms:[[-15,30],[20,-120]],headTilt:5}],
 ];
 let s='<defs>'+MODEFS+'</defs>';let lab='';
-P.forEach(([n,o],i)=>{const x=200+(i%4)*500,y=i<4?520:1000;o.x=x;o.y=y;o.s=1.15;s+=MO(o);
- if(n==='Thinking')s+=`<g fill="#fff" stroke="#1c1a26" stroke-width="4"><circle cx="${x+85}" cy="${y-250}" r="9"/><circle cx="${x+110}" cy="${y-280}" r="14"/><path d="M${x+120} ${y-320} q-30 -40 10 -60 q20 -40 70 -20 q50 -20 70 25 q35 25 0 55 q-20 30 -70 15 q-50 15 -80 -15z"/></g>`;
+P.forEach(([n,o],i)=>{const x=200+(i%4)*500,y=i<4?510:1000;o.x=x;o.y=y;o.s=.98;s+=MO(o);
+ if(n==='Thinking')s+=`<g fill="#fff" stroke="#1c1a26" stroke-width="4"><circle cx="${x+85}" cy="${y-330}" r="9"/><circle cx="${x+110}" cy="${y-360}" r="14"/><path d="M${x+120} ${y-400} q-30 -40 10 -60 q20 -40 70 -20 q50 -20 70 25 q35 25 0 55 q-20 30 -70 15 q-50 15 -80 -15z"/></g>`;
  lab+=`<div class="l" style="left:${x}px;top:${y+20}px">${n}</div>`});
 document.getElementById('sv').innerHTML=s;document.body.insertAdjacentHTML('beforeend',lab);
 </script></body></html>

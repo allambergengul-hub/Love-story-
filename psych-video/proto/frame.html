@@ -28,10 +28,10 @@ function svgImg(inner,vb,w,h){const s=`<svg xmlns="http://www.w3.org/2000/svg" v
  const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return im.decode().then(()=>im)}
 // character card: origin at feet, H = card height in metres
 async function moCard(o,H,tint='#ffffff'){o=Object.assign({shadow:false},o);
- const im=await svgImg(MO(o),'-170 -420 340 470',680,940);
- const t=ctex(680,940,(x)=>x.drawImage(im,0,0));
- const m=new THREE.Mesh(new THREE.PlaneGeometry(H*340/470,H),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.05,color:tint}));
- m.position.y=H/2-H*50/470;const g=new THREE.Group();g.add(m);scene.add(g);return g}
+ const im=await svgImg(MO(o),'-190 -500 380 550',760,1100);
+ const t=ctex(760,1100,(x)=>x.drawImage(im,0,0));
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(H*380/550,H),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.05,color:tint}));
+ m.position.y=H/2-H*50/550;const g=new THREE.Group();g.add(m);scene.add(g);return g}
 function blob(x,z,r,op=.45,y=.004){const t=ctex(128,128,(c)=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,`rgba(0,0,0,${op})`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,128,128)});
  const m=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r*1.2),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scene.add(m);return m}
 function dust(n,box,col,size){const g=new THREE.BufferGeometry();const p=[];for(let i=0;i<n;i++)p.push(box[0]+R()*box[1],box[2]+R()*box[3],box[4]+R()*box[5]);

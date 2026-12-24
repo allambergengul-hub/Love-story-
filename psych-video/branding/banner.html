@@ -17,6 +17,6 @@ for(let i=0;i<70;i++){const x=r()*2560,y=r()*1440;if(x>480&&x<2080&&y>480&&y<960
  s+=`<text x="${x}" y="${y}" font-family="Arial Black,Arial" font-weight="900" font-size="${sz}" fill="${pal[i%6]}" opacity="${.25+r()*.5}" transform="rotate(${r()*60-30} ${x} ${y})" text-anchor="middle">${r()<.8?'?':'!'}</text>`}
 for(let k=0;k<6;k++)s+=`<ellipse cx="720" cy="720" rx="${260+k*150}" ry="${150+k*85}" fill="none" stroke="#7ad3ff" stroke-opacity="${.22-k*.03}" stroke-width="3"/>`;
 s+=`<g fill="#fff" stroke="#1c1a26" stroke-width="5"><circle cx="850" cy="600" r="11"/><circle cx="885" cy="560" r="17"/><path d="M870 520 q-40 -55 15 -80 q25 -55 95 -30 q65 -25 95 30 q45 30 0 75 q-25 40 -95 20 q-70 20 -110 -15z"/></g><text x="970" y="505" font-family="Arial Black,Arial" font-size="80" text-anchor="middle" fill="#ff6b8a">?</text>`;
-s+=MO({x:720,y:925,s:1.2,curl:'q',mouth:'flat',look:[.6,-1],arms:[[-12,8],[10,-168]],headTilt:-6,shadow:true});
+s+=MO({x:720,y:925,s:1.0,curl:'q',mouth:'flat',look:[.6,-1],arms:[[-12,8],{e:[44,-205],h:[12,-292]}],armFront:'R',headTilt:-6,shadow:true});
 document.getElementById('sv').innerHTML=s;
 </script></body></html>

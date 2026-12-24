@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:700;src:url(../fonts/Montserrat-700.ttf)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#3d5394,#1c2244 80%)}
+.n{position:absolute;font-family:Mont;font-weight:700;color:#fff;transform:translateX(-50%);text-align:center}
+.n b{display:block;font-size:72px;color:#ffb347;line-height:1}.n span{font-size:26px;letter-spacing:1px;text-transform:uppercase;opacity:.85}
+</style><script src="char.js"></script></head><body>
+<svg id="sv" width="1920" height="1080" style="position:absolute;inset:0"></svg>
+<script>
+const VS=[
+ ['Classic',{}],
+ ['Chubby',{hr:64,hry:62,leg:54,torso:100,bw:1.4,bot:1.25,limb:22,armW:16,arm:54,neck:4}],
+ ['Tall & thin',{hr:48,hry:50,leg:108,torso:132,bw:.8,limb:12,armW:9,arm:84,neck:18,es:.85,eg:13,my:24}],
+ ['Cute eyes',{es:1.15,eh:.8,eg:17,pup:1.9,sk:'#f3f6ff',sh:'#a9b8e0',eyeCol:'#ffffff'}],
+ ['Minimal',{eye:'dot',olw:2.2,ol:'#3a3a48',sh:'#c9cdd8',eg:16}],
+ ['Big head',{hr:78,hry:74,leg:50,torso:76,bw:.95,limb:15,armW:11,arm:46,neck:4,es:1.3,eg:20,ey:-18,my:36}],
+ ['Pear body',{bw:.85,bot:1.65,torso:122,leg:70,hr:52,hry:52}],
+ ['Egg head',{hr:48,hry:66,eg:14,es:.95,ey:-22,my:34}],
+ ['Silver',{sk:'#e4e8ef',sh:'#8f9ab0',ol:'#161922',olw:3.8,eyeCol:'#fff1bd'}],
+ ['Wide head',{hr:70,hry:50,eg:25,es:.95,eh:.85,ey:-10,my:26,arm:76,armW:11}],
+];
+const page=+(new URLSearchParams(location.search).get('p')||1);
+let s='',lab='';
+VS.slice((page-1)*5,page*5).forEach(([n,v],i)=>{const k=(page-1)*5+i+1,x=210+i*375,y=880;
+ s+=MO({x,y,s:1.25,v,mouth:'smile',look:[.15,-.1],arms:[[-10,8],[10,-8]]});
+ lab+=`<div class="n" style="left:${x}px;top:${y+30}px"><b>${k}</b><span>${n}</span></div>`});
+document.getElementById('sv').innerHTML=s;document.body.insertAdjacentHTML('beforeend',lab);document.body.dataset.ready=1;
+</script></body></html>
