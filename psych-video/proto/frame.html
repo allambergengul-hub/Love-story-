@@ -1,0 +1,160 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:700;src:url(../fonts/Montserrat-700.ttf)}
+@font-face{font-family:Mont;font-weight:600;src:url(../fonts/Montserrat-600.ttf)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+canvas{display:block}
+#cap{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-family:Mont;font-weight:700;font-size:58px;color:#fff;
+ text-shadow:0 4px 0 #000,0 0 18px rgba(0,0,0,.8);letter-spacing:.5px}
+#cap b{color:#ffb347}
+#cap span{background:#ff5a6e;padding:0 14px 4px;border-radius:10px;box-shadow:0 5px 0 #000}
+</style>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+<script src="char.js"></script></head>
+<body><canvas id="c" width="1920" height="1080"></canvas><div id="cap"></div>
+<script type="module">
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const q=new URLSearchParams(location.search), SC=+(q.get('s')||1);
+const ren=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true});
+ren.setSize(1920,1080,false);ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.05;ren.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();const cam=new THREE.PerspectiveCamera(40,16/9,.05,200);
+const R=(s=>()=>{s=(s*16807)%2147483647;return s/2147483647})(42);
+const std=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.85},o));
+function add(geo,mat,x,y,z,o={}){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);if(o.r)m.rotation.set(...o.r);m.castShadow=o.cast!==false;m.receiveShadow=true;(o.to||scene).add(m);return m}
+const rbox=(w,h,d,r=.06)=>new RoundedBoxGeometry(w,h,d,4,r);
+function ctex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t}
+function svgImg(inner,vb,w,h){const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}"><defs>${MODEFS}</defs>${inner}</svg>`;
+ const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);return im.decode().then(()=>im)}
+// character card: origin at feet, H = card height in metres
+async function moCard(o,H,tint='#ffffff'){o=Object.assign({shadow:false},o);
+ const im=await svgImg(MO(o),'-170 -420 340 470',680,940);
+ const t=ctex(680,940,(x)=>x.drawImage(im,0,0));
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(H*340/470,H),new THREE.MeshBasicMaterial({map:t,transparent:true,alphaTest:.05,color:tint}));
+ m.position.y=H/2-H*50/470;const g=new THREE.Group();g.add(m);scene.add(g);return g}
+function blob(x,z,r,op=.45,y=.004){const t=ctex(128,128,(c)=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,`rgba(0,0,0,${op})`);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(0,0,128,128)});
+ const m=new THREE.Mesh(new THREE.PlaneGeometry(r*2,r*1.2),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.set(x,y,z);scene.add(m);return m}
+function dust(n,box,col,size){const g=new THREE.BufferGeometry();const p=[];for(let i=0;i<n;i++)p.push(box[0]+R()*box[1],box[2]+R()*box[3],box[4]+R()*box[5]);
+ g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));const t=ctex(64,64,(c)=>{const gr=c.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=gr;c.fillRect(0,0,64,64)});
+ scene.add(new THREE.Points(g,new THREE.PointsMaterial({size,map:t,color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})))}
+// memory picture drawn in the same 2D style
+async function memoryTex(kind){
+ let inner='',vb='0 0 800 500';
+ const bg={wave:'#f3d9a4',you:'#f6c9b0',stage:'#cfe0f5'}[kind];
+ inner+=`<rect width="800" height="500" fill="${bg}"/><rect width="800" height="500" fill="url(#vg)"/>`;
+ if(kind==='wave'){inner+=MO({x:250,y:450,s:.95,curl:'q',mouth:'grin',blush:1,arms:[[-20,10],[140,20]],hands:['fist','open'],look:[.6,0],shadow:false})
+   +MO({x:600,y:450,s:.95,flip:1,curl:'q',mouth:'smile',arms:[[-20,10],[140,20]],hands:['fist','open'],look:[-1,0],shadow:false,col:'#6cc6ff'})
+   +`<text x="400" y="60" font-family="Mont" font-weight="700" font-size="40" text-anchor="middle" fill="#5a3b1a">He was waving at someone else…</text>`}
+ if(kind==='you'){inner+=MO({x:250,y:450,s:.95,curl:'q',mouth:'grin',arms:[[-20,10],[30,-40]],look:[.8,0],shadow:false})
+   +MO({x:600,y:450,s:.95,flip:1,curl:'droop',mouth:'smile',eyes:'half',arms:[[-10,10],[40,-90]],look:[-1,0],shadow:false,col:'#9be37a'})
+   +`<g font-family="Mont" font-weight="700"><path d="M300 60 h240 a20 20 0 0 1 20 20 v60 a20 20 0 0 1 -20 20 h-180 l-40 30 l5 -30 h-25 a20 20 0 0 1 -20 -20 v-60 a20 20 0 0 1 20 -20z" fill="#fff" stroke="#1c1a26" stroke-width="5"/><text x="420" y="128" font-size="54" text-anchor="middle" fill="#1c1a26">"You too!"</text></g>`}
+ if(kind==='stage'){inner+=`<rect x="0" y="380" width="800" height="120" fill="#8a5a3a"/>`+MO({x:400,y:430,s:.95,tilt:20,curl:'ex',eyes:'wide',mouth:'o',arms:[[-120,-30],[120,30]],hands:['open','open'],legs:[[-60,20],[50,-10]],shadow:false})
+   +`<text x="400" y="60" font-family="Mont" font-weight="700" font-size="40" text-anchor="middle" fill="#2a3a5a">School play, 2009</text>`}
+ const im=await svgImg(`<defs><radialGradient id="vg" cx="50%" cy="50%" r="70%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".55"/></radialGradient></defs>`+inner,vb,800,500);
+ return ctex(800,500,(x)=>x.drawImage(im,0,0));
+}
+async function memoryPanel(kind,x,y,z,w,ry=0,glow='#ffcf7a'){
+ const t=await memoryTex(kind);const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
+ const h=w*500/800;
+ const halo=new THREE.Mesh(new THREE.PlaneGeometry(w*1.25,h*1.35),new THREE.MeshBasicMaterial({map:ctex(256,160,(c)=>{const gr=c.createRadialGradient(128,80,10,128,80,128);gr.addColorStop(0,glow);gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(0,0,256,160)}),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.7}));halo.position.z=-.02;g.add(halo);
+ const fr=new THREE.Mesh(rbox(w+.08,h+.08,.04,.02),new THREE.MeshBasicMaterial({color:glow}));fr.position.z=-.025;g.add(fr);
+ const p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,color:'#fff4dc'}));g.add(p);
+ const L=new THREE.PointLight(glow,1.6,4,1.6);L.position.set(0,0,.5);g.add(L);return g}
+
+let caption='';
+if(SC===1){ // ---------- 3 AM bedroom: memories replay above the bed
+ scene.background=new THREE.Color('#0a0f22');scene.fog=new THREE.Fog('#0a0f22',7,18);
+ add(new THREE.PlaneGeometry(14,14),std('#2a2f4d'),0,0,0,{r:[-Math.PI/2,0,0],cast:false});
+ add(new THREE.CircleGeometry(1.3,48),std('#43397a'),0.9,.006,.2,{r:[-Math.PI/2,0,0],cast:false});
+ add(new THREE.PlaneGeometry(14,7),std('#1d2547'),0,3.5,-3,{cast:false});
+ add(new THREE.PlaneGeometry(14,7),std('#19203e'),-4,3.5,0,{r:[0,Math.PI/2,0],cast:false});
+ // window with night sky
+ const sky=ctex(512,512,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#1b2a63');g.addColorStop(1,'#5a6fb8');c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(let i=0;i<120;i++){c.fillStyle=`rgba(255,255,255,${R()*.8})`;c.fillRect(R()*w,R()*h*.8,2,2)}
+  c.fillStyle='#fff7d6';c.shadowColor='#fff3c0';c.shadowBlur=60;c.beginPath();c.arc(330,150,62,0,7);c.fill();c.shadowBlur=0;c.fillStyle='#5a6fb8';c.beginPath();c.arc(356,132,58,0,7);c.fill()});
+ add(new THREE.PlaneGeometry(1.5,1.7),new THREE.MeshBasicMaterial({map:sky}),1.9,1.95,-2.97,{cast:false});
+ const fm=std('#0f1328');[[1.9,2.83,1.7,.1],[1.9,1.07,1.7,.1],[1.9,1.95,.08,1.8]].forEach(([x,y,w,h])=>add(new THREE.BoxGeometry(w,h,.08),fm,x,y,-2.93));
+ [[1.08,1.95],[2.72,1.95]].forEach(([x,y])=>add(new THREE.BoxGeometry(.1,1.86,.08),fm,x,y,-2.93));add(new THREE.BoxGeometry(1.6,.06,.08),fm,1.9,1.95,-2.93);
+ // curtains
+ [[0.85,1],[2.95,-1]].forEach(([x])=>add(rbox(.35,2.3,.08,.04),std('#3b2f6e'),x,1.95,-2.85));
+ const moon=new THREE.DirectionalLight('#9db8ff',2.2);moon.position.set(4,5,-8);moon.target.position.set(-.5,0,0);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);
+ Object.assign(moon.shadow.camera,{left:-5,right:5,top:5,bottom:-5});scene.add(moon,moon.target);
+ scene.add(new THREE.HemisphereLight('#5b6fc4','#1a1430',1.4));
+ // moonbeam
+ const beam=new THREE.Mesh(new THREE.PlaneGeometry(1.6,5),new THREE.MeshBasicMaterial({map:ctex(64,256,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(170,200,255,.55)');g.addColorStop(1,'rgba(170,200,255,0)');c.fillStyle=g;c.fillRect(0,0,w,h)}),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide,opacity:.5}));
+ beam.position.set(1.2,1.2,-1.6);beam.rotation.set(-0.95,0.35,0.15);scene.add(beam);
+ // bed
+ add(rbox(1.7,.42,2.3,.05),std('#3a2c5c'),-1.2,.21,-1.83);
+ add(rbox(1.8,1.25,.14,.05),std('#33264f'),-1.2,.75,-2.93);
+ add(rbox(1.6,.24,2.15,.1),std('#d9dcf0'),-1.2,.54,-1.85);
+ add(rbox(.95,.22,.5,.1),std('#f2f1fb'),-1.2,.78,-2.6);
+ const blk=std('#4b62b3',{roughness:.95});
+ add(rbox(1.66,.16,1.55,.08),blk,-1.2,.72,-1.35);
+ add(rbox(1.2,.3,.6,.15),blk,-1.15,.8,-1.75); // knees under the blanket
+ // nightstand + clock
+ add(rbox(.6,.62,.5,.04),std('#2b2546'),.25,.31,-2.62);
+ const clk=ctex(256,128,(c)=>{c.fillStyle='#0b0b12';c.fillRect(0,0,256,128);c.fillStyle='#ff3b4a';c.shadowColor='#ff3b4a';c.shadowBlur=14;c.font='bold 84px monospace';c.textAlign='center';c.fillText('3:07',128,96)});
+ add(rbox(.36,.18,.12,.02),[std('#111'),std('#111'),std('#111'),std('#111'),new THREE.MeshBasicMaterial({map:clk}),std('#111')],.25,.71,-2.55);
+ const rl=new THREE.PointLight('#ff3040',.8,1.6);rl.position.set(.25,.75,-2.3);scene.add(rl);
+ // Mo sitting up in bed with the phone
+ const mo=await moCard({curl:'droop',eyes:'wide',mouth:'wobble',sweat:1,brows:2,prop:'phone',arms:[[-15,30],[20,-120]],look:[.15,-.55],noLegs:1},2.0,'#d4dcff');
+ mo.position.set(-1.15,.4,-2.12);
+ const ph=new THREE.PointLight('#8fdcff',3,2.6,1.4);ph.position.set(-1.0,1.35,-1.5);scene.add(ph);
+ await memoryPanel('wave',-0.05,2.42,-1.75,1.05,-.25);
+ await memoryPanel('you',1.25,2.05,-1.2,1.0,-.45,'#ff9fb0');
+ await memoryPanel('stage',-2.35,2.55,-1.4,.95,.35,'#9fd0ff');
+ dust(260,[-1,3.5,0,3,-3,3],'#bcd0ff',.035);
+ cam.position.set(1.6,1.75,3.1);cam.lookAt(-.5,1.5,-1.8);
+ caption='Why does your brain replay this at <span>3 AM</span>?';
+}
+if(SC===2){ // ---------- inside the mind: the memory archive
+ scene.background=new THREE.Color('#140c26');scene.fog=new THREE.FogExp2('#1b1033',.075);
+ add(new THREE.PlaneGeometry(7,70),std('#1e1636',{roughness:.3,metalness:.25}),0,0,-25,{r:[-Math.PI/2,0,0],cast:false});
+ const wood=std('#3a2a52'),pal=['#ffcf7a','#ff9fb0','#9fd0ff','#b9f5a8','#d3b0ff','#ffe27a'];
+ for(const side of [-1,1])for(let k=0;k<26;k++){const z=2-k*1.6,x=side*2.3;
+  add(new THREE.BoxGeometry(.12,3.4,.12),wood,x,1.7,z-.8);
+  for(let s=0;s<5;s++){add(new THREE.BoxGeometry(.7,.05,1.6),wood,x,.35+s*.7,z);
+   for(let j=0;j<3;j++){if(R()<.25)continue;const c=pal[Math.floor(R()*pal.length)];const h=.22+R()*.25;
+    const jar=add(new THREE.CylinderGeometry(.12,.12,h,16),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:.9+R(),roughness:.3,transparent:true,opacity:.9}),x-side*.05,.38+s*.7+h/2,z-.5+j*.5,{cast:false});}}}
+ for(let k=0;k<6;k++){const z=1-k*5;const b=add(new THREE.SphereGeometry(.09,16,12),new THREE.MeshBasicMaterial({color:'#ffd9a0'}),0,3.1,z,{cast:false});
+  add(new THREE.CylinderGeometry(.008,.008,1.2),std('#333'),0,3.7,z,{cast:false});
+  const L=new THREE.PointLight('#ffc98a',k==0?5:3.5,8,1.3);L.position.set(0,3.0,z);if(k<2){L.castShadow=true}scene.add(L)}
+ scene.add(new THREE.HemisphereLight('#6a52b8','#0c0818',.6));
+ // the pulled-out memory
+ await memoryPanel('you',-1.25,1.75,-1.6,1.25,.55,'#ffcf7a');
+ const mo=await moCard({flip:1,curl:'q',mouth:'flat',look:[1,.2],tilt:6,prop:'glass',arms:[[-10,20],[120,-60]],brows:1},1.35,'#f2e6ff');
+ mo.position.set(.3,0,-1.7);blob(.3,-1.7,.45,.5);
+ dust(400,[-2,4,0,3.5,-30,32],'#ffd8a0',.04);
+ cam.position.set(.9,1.5,2.6);cam.lookAt(-.3,1.05,-2.5);
+ caption='Your brain keeps an <b>archive</b> of every awkward moment';
+}
+if(SC===3){ // ---------- the overthinking vortex
+ scene.background=new THREE.Color('#071c2a');scene.fog=new THREE.Fog('#071c2a',6,40);
+ scene.add(new THREE.HemisphereLight('#7fd6ff','#1a0f2e',1.0));
+ const key=new THREE.DirectionalLight('#ffe6c4',2.2);key.position.set(3,6,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);Object.assign(key.shadow.camera,{left:-4,right:4,top:4,bottom:-4});scene.add(key);
+ const rim=new THREE.PointLight('#ff6b8a',4,10);rim.position.set(-2,2.5,-2);scene.add(rim);
+ // floating platform
+ add(new THREE.CylinderGeometry(1.25,1.0,.35,48),[std('#7c6fb0'),std('#efeaff'),std('#5b4f8f')],0,-.175,0);
+ add(new THREE.ConeGeometry(.9,1.4,24),std('#5b4f8f'),0,-1.05,0,{r:[Math.PI,0,0]});
+ const pal=['#ff9f43','#ff6b8a','#7ad3ff','#b48cff','#ffe27a','#7bf0c0'];
+ function qmark(col){const g=new THREE.Group();const m=new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.35,roughness:.35});
+  const t=new THREE.Mesh(new THREE.TorusGeometry(.32,.1,16,40,Math.PI*1.6),m);t.rotation.z=-Math.PI/2;t.position.y=.45;g.add(t);
+  const s=new THREE.Mesh(new THREE.CylinderGeometry(.1,.1,.32,16),m);s.position.set(0,.0,0);g.add(s);
+  const d=new THREE.Mesh(new THREE.SphereGeometry(.12,16,12),m);d.position.y=-.38;g.add(d);g.traverse(o=>{o.castShadow=true});return g}
+ for(let i=0;i<120;i++){const a=i*.42,r=2.6+Math.sin(i*.3)*.4,z=-1-i*.32;const g=qmark(pal[i%pal.length]);
+  g.position.set(Math.cos(a)*r,1.3+Math.sin(a)*r*.75,z);g.rotation.set(R()*.6-.3,R()*1.4-.7,R()*.8-.4);g.scale.setScalar(.6+R()*.7);scene.add(g)}
+ for(let k=0;k<14;k++){const ring=new THREE.Mesh(new THREE.TorusGeometry(3.2,.02,8,96),new THREE.MeshBasicMaterial({color:'#7ad3ff',transparent:true,opacity:.35-k*.02}));ring.position.set(0,1.3,-2-k*2.6);ring.scale.y=.78;scene.add(ring)}
+ // little thought clouds
+ for(let i=0;i<10;i++){const g=new THREE.Group();for(let j=0;j<5;j++){const s=new THREE.Mesh(new THREE.SphereGeometry(.18+R()*.15,20,14),std('#ffffff',{roughness:.6}));s.position.set(j*.22-.45,R()*.15,R()*.1);g.add(s)}
+  g.position.set((R()-.5)*7,R()*3.5,-3-R()*12);scene.add(g)}
+ const mo=await moCard({curl:'spiral',eyes:'wide',mouth:'teeth',sweat:1,tilt:8,legs:[[-35,55],[40,-25]],arms:[[-55,-75],[65,80]],brows:2,look:[-.4,0]},1.5);
+ mo.position.set(-.1,0,.1);blob(-.1,.1,.55,.5,.003);
+ dust(300,[-6,12,-1,6,-30,32],'#a8e8ff',.05);
+ cam.position.set(.3,1.0,4.6);cam.lookAt(-.1,.75,-4);
+ caption='One small thought… becomes <b>a hundred</b>';
+}
+scene.traverse(o=>{if(o.isGroup&&o.children[0]&&o.children[0].material&&o.children[0].material.alphaTest){o.lookAt(cam.position.x,o.position.y,cam.position.z)}});
+ren.render(scene,cam);
+document.getElementById('cap').innerHTML=caption;
+document.body.dataset.ready=1;
+</script></body></html>

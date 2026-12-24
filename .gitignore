@@ -61,3 +61,4 @@ tobekoz-video/full/segs/
 tobekoz-video/full/*.wav
 tobekoz-video/full/__pycache__/
 tobekoz-video/*.mp4
+psych-video/node_modules
