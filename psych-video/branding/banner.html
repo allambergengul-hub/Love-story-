@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:700;src:url(../fonts/Montserrat-700.ttf)}
+@font-face{font-family:Mont;font-weight:600;src:url(../fonts/Montserrat-600.ttf)}
+html,body{margin:0;width:2560px;height:1440px;overflow:hidden;background:radial-gradient(ellipse 1400px 700px at 50% 50%,#2c3d7a,#0d1230 80%)}
+#t{position:absolute;left:990px;top:615px;white-space:nowrap;font-family:Mont;font-weight:700;color:#fff;line-height:1}
+.n{font-size:94px;letter-spacing:2px;text-shadow:0 8px 0 #060a1c}.n b{color:#ffb347}
+.g{margin-top:18px;font-size:44px;font-weight:600;color:#cfd8ff}
+.w{margin-top:20px;display:inline-block;background:#ff5a6e;color:#fff;font-size:32px;padding:10px 24px 12px;border-radius:12px;box-shadow:0 6px 0 #060a1c}
+</style><script src="../proto/char.js"></script></head><body>
+<svg id="sv" width="2560" height="1440" style="position:absolute;inset:0"></svg>
+<div id="t"><div class="n">HMM<b>.</b> PSYCHOLOGY</div><div class="g">Why your brain does what it does</div><div class="w">New animated video every week</div></div>
+<script>
+const pal=['#ff9f43','#ff6b8a','#7ad3ff','#b48cff','#ffe27a','#7bf0c0'];
+let s='<defs>'+MODEFS+'</defs>';
+let seed=5;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
+for(let i=0;i<70;i++){const x=r()*2560,y=r()*1440;if(x>480&&x<2080&&y>480&&y<960&&r()<.85)continue;const sz=40+r()*120;
+ s+=`<text x="${x}" y="${y}" font-family="Arial Black,Arial" font-weight="900" font-size="${sz}" fill="${pal[i%6]}" opacity="${.25+r()*.5}" transform="rotate(${r()*60-30} ${x} ${y})" text-anchor="middle">${r()<.8?'?':'!'}</text>`}
+for(let k=0;k<6;k++)s+=`<ellipse cx="720" cy="720" rx="${260+k*150}" ry="${150+k*85}" fill="none" stroke="#7ad3ff" stroke-opacity="${.22-k*.03}" stroke-width="3"/>`;
+s+=`<g fill="#fff" stroke="#1c1a26" stroke-width="5"><circle cx="850" cy="600" r="11"/><circle cx="885" cy="560" r="17"/><path d="M870 520 q-40 -55 15 -80 q25 -55 95 -30 q65 -25 95 30 q45 30 0 75 q-25 40 -95 20 q-70 20 -110 -15z"/></g><text x="970" y="505" font-family="Arial Black,Arial" font-size="80" text-anchor="middle" fill="#ff6b8a">?</text>`;
+s+=MO({x:720,y:925,s:1.2,curl:'q',mouth:'flat',look:[.6,-1],arms:[[-12,8],[10,-168]],headTilt:-6,shadow:true});
+document.getElementById('sv').innerHTML=s;
+</script></body></html>

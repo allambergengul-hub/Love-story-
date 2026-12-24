@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:800px;height:800px;overflow:hidden;background:transparent}</style><script src="../proto/char.js"></script></head><body>
+<svg id="sv" width="800" height="800" viewBox="0 0 800 800"></svg>
+<script>
+let s='<defs>'+MODEFS+`<radialGradient id="bg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#ffb04a"/><stop offset="1" stop-color="#ff6a3d"/></radialGradient></defs>`;
+s+=`<rect width="800" height="800" fill="url(#bg)"/>`;
+for(let i=0;i<14;i++){const a=i/14*6.28;s+=`<text x="${400+Math.cos(a)*330}" y="${430+Math.sin(a)*330}" font-family="Arial Black,Arial" font-weight="900" font-size="70" fill="#fff" opacity=".18" text-anchor="middle" transform="rotate(${i%2?-15:15} ${400+Math.cos(a)*330} ${430+Math.sin(a)*330})">?</text>`}
+s+=MO({x:400,y:1010,s:2.35,curl:'q',mouth:'smile',blush:1,look:[.25,-.15],brows:0,arms:[[-8,4],[8,-4]],shadow:false,col:'#ffe27a'});
+document.getElementById('sv').innerHTML=s;
+</script></body></html>

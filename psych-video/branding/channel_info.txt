@@ -1,0 +1,39 @@
+CHANNEL NAME
+Hmm. Psychology
+
+HANDLE (try in this order)
+@HmmPsychology
+@HmmPsych
+@TheHmmChannel
+
+(alternative names)
+Overthink Club
+Inside Your Hmm
+
+DESCRIPTION
+Why do you replay embarrassing moments at 3 AM? Why do you procrastinate on things you care about? Why does one small thought turn into a hundred?
+
+Hmm. Psychology explains the strange things your brain does, in short animated stories. Our little character Hmm walks through the inside of the mind: the memory archive, the overthinking spiral, the room where your worries live. Every episode turns a real idea from psychology into something you can see.
+
+Every video is based on real research, explained simply. No boring lectures.
+
+New animated video every week.
+
+Topics: overthinking, anxiety, procrastination, memory, habits, relationships, self-esteem, dark psychology, cognitive biases, emotions, motivation.
+
+This channel is for education and entertainment. It is not a substitute for professional mental health advice.
+
+CHANNEL KEYWORDS (YouTube Studio > Settings > Channel > Keywords)
+psychology, animated psychology, psychology explained, overthinking, anxiety, procrastination, human behavior, brain, mental health, self improvement, cognitive bias, dark psychology, psychology facts, why do we, mind, emotions, habits, motivation, relationships, animation
+
+WATERMARK (Branding > Video watermark)
+avatar.png
+
+WHAT TO CHANGE IN YOUTUBE STUDIO
+1. Customization > Branding > Picture: upload avatar.png
+2. Customization > Branding > Banner image: upload banner.jpg
+3. Customization > Basic info > Name: Hmm. Psychology
+4. Customization > Basic info > Handle: @HmmPsychology
+5. Customization > Basic info > Description: paste the description above
+6. Settings > Channel > Keywords: paste the keywords above
+7. Old horror videos: put them in a playlist "Kazakh Horror Legends (archive)", or set them to Unlisted so the channel looks consistent.
