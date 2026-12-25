@@ -3,7 +3,8 @@ import json,subprocess,numpy as np
 from scipy.signal import fftconvolve,butter,sosfilt
 SR=48000;rng=np.random.default_rng(5)
 TL=json.load(open('timeline.json'));T=TL['T']+.5;N=int(T*SR)
-Ls={l['shot']:l for l in TL['lines']};W=TL['words']
+Ls={}
+for l in TL['lines']:Ls.setdefault(l['shot'],l);W=TL['words']
 def wt(line,frag):return next(w['t0'] for w in W if w['line']==line and frag.lower() in w['w'].lower())
 def tt(n):return np.arange(int(n*SR))/SR
 def lp(x,f):return sosfilt(butter(2,f/(SR/2),'low',output='sos'),x)
@@ -46,7 +47,7 @@ def seq(t0,t1,bpm,bars,fn):
       if t>=t1:break
       fn(t,bar,b,i);t+=4*b;i+=1
 # 1) night lullaby (0 -> wake)
-wake=wt(2,'wakes')
+wake=wt(1,'wakes')
 night=np.zeros((2,N))
 CH={'F':[53,57,60,64],'Em':[52,55,59,62],'Dm':[50,53,57,60],'C':[48,52,55,59],'Am':[45,48,52,55],'G':[43,47,50,55],'E':[40,44,47,52],'Fm':[53,56,60,63]}
 mel=[[72,None,76,74,None,72,69,None],[71,None,74,72,None,71,67,None],[69,None,72,74,None,77,76,None],[76,None,74,72,None,71,72,None]]
@@ -74,7 +75,7 @@ def qbar(t,ch,b,i):
   for k in range(8):put(quirky,hat(.06 if k%2 else .1),t+k*b/2,pan=-.3)
 seq(qs,fz,112,['C','Am','F','G'],qbar)
 quirky=verb(quirky,'room',.25);quirky[:,int(fz*SR):]=0
-e=np.ones(N);e[:int(qs*SR)]=0;e[int(qs*SR):int((qs+.6)*SR)]=np.linspace(0,1,int(.6*SR));MUS+=norm(quirky*e,qs,fz,-36)
+e=np.ones(N);e[:int(qs*SR)]=0;i0=int(qs*SR);e[i0:i0+int(.6*SR)]=np.linspace(0,1,int(.6*SR));MUS+=norm(quirky*e,qs,fz,-36)
 # 3) freeze: low drone only
 d0=fz+.3;d1=Ls['bed_memories']['t0'];t=tt(d1-d0);dr=(np.sin(2*np.pi*55*t)+.5*np.sin(2*np.pi*82.4*t)+.3*np.sin(2*np.pi*110.3*t))*(.6+.4*np.sin(2*np.pi*.5*t))*np.minimum(1,t/1.5)*np.minimum(1,(d1-d0-t)/.4)
 put(MUS,norm(verb(lp(dr,600),'hall',.4),db=-40),d0)
@@ -107,7 +108,7 @@ mot=[(0,67),(.5,72),(1,76),(1.5,74),(2,72),(2.75,79),(3.5,77),(4,76)]
 for b,m in mot:put(th,bell(mtof(m),2.2,.18),m1+1.1+b*tb,pan=.2);put(th,pizz(mtof(m-12),.5,.3),m1+1.1+b*tb)
 for k in range(10):put(th,kick(.7),m1+1.1+k*tb*2);put(th,snap(.3),m1+1.1+k*tb*2+tb)
 put(th,pad([mtof(m) for m in [48,55,60,64,67]],3.5,.3,.2),m1+1.1+4*tb)
-th=verb(th,'hall',.3);fe=np.ones(N);fs=int((TL['T']-1.2)*SR);fe[fs:]=np.linspace(1,0,N-fs);MUS+=norm(th*fe,m1,TL['T'],-21)
+th=verb(th,'hall',.3);fe=np.ones(N);fs=int((TL['T']-1.2)*SR);fe[fs:]=np.linspace(1,0,N-fs);MUS+=norm(th*fe,m1,TL['T'],-29)
 # ---------------- SFX ----------------
 FX=np.zeros((2,N))
 def noise(d):return rng.standard_normal(int(d*SR))
@@ -173,10 +174,10 @@ mt=tt(4.2);put(FX,np.sin(2*np.pi*np.cumsum(300+900*mt/4.2)/SR)*.05,fz+.3)
 for j in range(3):put(FX,beep(.8,1500),fz+4.5+j*.25)
 put(FX,whoosh(.8,False,.9),a0-.3);put(FX,sparkle(.7,1.2),a0+.1)
 r0=Ls['bed_replay']['t0'];put(FX,beep(.6,1800,.08),r0+.05);put(FX,beep(.6,1800,.08),r0+.2);put(FX,whoosh(.6,True,.5),r0)
-hd=wt(9,'three');put(FX,rustle(.9),hd-.1);put(FX,gulp(.9),hd+.5)
+hd=wt(9,'trying');put(FX,rustle(.9),hd-.1);put(FX,gulp(.9),hd+.5)
 put(FX,whoosh(.9,True,.5),a1-.3);put(FX,hum(m1-a1),a1,.08)
-fg=wt(10,'forget');put(FX,poof(.6),fg+.3);put(FX,sparkle(.4,.6),fg+.35)
-kp=wt(10,'keeps');put(FX,shine(.3),kp)
+fg=wt(10,'forget');sp=wt(8,'spotlight');put(FX,stamp(.6),sp);put(FX,shine(.25),sp);put(FX,poof(.6),fg+.3);put(FX,sparkle(.4,.6),fg+.35)
+kp=wt(10,'keep');put(FX,shine(.3),kp)
 for j in range(8):put(FX,pop(.25,900),m1+1.2+j*.09)
 # ---------------- voices ----------------
 VO=np.zeros((2,N))
@@ -186,7 +187,7 @@ for l in TL['lines']:
   raw=subprocess.run(['ffmpeg','-loglevel','error','-i',f,'-af','aresample=48000'+EFX[spk]+',highpass=f=70,acompressor=threshold=0.1:ratio=3:attack=5:release=80','-f','f32le','-ac','1','-ar','48000','-'],capture_output=True,check=True).stdout
   a=np.frombuffer(raw,np.float32).copy();pan={'B':.25,'W':-.2,'H':.15}.get(spk,0)
   if spk=='N':a=verb(a,'room',.08)
-  put(VO,a,l['vs'],.95,pan)
+  put(VO,a,l['vs'],1.6 if spk=='B' else .95,pan)
 # duck music under voice
 env=lp(np.abs(VO).mean(0),6);env=env/max(env.max(),1e-6);duck=1-.5*np.clip(env*4,0,1)
 mix=VO+MUS*duck*1.26+FX*.32

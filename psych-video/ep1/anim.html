@@ -1,27 +1,31 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Mont;font-weight:700;src:url(../fonts/Montserrat-700.ttf)}
 @font-face{font-family:Mont;font-weight:600;src:url(../fonts/Montserrat-600.ttf)}
+@font-face{font-family:Mont;font-weight:900;src:url(../fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(../fonts/poppins-latin-800-normal.woff2)}
 html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#000}
 #c{position:absolute;inset:0;display:block}
 .ov{position:absolute;inset:0;pointer-events:none}
 #vig{background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55) 100%)}
 #flash{background:#fff;opacity:0}
-#sub{position:absolute;left:0;right:0;bottom:92px;text-align:center;font-family:Mont;font-weight:700;font-size:66px;line-height:1.15;color:#fff;letter-spacing:.5px}
-#sub .w{display:inline-block;margin:0 .14em;-webkit-text-stroke:9px #111;paint-order:stroke fill;text-shadow:0 7px 0 rgba(0,0,0,.55);transform-origin:50% 80%}
-#sub .key{color:#16141b;-webkit-text-stroke:0;text-shadow:none;background:#ffd23f;border-radius:14px;padding:0 .22em .06em;box-shadow:0 6px 0 #16141b,0 0 0 5px #16141b}
-#sub .emo{color:#ff6b9a}
-#tag{position:absolute;left:50%;bottom:190px;transform:translateX(-50%);font-family:Mont;font-weight:700;font-size:30px;color:#fff;padding:6px 20px;border-radius:30px;border:4px solid #16141b;opacity:0;letter-spacing:2px}
-#stamp{position:absolute;left:90px;top:70px;font-family:Mont;font-weight:700;font-size:64px;color:#fff3d6;border:6px solid #fff3d6;border-radius:12px;padding:2px 26px;opacity:0;transform:rotate(-6deg);text-shadow:0 4px 0 rgba(0,0,0,.4);box-shadow:0 4px 0 rgba(0,0,0,.3)}
+#sub{position:absolute;left:0;right:0;bottom:64px;text-align:center}
+#sub .box{display:inline-block;font-family:Pop;font-weight:800;font-size:62px;line-height:1.2;background:rgba(14,13,22,.84);border-radius:24px;padding:12px 34px 18px;box-shadow:0 10px 30px rgba(0,0,0,.35);transform-origin:50% 100%;max-width:1500px}
+#sub .w{display:inline-block;margin:0 .04em;font-family:Pop;font-weight:800;font-size:62px;line-height:1.2;color:#fff;transform-origin:50% 90%}
+#sub .key{color:#ffd23f}
+#sub .emo{color:#ff8fc4}
+#sub .fut{opacity:.42}
+#tag{position:absolute;left:50%;bottom:172px;transform:translateX(-50%);font-family:Pop;font-weight:800;font-size:28px;color:#fff;padding:6px 20px;border-radius:30px;border:4px solid #16141b;opacity:0;letter-spacing:2px}
+#stamp{position:absolute;left:90px;top:70px;font-family:Mont;font-weight:900;font-size:64px;color:#fff3d6;border:6px solid #fff3d6;border-radius:12px;padding:2px 26px;opacity:0;transform:rotate(-6deg);text-shadow:0 4px 0 rgba(0,0,0,.4);box-shadow:0 4px 0 rgba(0,0,0,.3)}
 #meter{position:absolute;right:80px;top:90px;width:96px;height:420px;opacity:0;font-family:Mont;font-weight:700;color:#fff;text-align:center}
 #meter .bar{position:absolute;left:28px;top:50px;width:40px;height:340px;border:6px solid #fff;border-radius:26px;overflow:hidden;background:rgba(0,0,0,.4)}
 #meter .fill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#ff2d55,#ffb340)}
 #meter .lb{position:absolute;top:0;left:-40px;right:-40px;font-size:28px;letter-spacing:2px;text-shadow:0 3px 0 #000}
 #meter .mx{position:absolute;bottom:-14px;left:-40px;right:-40px;font-size:30px;color:#ff2d55;text-shadow:0 3px 0 #000}
-#title{position:absolute;left:0;right:0;top:120px;text-align:center;font-family:Mont;font-weight:700;color:#fff;opacity:0}
-#title .l{display:block;font-size:92px;line-height:1.05;-webkit-text-stroke:10px #16141b;paint-order:stroke fill;text-shadow:0 9px 0 rgba(0,0,0,.5)}
+#title{position:absolute;left:0;right:0;top:110px;text-align:center;font-family:Mont;font-weight:900;color:#fff;opacity:0}
+#title .l{display:block;font-size:96px;line-height:1.08;text-shadow:0 6px 0 #16141b,0 0 30px rgba(0,0,0,.6)}
 #title .s{display:inline-block;transform-origin:50% 80%}
 #title .r{color:#16141b;background:#ff5a5f;-webkit-text-stroke:0;padding:0 .2em;border-radius:16px;box-shadow:0 8px 0 #16141b,0 0 0 6px #16141b}
-#title .sm{display:block;font-size:40px;color:#ffd23f;margin-top:28px;-webkit-text-stroke:6px #16141b;letter-spacing:3px}
+#title .sm{display:block;font-size:40px;color:#ffd23f;margin-top:26px;letter-spacing:4px;text-shadow:0 4px 0 #16141b}
 #rec{position:absolute;left:84px;top:70px;font-family:Mont;font-weight:700;font-size:40px;color:#fff;opacity:0;text-shadow:0 3px 0 #000}
 #rec i{display:inline-block;width:26px;height:26px;border-radius:50%;background:#ff2d40;margin-right:14px;vertical-align:-1px}
 #rec b{margin-left:24px;border:4px solid #fff;padding:0 10px;border-radius:8px;font-size:32px}
@@ -59,7 +63,7 @@ function blob(sc,x,z,r,op=.4,y=.004){const m=new THREE.Mesh(new THREE.PlaneGeome
 function dust(sc,n,box,col,size,seed=7){const R=RS(seed);const g=new THREE.BufferGeometry();const p=[];for(let i=0;i<n;i++)p.push(box[0]+R()*box[1],box[2]+R()*box[3],box[4]+R()*box[5]);
  g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));const pts=new THREE.Points(g,new THREE.PointsMaterial({size,map:glowTex('rgba(255,255,255,1)'),color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));sc.add(pts);return pts}
 const BBp=o=>{BB.push(o);return o};
-function textPlane(sc,txt,o={}){const w=o.w||512,h=o.h||256;const t=ctex(w,h,(c)=>{c.font=`700 ${o.fs||120}px Mont`;c.textAlign='center';c.textBaseline='middle';
+function textPlane(sc,txt,o={}){const w=o.w||512,h=o.h||256;const t=ctex(w,h,(c)=>{c.font=`900 ${o.fs||120}px Mont`;c.textAlign='center';c.textBaseline='middle';
   if(o.bg){c.fillStyle=o.bg;c.beginPath();c.roundRect(8,8,w-16,h-16,30);c.fill();c.lineWidth=10;c.strokeStyle=K;c.stroke()}
   c.lineWidth=o.sw||0;c.strokeStyle=K;if(o.sw)c.strokeText(txt,w/2,h/2+6);c.fillStyle=o.col||'#fff';c.fillText(txt,w/2,h/2+6)});
  const m=new THREE.Mesh(new THREE.PlaneGeometry(o.W||1,(o.W||1)*h/w),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,side:THREE.DoubleSide}));sc.add(m);return m}
@@ -159,6 +163,8 @@ const ring=[];
 const bigPanelP=(async()=>{for(const [k,c] of [['cafe','#ffcf7a'],['wave','#9be37a'],['teacher','#c8a8ff'],['stage','#9fd0ff'],['hi','#ff9fb0']])ring.push(BBp(await panel(BED,k,.62,c)))})();
 const glowHead=new THREE.Mesh(new THREE.PlaneGeometry(1.4,1.4),new THREE.MeshBasicMaterial({map:glowTex('#ffd6f0'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0}));BED.add(glowHead);BB.push(glowHead);
 const phoneL=new THREE.PointLight('#ff9fd0',0,3,1.4);BED.add(phoneL);
+const bspot=new THREE.SpotLight('#fff6d0',0,7,.32,.35,1);bspot.position.set(-1.2,4.2,-2.4);bspot.target.position.set(-1.2,1,-2.85);BED.add(bspot,bspot.target);
+const cone=new THREE.Mesh(new THREE.ConeGeometry(.75,3.3,40,1,true),new THREE.MeshBasicMaterial({color:'#fff3c4',transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));cone.position.set(-1.2,2.55,-2.75);BED.add(cone);
 
 function brainSVG(o){const m=o.mouth||'smile',ey=o.eyes||'open',lk=o.look||[0,0];let s=`<g transform="translate(0 ${-220+(o.bob||0)}) scale(${o.sc||1}) rotate(${o.rot||0})">`;
  const arm=(x,a)=>`<path d="M${x} 30 q${x>0?40:-40} ${-20-a} ${x>0?60:-60} ${-50-a}" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round"/><circle cx="${x+(x>0?60:-60)}" cy="${-20-a*1.4}" r="13" fill="#fff" stroke="${K}" stroke-width="4"/>`;
@@ -219,7 +225,7 @@ const plate=new THREE.Group();CAFE.add(plate);{const p=new THREE.Mesh(new THREE.
  const food=new THREE.Mesh(new THREE.SphereGeometry(.1,16,10,0,Math.PI*2,0,Math.PI/2),std('#e8a23c'));food.position.y=.015;plate.add(food);
  const sp=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),std('#4f9d55'));sp.position.set(.05,.08,.02);plate.add(sp)}
 const spot=new THREE.SpotLight('#ffffff',0,8,.35,.5,1.2);spot.position.set(0,4,1);spot.target=hmmCafe.g;CAFE.add(spot);
-const youToo=BBp(textPlane(CAFE,'"YOU TOO?!"',{fs:110,col:'#ff4d7d',sw:16,W:1.5,w:1024,h:256}));youToo.visible=false;
+const youToo=BBp(textPlane(CAFE,'"YOU TOO?!"',{fs:110,col:'#ff4d7d',sw:10,W:1.5,w:1024,h:256}));youToo.visible=false;
 
 // =================== SET 3: THE MEMORY ARCHIVE ===================
 const ARC=new THREE.Scene();let keyJar,keyJarGlow,bigJar,bigJarLight,arcPanel;{const sc=ARC;const R=RS(21);
@@ -276,17 +282,17 @@ const TIT=new THREE.Scene();const qms=[];let rings=[];{const sc=TIT;const R=RS(3
 const hmmT=new Card(TIT,1.5);blob(TIT,0,.05,.55,.5,.003);
 
 // ---------- subtitles ----------
-const chunks=[];{let cur=null;for(const w of TL.words){const brk=!cur||cur.line!==w.line||cur.ws.length>=4||/[.!?…,]$/.test(cur.ws[cur.ws.length-1].w)&&cur.ws.length>=2||/[.!?…]$/.test(cur.ws[cur.ws.length-1].w);
+const chunks=[];{let cur=null;for(const w of TL.words){const brk=!cur||cur.line!==w.line||cur.ws.length>=5||/[.!?…,]$/.test(cur.ws[cur.ws.length-1].w)&&cur.ws.length>=2||/[.!?…]$/.test(cur.ws[cur.ws.length-1].w);
  if(brk){cur={line:w.line,spk:w.spk,ws:[]};chunks.push(cur)}cur.ws.push(w)}
  chunks.forEach((c,i)=>{c.t0=c.ws[0].t0-.06;c.t1=Math.min(c.ws[c.ws.length-1].t1+.35,chunks[i+1]?chunks[i+1].ws[0].t0-.06:1e9)})}
 const TAG={B:['BRAIN','#ff7eb3'],W:['WAITER','#3a3a44'],H:['HMM','#ff7a45']};
 function subs(t){const c=chunks.find(c=>t>=c.t0&&t<c.t1);const S=$('sub'),T=$('tag');
- if(!c||L.find(l=>l.shot==='title'&&t>=l.vs-.1)){S.innerHTML='';T.style.opacity=0;return}
- S.innerHTML=c.ws.map(w=>{if(t<w.t0-.04)return '';const a=clamp((t-w.t0+.04)/.16);const s=w.sty==='key'?lerp(.4,1,back(a)):lerp(.7,1,back(a));
-  const act=t>=w.t0&&t<w.t1;const rot=w.sty==='emo'?Math.sin(t*14)*3:0;const sc=s*(act&&!w.sty?1.06:1);
-  return `<span class="w ${w.sty}" style="transform:scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg) translateY(${((1-a)*18).toFixed(1)}px);opacity:${a.toFixed(2)}">${w.w}</span>`}).join(' ');
+ if(!c){S.innerHTML='';T.style.opacity=0;return}
+ const pop=lerp(.85,1,back(clamp((t-c.t0)/.18)));
+ S.innerHTML=`<div class="box" style="transform:scale(${pop.toFixed(3)});opacity:${clamp((t-c.t0)/.08).toFixed(2)}">`+c.ws.map(w=>{const act=t>=w.t0-.03&&t<w.t1;const fut=t<w.t0-.03;
+  const a=clamp((t-w.t0+.03)/.14);const sc=act?lerp(1,1.08,back(a)):1;const y=act?-4:0;const rot=w.sty==='emo'&&!fut?Math.sin(t*12)*2.5:0;
+  return `<span class="w ${w.sty}${fut?' fut':''}" style="transform:translateY(${y}px) scale(${sc.toFixed(3)}) rotate(${rot.toFixed(1)}deg)">${w.w}</span>`}).join(' ')+'</div>';
  const tg=TAG[c.spk];if(tg){T.textContent=tg[0];T.style.background=tg[1];T.style.opacity=1}else T.style.opacity=0}
-
 // ---------- camera helpers ----------
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 function orbit(tg,az,el,r){const a=az*Math.PI/180,e=el*Math.PI/180;return V(tg.x+r*Math.sin(a)*Math.cos(e),tg.y+r*Math.sin(e),tg.z+r*Math.cos(a)*Math.cos(e))}
@@ -302,9 +308,9 @@ window.frame=async function(t){await bigPanelP;await arcPanelP;
  let flash=0,filt='none',stamp=0,meter=0,rec=0,titleA=0;
  // ===== BEDROOM shots =====
  if(sn.startsWith('bed')||sn==='brain_pop'){scene=BED;const BX=-1.2;
-  const wake=wt(2,'wakes'),isWide=t>=wake;
+  const wake=wt(1,'wakes'),isWide=t>=wake;
   const sitting=sn==='brain_pop'||sn==='bed_memories'||sn==='bed_replay'||(sn==='bed_wake'&&isWide);
-  hmmLie.g.visible=!sitting;hmmSit.g.visible=sitting;brain.g.visible=false;glowHead.material.opacity=0;phoneL.intensity=0;
+  hmmLie.g.visible=!sitting;hmmSit.g.visible=sitting;bspot.intensity=0;cone.material.opacity=0;brain.g.visible=false;glowHead.material.opacity=0;phoneL.intensity=0;
   BED.userData.blanket.scale.y=sitting?.75:1;
   ring.forEach(p=>p.visible=false);zz.forEach(z=>z.visible=false);
   const head=V(BX,.95,-3.0);
@@ -328,12 +334,16 @@ window.frame=async function(t){await bigPanelP;await arcPanelP;
    if(sn==='bed_memories'||sn==='bed_replay'){const k=t-S.t0;
     ring.forEach((p,i)=>{p.visible=true;const a=t*.55+i*Math.PI*2/5;const rr=sn==='bed_memories'?lerp(.2,1.05,eo(k/1.2)):1.05;
      let pos=V(BX+Math.cos(a)*rr,1.72+Math.sin(a*2+i)*.08+(sn==='bed_memories'?lerp(-.4,0,eo(k/1.2)):0),-2.75+Math.sin(a)*rr*.5);let sc=sn==='bed_memories'?eo(k/1.2):1;
-     if(sn==='bed_replay'&&i===0){const g=ease(clamp(k/1.6))*(1-ease(clamp((t-wt(9,'three')+.3)/.5)));pos.lerp(V(BX+.05,1.6,-1.65),g);sc=lerp(1,2.2,g)}
+     if(sn==='bed_replay'&&i===0){const g=ease(clamp(k/1.6))*(1-ease(clamp((t-wt(9,'trying')+.3)/.5)));pos.lerp(V(BX+.05,1.6,-1.65),g);sc=lerp(1,2.2,g)}
      p.position.copy(pos);p.scale.setScalar(Math.max(.01,sc))});
     phoneL.intensity=1.5;phoneL.position.set(BX,1.6,-2.2);
     if(sn==='bed_memories'){Object.assign(pose,{eyes:blink(t)?'closed':'wide',look:[Math.sin(t*2.2),-.4],mouth:'wobble',arms:[[-20,60],[20,-60]],sweat:k>2});
-     const e=ease(u);setCam(orbit(V(BX,1.3,-2.75),lerp(50,-30,e),lerp(14,22,e),lerp(3.0,2.5,e)).add(hand(t)),V(BX,1.3,-2.8),0,40)}
-    else{rec=clamp(k/.4)*(Math.floor(t*2)%2?1:.85);const hide=wt(9,'three');const h=clamp((t-hide)/.6);
+     const e=ease(u);
+     if(S.i===7)setCam(orbit(V(BX,1.3,-2.75),lerp(55,-20,e),lerp(14,24,e),lerp(3.0,2.4,e)).add(hand(t)),V(BX,1.35,-2.8),0,40);
+     else{const sp=wt(8,'spotlight');const g=clamp((t-sp)/.3);bspot.intensity=g*40;cone.material.opacity=g*.16;
+      if(t>sp)Object.assign(pose,{eyes:'wide',mouth:'o',look:[0,-1],arms:[[-120,-20],[120,20]]});
+      setCam(orbit(V(BX,1.3,-2.75),lerp(-20,-60,e),lerp(24,10,e),lerp(2.4,2.9,e)).add(hand(t)),V(BX,lerp(1.35,1.55,e),-2.8),0,40)}}
+    else{rec=clamp(k/.4)*(Math.floor(t*2)%2?1:.85);const hide=wt(9,'trying');const h=clamp((t-hide)/.6);
      Object.assign(pose,{eyes:'wide',look:[.2,.1],mouth:'wobble',arms:[[-30,40],[30,-40]],sweat:1});
      tg.g.position.y=.66-150*1.6/550-.4*ease(h);BED.userData.blanket.scale.y=.75+.5*ease(h);
      if(t<hide-.3){const e=ease(k/(hide-.3-S.t0+S.t0));setCam(orbit(V(BX+.05,1.55,-1.9),lerp(35,15,ease(clamp(k/3))),lerp(15,8,ease(clamp(k/3))),lerp(2.8,2.0,ease(clamp(k/3)))),V(BX+.05,1.55,-1.7),0,40)}
@@ -342,7 +352,7 @@ window.frame=async function(t){await bigPanelP;await arcPanelP;
  }
  // ===== CAFÉ shots =====
  if(sn.startsWith('cafe')){scene=CAFE;filt='sepia(.28) saturate(1.15)';const k=t-S.t0;
-  const youT=wt(6,'You'),freezeT=sh('cafe_freeze').t0;const frozen=t>=freezeT;
+  const youT=wt(5,'you'),freezeT=sh('cafe_freeze').t0;const frozen=t>=freezeT;
   // waiter walks in during cafe_in, stands at the table after
   const wIn=sh('cafe_in'),walkE=clamp((t-wIn.t0-1.0)/2.6);const wx=lerp(3.2,.78,ease(walkE)),wz=lerp(.9,.05,ease(walkE));waiter.g.position.set(wx,0,wz);
   const walking=walkE>0&&walkE<1&&!frozen;const ph=t*9;
@@ -385,7 +395,7 @@ window.frame=async function(t){await bigPanelP;await arcPanelP;
  // ===== ARCHIVE =====
  if(sn==='archive'){scene=ARC;const k=t-S.t0;const D=S.t1-S.t0;const z=lerp(1.5,-11.2,ease(clamp(k/(D-.2))));
   hmmArc.g.position.set(.25,Math.abs(Math.sin(t*8))*.025,z);const s=Math.sin(t*8);
-  const forgetT=wt(10,'forget'),keepT=wt(10,'keeps');
+  const forgetT=wt(10,'forget'),keepT=wt(10,'keep');
   keyJar.visible=true;{const zf=lerp(1.5,-11.2,ease(clamp((forgetT-S.t0)/(D-.2))));keyJar.position.set(-.75,1.25+Math.sin(t*2)*.03,zf-1.0)}const vk=clamp((t-forgetT-.3)/.5);keyJar.scale.setScalar(Math.max(.001,1-vk));keyJarGlow.material.opacity=.5*(1-vk)*(0.6+.4*Math.sin(t*30));
   poof.forEach((p,i)=>{const a=clamp((t-forgetT-.3)/1.2);p.visible=a>0&&a<1;const ang=i*2.4;p.position.set(keyJar.position.x+Math.cos(ang)*a*.5,keyJar.position.y+Math.sin(ang)*a*.4+a*.2,keyJar.position.z+Math.sin(i)*.2);p.material.opacity=1-a});
   const bj=clamp((t-keepT)/.6);bigJarLight.intensity=lerp(0,7,bj)*(1+.1*Math.sin(t*6));bigJar.scale.setScalar(lerp(.7,1,eo(bj)));if(arcPanel){arcPanel.lookAt(cam.position.x,arcPanel.getWorldPosition(V(0,0,0)).y,cam.position.z)}
@@ -418,7 +428,7 @@ window.frame=async function(t){await bigPanelP;await arcPanelP;
 };
 {const W=['WHY','YOUR','BRAIN','REPLAYS'],W2=['EMBARRASSING','MOMENTS','AT'];
  $('title').innerHTML=`<span class="l">${W.map(w=>`<span class="s">${w}</span>`).join(' ')}</span><span class="l">${W2.map(w=>`<span class="s">${w}</span>`).join(' ')} <span class="s r">3 AM</span></span><span class="sm"><span class="s">HMM. PSYCHOLOGY</span></span>`}
-await document.fonts.load('700 60px Mont');
+await document.fonts.load('700 60px Mont');await document.fonts.load('900 60px Mont');await document.fonts.load('800 60px Pop');
 await window.frame(0);
 document.body.dataset.ready=1;
 </script></body></html>

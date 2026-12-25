@@ -1,7 +1,7 @@
 // node render3.js fromFrame toFrame out.mp4  | node render3.js shots t1,t2,... (stills to scratchpad)
 const {chromium}=require('playwright');const {spawn}=require('child_process');const fs=require('fs');const path=require('path');
 const ROOT=path.join(__dirname,'..'),FPS=30;
-const CT={js:'text/javascript',png:'image/png',jpg:'image/jpeg',ttf:'font/ttf',html:'text/html'};
+const CT={js:'text/javascript',png:'image/png',jpg:'image/jpeg',ttf:'font/ttf',woff2:'font/woff2',html:'text/html'};
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});
 p.on('pageerror',e=>console.log('ERR',e.message));
 await p.route('http://local.test/**',r=>{const f=path.join(ROOT,decodeURIComponent(new URL(r.request().url()).pathname));
