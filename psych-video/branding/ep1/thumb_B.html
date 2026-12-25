@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:900;src:url(../../fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(../../fonts/poppins-latin-800-normal.woff2)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}
+.bg{position:absolute;inset:-30px;background-size:cover;background-position:center;filter:blur(5px) brightness(.55) saturate(1.2)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 45%,rgba(0,0,0,.7) 100%)}
+svg{position:absolute;inset:0}
+.big{position:absolute;font-family:Mont;font-weight:900;color:#fff;line-height:.95;text-shadow:0 8px 0 #16141b,0 0 40px rgba(0,0,0,.7);-webkit-text-stroke:3px #16141b;paint-order:stroke fill;letter-spacing:-1px}
+.pill{position:absolute;font-family:Pop;font-weight:800;border:5px solid #16141b;border-radius:18px;padding:4px 22px;box-shadow:0 7px 0 #16141b}
+.clock{position:absolute;font-family:monospace;font-weight:bold;color:#ff3b4a;background:#0b0b12;border:6px solid #2b2546;border-radius:16px;padding:0 22px;text-shadow:0 0 18px #ff3b4a;box-shadow:0 8px 0 #16141b}
+</style><script src="../../proto/guy.js"></script></head><body><div class="bg" style="background-image:url(bg_amyg.jpg)"></div><div class="vig"></div><svg id="sv" width="1280" height="720"></svg>
+<div class="big" style="left:560px;top:110px;font-size:122px">CRINGE</div>
+<div class="big" style="left:560px;top:232px;font-size:150px;color:#ff3b4a">ALARM!</div>
+<div class="pill" style="left:590px;top:432px;font-size:44px;background:#ffd23f;color:#16141b;transform:rotate(-2deg)">EVERY NIGHT AT 3 AM</div><script>const K="#16141b";let s="";
+s+=`<circle cx="300" cy="300" r="320" fill="#ff2020" opacity=".18"/>`;
+for(const [x,y,r] of [[300,120,150],[300,120,95]])s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#ff3b3b" opacity=".18"/>`;
+s+=`<rect x="250" y="120" width="100" height="36" rx="8" fill="#555" stroke="${K}" stroke-width="6"/><path d="M258 122 q42 -110 84 0z" fill="#ff3b3b" stroke="${K}" stroke-width="6"/><path d="M280 90 q8 -30 26 -36" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>`;
+s+=`<g stroke="#ffd23f" stroke-width="10" stroke-linecap="round"><path d="M170 70 l-40 -30"/><path d="M150 130 l-50 0"/><path d="M430 70 l40 -30"/><path d="M450 130 l50 0"/></g>`;
+s+=GUY({x:300,y:1070,s:2.2,arms:[[-150,-25],[150,25]],eyes:'wide',look:[0,-.6],mouth:'o',sweat:1,shirt:'#e2453c',shadow:false});
+// memory card falling
+s+=`<g transform="translate(600 520) rotate(6)"><rect width="300" height="180" rx="16" fill="#f6d7a8" stroke="${K}" stroke-width="7"/><text x="150" y="80" font-family="Mont" font-weight="900" font-size="40" text-anchor="middle" fill="#ff3d5a">"YOU TOO!"</text><text x="150" y="140" font-family="Mont" font-weight="900" font-size="34" text-anchor="middle" fill="#16141b">2014</text></g>`;
+s+=`<g transform="translate(930 520) rotate(-5)"><rect width="300" height="150" rx="16" fill="#e2453c" stroke="${K}" stroke-width="7"/><text x="150" y="98" font-family="Mont" font-weight="900" font-size="62" text-anchor="middle" fill="#fff">REPLAY</text></g>`;document.getElementById("sv").innerHTML=s;document.fonts.ready.then(()=>document.body.dataset.ready=1);</script></body></html>
