@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Play;font-weight:400;src:url(../../fonts/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:Play;font-weight:400;font-style:italic;src:url(../../fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Play;font-weight:700;src:url(../../fonts/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Play;font-weight:700;font-style:italic;src:url(../../fonts/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Play;font-weight:900;src:url(../../fonts/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../../fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:300;src:url(../../fonts/inter-latin-300-normal.woff2)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0a0a0d}
+.edge{position:absolute;inset:0;box-shadow:inset 0 0 0 6px rgba(240,196,106,.0)}
+.abs{position:absolute}
+.h{white-space:nowrap;font-family:Play;color:#f3efe6;line-height:1;letter-spacing:-.5px;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.sc{font-family:Inter;font-weight:600;letter-spacing:7px;font-size:22px;color:#c9a45c}
+.brand{font-family:Inter;font-weight:600;letter-spacing:5px;font-size:15px;color:rgba(243,239,230,.45)}
+.led{font-family:"DejaVu Sans Mono",monospace;font-weight:bold;color:#ff3b30;text-shadow:0 0 12px #ff3b30,0 0 40px rgba(255,40,30,.7)}
+.grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:screen}
+</style><script src="../../proto/guy.js"></script></head><body>
+<div class="abs" style="inset:0;background:#13233d"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse at 30% 62%,rgba(122,211,255,.30),rgba(0,0,0,0) 45%)"></div><svg class="abs" width="1280" height="720" id="sv"></svg>
+<div class="abs h" style="left:650px;top:140px;font-size:118px;font-weight:900">It's not</div>
+<div class="abs h" style="left:650px;top:262px;font-size:118px;font-weight:900">laziness.</div>
+<div class="abs h" style="left:656px;top:404px;font-size:78px;font-style:italic;font-weight:700;color:#f0c46a">It's a feeling.</div>
+<div class="abs sc" style="left:660px;top:536px;font-size:22px;color:rgba(243,239,230,.75)">WHY YOU PROCRASTINATE</div>
+<div class="abs led" style="left:400px;top:70px;font-size:64px">2:00</div>
+<script>let s=`<defs><radialGradient id="gl"><stop offset="0" stop-color="#7ad3ff" stop-opacity=".45"/><stop offset="1" stop-color="#7ad3ff" stop-opacity="0"/></radialGradient></defs>`;
+s+=`<rect x="250" y="520" width="420" height="22" rx="6" fill="#6b4c33"/><rect x="270" y="542" width="20" height="180" fill="#4a3424"/><rect x="630" y="542" width="20" height="180" fill="#4a3424"/>`;
+s+=`<g transform="translate(470 392) skewX(-8)"><rect width="190" height="128" rx="8" fill="#c9ced8"/><rect x="9" y="9" width="172" height="110" fill="#fff"/><rect x="9" y="9" width="172" height="18" fill="#2f6fd6"/><text x="95" y="86" font-family="Inter" font-weight="600" font-size="24" text-anchor="middle" fill="#e2453c">0 words</text></g><rect x="455" y="514" width="225" height="8" rx="3" fill="#aab0bb"/>`;
+s+=GUY({x:300,y:690,s:1.75,face:1,arms:[[-20,30],[95,-95]],hand:(p1,p2)=>`<circle cx="${p2[0]+3}" cy="${p2[1]-30}" r="150" fill="url(#gl)"/><g transform="translate(${p2[0]-16} ${p2[1]-62})"><rect width="38" height="66" rx="7" fill="#2b2b33" stroke="#111" stroke-width="3"/><rect x="4" y="6" width="30" height="52" rx="3" fill="#7ad3ff"/></g>`,look:[.6,-.3],eyes:'open',mouth:'smile',shadow:false});
+document.getElementById('sv').innerHTML=s</script><div class="abs brand" style="left:48px;bottom:38px">HMM. PSYCHOLOGY</div><svg class="grain" width="1280" height="720"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.3"/></filter><rect width="1280" height="720" filter="url(#g)"/></svg></body></html>
