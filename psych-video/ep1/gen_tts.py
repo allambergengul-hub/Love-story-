@@ -1,13 +1,13 @@
 import re,sys,os,json,subprocess,numpy as np
-sys.path.insert(0,'.');from lines import L
+sys.path.insert(0,'.');import importlib;MOD=sys.argv[1] if len(sys.argv)>1 and not sys.argv[1].startswith('-') else 'lines';L=importlib.import_module(MOD).L;OUT='tts2' if MOD=='lines2' else 'tts'
 from kokoro_onnx import Kokoro
 K=Kokoro('/home/user/kokoro/kokoro-v1.0.onnx','/home/user/kokoro/voices-v1.0.bin')
-V={'N':('am_michael','en-us',1.13),'B':('am_puck','en-us',1.18),'W':('bm_lewis','en-gb',1.08),'H':('am_echo','en-us',1.12)}
+V={'N':('am_michael','en-us',1.13),'B':('am_puck','en-us',1.18),'W':('bm_lewis','en-gb',1.08),'H':('am_echo','en-us',1.12),'F':('am_fenrir','en-us',1.1),'A':('am_puck','en-us',1.2),'M':('bm_george','en-gb',1.05)}
 def trim(a,sr):
   idx=np.where(np.abs(a)>0.012)[0]
   return a[max(idx[0]-int(.03*sr),0):idx[-1]+int(.06*sr)]
 for i,(spk,disp,say,shot,ex) in enumerate(L):
-  out=f'tts/{i:03d}'
+  out=f'{OUT}/{i:03d}'
   if os.path.exists(out+'.json') and '-f' not in sys.argv:continue
   voice,lang,sp=V[spk];say=say or re.sub(r'[\^~]','',disp).replace('_',' ')
   sents=[s for s in re.split(r'(?<=[.!?])\s+',say.replace('…','...')) if s]

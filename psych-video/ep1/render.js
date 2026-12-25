@@ -6,7 +6,7 @@ const CT={js:'text/javascript',png:'image/png',jpg:'image/jpeg',ttf:'font/ttf',w
 p.on('pageerror',e=>console.log('ERR',e.message));
 await p.route('http://local.test/**',r=>{const f=path.join(ROOT,decodeURIComponent(new URL(r.request().url()).pathname));
  if(!fs.existsSync(f))return r.fulfill({status:404,body:''});r.fulfill({body:fs.readFileSync(f),contentType:CT[f.split('.').pop()]||'application/octet-stream'})});
-await p.goto('http://local.test/ep1/anim.html');await p.waitForSelector('body[data-ready]',{state:'attached',timeout:120000});
+await p.goto('http://local.test/ep1/'+(process.env.PAGE||'anim.html')+'');await p.waitForSelector('body[data-ready]',{state:'attached',timeout:120000});
 if(process.argv[2]=='shots'){let i=0;for(const t of process.argv[3].split(',')){await p.evaluate(t=>window.frame(t),+t);
   await p.screenshot({path:`/tmp/claude-0/s/572168442473/scratchpad/ep${i++}.jpg`,type:'jpeg',quality:85})}await b.close();return}
 const [from,to,out]=[+process.argv[2],+process.argv[3],process.argv[4]];
