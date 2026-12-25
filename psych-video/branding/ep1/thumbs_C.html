@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:900;src:url(../../fonts/montserrat-latin-900-normal.woff2)}
+@font-face{font-family:Pop;font-weight:800;src:url(../../fonts/poppins-latin-800-normal.woff2)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#000}
+.bg{position:absolute;inset:0}
+.vig{display:none}
+svg{position:absolute;inset:0}
+.big{position:absolute;font-family:Mont;font-weight:900;color:#fff;line-height:.95;text-shadow:0 8px 0 #16141b,0 0 40px rgba(0,0,0,.7);-webkit-text-stroke:3px #16141b;paint-order:stroke fill;letter-spacing:-1px}
+.pill{position:absolute;font-family:Pop;font-weight:800;border:5px solid #16141b;border-radius:18px;padding:4px 22px;box-shadow:0 7px 0 #16141b}
+.clock{position:absolute;font-family:monospace;font-weight:bold;color:#ff3b4a;background:#0b0b12;border:6px solid #2b2546;border-radius:16px;padding:0 22px;text-shadow:0 0 18px #ff3b4a;box-shadow:0 8px 0 #16141b}
+</style><script src="../../proto/guy.js"></script></head><body><div class="bg" style="background:#2f6fd6"></div><div class="vig"></div><svg id="sv" width="1280" height="720"></svg>
+<div class="big" style="left:640px;top:90px;font-size:92px">NOBODY</div>
+<div class="big" style="left:640px;top:184px;font-size:92px">REMEMBERS</div>
+<div class="big" style="left:640px;top:278px;font-size:104px;color:#ffd23f">BUT YOU</div>
+<div class="pill" style="left:660px;top:430px;font-size:40px;background:#fff;color:#16141b;transform:rotate(-2deg)">Waiter: Enjoy! &nbsp;Me: <span style="color:#ff3d5a">You too!</span></div><script>const K="#16141b";let s="";
+
+s+=GUY({x:300,y:700,s:1.75,arms:[[-30,40],[-10,-150]],frontArm:0,head:{rot:-6},eyes:'closed',mouth:'wobble',sweat:1,shadow:false});
+for(const [x,f,c] of [[60,1,'#41b3a3'],[540,-1,'#e27d60'],[1130,-1,'#c38d9e']])s+=GUY({x,y:760,s:.85,face:f,shirt:c,mouth:'smile',eyes:'open',look:[f*.3,1],arms:[[-20,30],[40,-100]],shadow:false,hand:(p1,p2)=>`<rect x="${p2[0]-12}" y="${p2[1]-40}" width="24" height="42" rx="5" fill="#2b2b33" stroke="#16141b" stroke-width="4"/>`});document.getElementById("sv").innerHTML=`<defs><filter id="st" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="9" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="w"/><feMorphology in="SourceAlpha" operator="dilate" radius="13" result="d2"/><feFlood flood-color="#16141b"/><feComposite in2="d2" operator="in" result="k"/><feOffset in="k" dy="8" result="ko"/><feMerge><feMergeNode in="ko"/><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><g filter="url(#st)">`+s+`</g>`;document.fonts.ready.then(()=>document.body.dataset.ready=1);</script></body></html>
