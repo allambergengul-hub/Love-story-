@@ -69,3 +69,4 @@ psych-video/ep1/*.mp4
 psych-video/ep1/segs2/
 psych-video/ep1/tts2/*.wav
 psych-video/ep1/mix2.wav
+__pycache__/
