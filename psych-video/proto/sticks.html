@@ -1,0 +1,110 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:700;src:url(../fonts/Montserrat-700.ttf)}
+@font-face{font-family:Mont;font-weight:600;src:url(../fonts/Montserrat-600.ttf)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#f7f5f0}
+.n{position:absolute;font-family:Mont;font-weight:700;color:#1d1b22;transform:translateX(-50%);text-align:center;width:360px}
+.n b{display:inline-block;font-size:38px;color:#fff;background:#1d1b22;border-radius:50%;width:60px;height:60px;line-height:60px}
+.n span{display:block;margin-top:8px;font-size:30px}
+.n i{display:block;font-style:normal;font-weight:600;font-size:20px;color:#6d6875;margin-top:4px}
+</style></head><body>
+<svg id="sv" width="1920" height="1080" style="position:absolute;inset:0"></svg>
+<script>
+const K='#1d1b22', LW=7;
+const HC=[0,-330], HR=55;
+const line=(d,w=LW,c=K)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const q=(a,b,c)=>`M${a[0]} ${a[1]} Q${b[0]} ${b[1]} ${c[0]} ${c[1]}`;
+const mitt=(x,y,a=0)=>`<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-10 -4 Q-13 12 -2 14 Q11 15 11 2 Q11 -8 0 -9 Q-9 -9 -10 -4Z" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M-10 2 Q-17 0 -15 -6" fill="#fff" stroke="${K}" stroke-width="4" stroke-linecap="round"/></g>`;
+const shoe=(x,y,d,c='#1d1b22')=>`<path d="M${x-12*d} ${y+6} Q${x-14*d} ${y-10} ${x+4*d} ${y-10} Q${x+28*d} ${y-10} ${x+32*d} ${y+2} Q${x+32*d} ${y+8} ${x+22*d} ${y+8} Z" fill="${c}" stroke="${K}" stroke-width="4"/>`;
+const head=(extra='')=>`<circle cx="${HC[0]}" cy="${HC[1]}" r="${HR}" fill="#fff" stroke="${K}" stroke-width="6"/>`+extra;
+const eyesLine=(dx=0)=>line(`M${-16+dx} -350 L${-16+dx} -326 M${16+dx} -350 L${16+dx} -326`,6);
+const eyesDot=(dx=0,dy=0)=>`<ellipse cx="${-17+dx}" cy="${-336+dy}" rx="6" ry="9" fill="${K}"/><ellipse cx="${17+dx}" cy="${-336+dy}" rx="6" ry="9" fill="${K}"/>`;
+const eyesClosed=()=>line('M-28 -334 Q-17 -324 -6 -334 M6 -334 Q17 -324 28 -334',5);
+const smile=(dx=0,w=16)=>line(`M${-w+dx} -306 Q${dx} -294 ${w+dx} -306`,5);
+const smirk=()=>line('M-10 -304 Q8 -298 20 -310',5);
+// default body pieces
+const torso=()=>line('M0 -275 L0 -150');
+const legs=(l=[[-14,-75],[-24,0]],r=[[14,-75],[26,0]])=>line(q([0,-150],l[0],l[1]))+line(q([0,-150],r[0],r[1]));
+const armsDown=()=>line(q([0,-255],[-30,-205],[-40,-158]))+line(q([0,-255],[30,-205],[40,-158]))+mitt(-40,-150,10)+mitt(40,-150,-10);
+const sh=(rx=70)=>`<ellipse cx="0" cy="8" rx="${rx}" ry="11" fill="#000" opacity=".12"/>`;
+
+const C=[
+ {n:'Ivy',d:'long purple hair',draw:()=>{let s=sh();
+   s+=`<path d="M-58 -350 C-66 -280 -70 -240 -56 -214 C-36 -222 -20 -230 -6 -246 L6 -246 C20 -230 36 -222 56 -214 C70 -240 66 -280 58 -350 C48 -400 -48 -400 -58 -350Z" fill="#8e5bd9" stroke="${K}" stroke-width="5"/>`;
+   s+=torso()+legs()+shoe(-24,0,-1,'#8e5bd9')+shoe(26,0,1,'#8e5bd9');
+   s+=line(q([0,-255],[-46,-212],[-14,-178]))+mitt(-12,-172,-60)+line(q([0,-255],[30,-205],[40,-158]))+mitt(40,-150,-10);
+   s+=head()+`<path d="M-56 -340 C-50 -396 30 -400 52 -360 C30 -372 0 -370 -20 -346 C-30 -330 -44 -318 -56 -300Z" fill="#8e5bd9" stroke="${K}" stroke-width="5"/><path d="M-10 -372 q8 -8 18 -6" stroke="#b892f0" stroke-width="4" fill="none"/>`;
+   s+=line('M4 -350 L4 -328 M30 -350 L30 -328',6)+line('M2 -306 Q16 -296 30 -306',5);return s}},
+ {n:'Doc',d:'the psychologist',draw:()=>{let s=sh();
+   s+=legs()+shoe(-24,0,-1)+shoe(26,0,1);
+   s+=`<path d="M-34 -262 Q0 -274 34 -262 L44 -128 L-44 -128Z" fill="#fff" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><path d="M-12 -268 L0 -230 L12 -268" fill="#3a4a6a" stroke="${K}" stroke-width="4"/><path d="M0 -230 L0 -130" stroke="${K}" stroke-width="3"/><path d="M-12 -268 L-20 -220 M12 -268 L20 -220" stroke="${K}" stroke-width="4"/>`;
+   s+=`<rect x="14" y="-200" width="18" height="16" fill="none" stroke="${K}" stroke-width="3"/><path d="M22 -210 L22 -196" stroke="#2f7de1" stroke-width="4" stroke-linecap="round"/>`;
+   s+=line(q([-30,-256],[-50,-205],[-44,-160]),14,K)+line(q([-30,-256],[-50,-205],[-44,-160]),7,'#fff')+mitt(-44,-152,8);
+   s+=line(q([30,-256],[56,-220],[40,-196]),14,K)+line(q([30,-256],[56,-220],[40,-196]),7,'#fff');
+   s+=`<rect x="10" y="-232" width="46" height="62" rx="4" fill="#c99a5b" stroke="${K}" stroke-width="4" transform="rotate(-12 33 -201)"/><rect x="16" y="-224" width="34" height="46" fill="#fff" stroke="${K}" stroke-width="2.5" transform="rotate(-12 33 -201)"/>`+mitt(40,-196,-30);
+   s+=head()+`<path d="M-48 -362 Q-30 -398 10 -392 Q42 -390 50 -360 Q30 -376 8 -372 Q-20 -380 -48 -362Z" fill="${K}"/>`;
+   s+=`<circle cx="-18" cy="-336" r="15" fill="none" stroke="${K}" stroke-width="4"/><circle cx="18" cy="-336" r="15" fill="none" stroke="${K}" stroke-width="4"/>`+line('M-3 -338 L3 -338',4)+eyesDot(0,1).replace(/rx="6" ry="9"/g,'rx="4" ry="6"')+smile(0,13);return s}},
+ {n:'Spike',d:'spiky hair, full of energy',draw:()=>{let s=sh();
+   s+=legs([[-24,-78],[-40,0]],[[22,-78],[36,0]])+shoe(-40,0,-1,'#e8463a')+shoe(36,0,1,'#e8463a');
+   s+=`<path d="M-24 -262 Q0 -270 24 -262 L28 -196 L-28 -196Z" fill="#fff" stroke="${K}" stroke-width="5"/>`;[-244,-228,-212].forEach(y=>s+=`<path d="M-26 ${y} L26 ${y}" stroke="#e8463a" stroke-width="7"/>`);
+   s+=`<path d="M-24 -262 Q0 -270 24 -262 L28 -196 L-28 -196Z" fill="none" stroke="${K}" stroke-width="5"/>`+line('M0 -196 L0 -150');
+   s+=line(q([-20,-256],[-60,-270],[-70,-320]))+mitt(-72,-330,170)+line(q([20,-256],[56,-220],[48,-176]))+mitt(48,-168,-12);
+   s+=head();
+
+   s+=`<path d="M-50 -350 L-62 -392 L-36 -378 L-30 -420 L-10 -386 L4 -430 L16 -388 L40 -414 L36 -376 L64 -380 L50 -348 Q20 -362 -8 -360 Q-30 -360 -50 -350Z" fill="#ff8a1f" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`;
+   s+=eyesDot(2,4)+`<path d="M-18 -312 Q0 -284 20 -312Z" fill="#5a2430" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`;return s}},
+ {n:'Aura',d:'mood glows around him',draw:()=>{let s=`<ellipse cx="0" cy="-200" rx="120" ry="260" fill="url(#aura)"/>`+sh();
+   s+=torso()+legs()+shoe(-24,0,-1,'#fff')+shoe(26,0,1,'#fff')+armsDown()+head()+eyesLine()+smile();
+   [[-100,-380],[96,-300],[-90,-150],[100,-120],[-60,-470]].forEach(([x,y],i)=>s+=`<path d="M${x} ${y-10} L${x+3} ${y-3} L${x+10} ${y} L${x+3} ${y+3} L${x} ${y+10} L${x-3} ${y+3} L${x-10} ${y} L${x-3} ${y-3}Z" fill="#3fd0c9"/>`);return s}},
+ {n:'Scribe',d:'always taking notes',draw:()=>{let s=sh();
+   s+=torso()+legs()+shoe(-24,0,-1)+shoe(26,0,1);
+   s+=line(q([0,-255],[20,-195],[56,-212]))+line(q([0,-255],[40,-200],[90,-230]));
+   s+=`<rect x="58" y="-290" width="56" height="78" rx="3" fill="#fffbe8" stroke="${K}" stroke-width="4" transform="rotate(18 86 -251)"/>`;[0,1,2,3].forEach(i=>s+=`<path d="M${66+i*2} ${-272+i*14} l36 ${10}" stroke="#9aa3b5" stroke-width="2.5" transform="rotate(18 86 -251)"/>`);
+   s+=mitt(92,-232,-20)+`<rect x="38" y="-246" width="40" height="8" rx="3" fill="#ffcf3a" stroke="${K}" stroke-width="3" transform="rotate(-35 58 -242)"/>`+mitt(56,-212,30);
+   s+=head()+line('M-12 -384 Q-6 -402 6 -396 M2 -385 Q12 -404 24 -394 M-26 -380 Q-26 -396 -16 -398',5);
+   s+=line('M-2 -360 Q8 -366 18 -362 M24 -362 Q32 -366 40 -360',4.5)+`<ellipse cx="8" cy="-340" rx="5.5" ry="8" fill="${K}"/><ellipse cx="32" cy="-340" rx="5.5" ry="8" fill="${K}"/>`+line('M-6 -312 Q14 -296 34 -312',5);return s}},
+ {n:'Kai',d:'beanie & big headphones',draw:()=>{let s=sh();
+   s+=legs()+shoe(-24,0,-1,'#f4f1ea')+shoe(26,0,1,'#f4f1ea');
+   s+=`<path d="M-30 -264 Q0 -274 30 -264 Q38 -210 34 -160 L-34 -160 Q-38 -210 -30 -264Z" fill="#2e9e6b" stroke="${K}" stroke-width="5"/><path d="M-16 -200 L16 -200 L14 -176 L-14 -176Z" fill="#26855a" stroke="${K}" stroke-width="3"/>`;
+   s+=line(q([-28,-256],[-48,-205],[-42,-162]),16,K)+line(q([-28,-256],[-48,-205],[-42,-162]),9,'#2e9e6b')+mitt(-42,-154,8);
+   s+=line(q([28,-256],[48,-205],[42,-162]),16,K)+line(q([28,-256],[48,-205],[42,-162]),9,'#2e9e6b')+mitt(42,-154,-8);
+   s+=head()+`<path d="M-54 -346 C-56 -392 -26 -404 0 -404 C26 -404 56 -392 54 -346Z" fill="#e2453c" stroke="${K}" stroke-width="5"/><rect x="-58" y="-356" width="116" height="20" rx="9" fill="#c9352d" stroke="${K}" stroke-width="5"/>`;
+   s+=line('M-62 -330 Q-66 -410 0 -414 Q66 -410 62 -330',8,K)+`<rect x="-74" y="-352" width="22" height="42" rx="10" fill="#2b2b33" stroke="${K}" stroke-width="4"/><rect x="52" y="-352" width="22" height="42" rx="10" fill="#2b2b33" stroke="${K}" stroke-width="4"/>`;
+   s+=eyesDot(0,8)+smile(0,14).replace(/-306/g,'-300').replace('-294','-288');return s}},
+ {n:'Sprout',d:'calm, growing every day',draw:()=>{let s=sh();
+   s+=torso()+legs()+shoe(-24,0,-1,'#7cc46b')+shoe(26,0,1,'#7cc46b')+armsDown();
+   s+=line('M0 -385 Q-4 -410 4 -430',5,'#3f8f3a')+`<path d="M2 -418 C-30 -440 -42 -416 -30 -404 C-18 -396 -4 -404 2 -418Z" fill="#7cc46b" stroke="${K}" stroke-width="4"/><path d="M4 -428 C30 -456 46 -432 36 -418 C26 -408 10 -414 4 -428Z" fill="#9bdc84" stroke="${K}" stroke-width="4"/>`;
+   s+=head()+eyesClosed()+smile(0,13)+`<ellipse cx="-34" cy="-312" rx="9" ry="5" fill="#ffb3b3" opacity=".7"/><ellipse cx="34" cy="-312" rx="9" ry="5" fill="#ffb3b3" opacity=".7"/>`;return s}},
+ {n:'Nova',d:'bun & yellow raincoat',draw:()=>{let s=sh();
+   s+=legs()+`<path d="M-34 -18 L-12 -18 L-10 6 L-40 6Z M12 -18 L36 -18 L40 6 L10 6Z" fill="#ffcf3a" stroke="${K}" stroke-width="4" stroke-linejoin="round"/>`;
+   s+=`<path d="M-30 -262 Q0 -272 30 -262 L48 -118 Q0 -108 -48 -118Z" fill="#ffcf3a" stroke="${K}" stroke-width="5"/><path d="M0 -262 L0 -112" stroke="${K}" stroke-width="3"/>`;[-236,-206,-176,-146].forEach(y=>s+=`<circle cx="8" cy="${y}" r="3.5" fill="${K}"/>`);
+   s+=`<path d="M-30 -266 Q0 -246 30 -266 Q40 -286 30 -290 Q0 -276 -30 -290 Q-40 -286 -30 -266Z" fill="#f0b81e" stroke="${K}" stroke-width="4"/>`;
+   s+=line(q([-28,-256],[-58,-205],[-50,-162]),16,K)+line(q([-28,-256],[-58,-205],[-50,-162]),9,'#ffcf3a')+mitt(-50,-154,8);
+   s+=line(q([28,-256],[58,-205],[50,-162]),16,K)+line(q([28,-256],[58,-205],[50,-162]),9,'#ffcf3a')+mitt(50,-154,-8);
+   s+=`<circle cx="0" cy="-398" r="22" fill="#5a3a28" stroke="${K}" stroke-width="5"/>`+head()+`<path d="M-55 -336 Q-50 -388 0 -386 Q50 -388 55 -336 Q40 -364 0 -364 Q-40 -364 -55 -336Z" fill="#5a3a28" stroke="${K}" stroke-width="5"/>`;
+   s+=eyesDot(0,4)+smile(0,12);return s}},
+ {n:'Shade',d:'the cool skeptic',draw:()=>{let s=sh();
+   s+=legs([[-10,-75],[-18,0]],[[18,-75],[30,0]])+shoe(-18,0,-1)+shoe(30,0,1);
+   s+=`<path d="M-32 -264 Q0 -274 32 -264 Q40 -210 36 -150 L-36 -150 Q-40 -210 -32 -264Z" fill="#26252c" stroke="${K}" stroke-width="5"/><path d="M-20 -196 L20 -196 L18 -168 L-18 -168Z" fill="#1a191f" stroke="#444" stroke-width="3"/>`;
+   s+=line(q([-30,-256],[-50,-215],[-16,-184]),16,K)+line(q([-30,-256],[-50,-215],[-16,-184]),9,'#26252c')+line(q([30,-256],[50,-215],[16,-184]),16,K)+line(q([30,-256],[50,-215],[16,-184]),9,'#26252c');
+   s+=`<path d="M-64 -320 C-70 -400 -30 -414 0 -414 C30 -414 70 -400 64 -320 L52 -290 Q40 -330 0 -330 Q-40 -330 -52 -290Z" fill="#26252c" stroke="${K}" stroke-width="5"/>`;
+   s+=head()+`<path d="M-62 -336 C-58 -400 58 -400 62 -336 Q50 -376 0 -376 Q-50 -376 -62 -336Z" fill="#26252c" stroke="${K}" stroke-width="5"/>`;
+   s+=`<path d="M-44 -344 L-4 -344 L-8 -324 Q-24 -318 -40 -326Z M4 -344 L44 -344 L40 -326 Q24 -318 8 -324Z" fill="${K}"/><path d="M-4 -342 L4 -342" stroke="${K}" stroke-width="4"/><path d="M-34 -340 L-26 -332" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`+smirk();return s}},
+ {n:'Sage',d:'the wise grandpa',draw:()=>{let s=sh();
+   s+=legs([[-12,-75],[-22,0]],[[12,-75],[24,0]])+shoe(-22,0,-1,'#6b4a2a')+shoe(24,0,1,'#6b4a2a');
+   s+=`<path d="M-30 -264 Q0 -274 30 -264 Q40 -200 36 -140 L-36 -140 Q-40 -200 -30 -264Z" fill="#a86b3c" stroke="${K}" stroke-width="5"/><path d="M-10 -268 L0 -236 L10 -268" fill="#fff" stroke="${K}" stroke-width="3"/><path d="M0 -236 L0 -142" stroke="${K}" stroke-width="3"/>`;[-220,-196,-172].forEach(y=>s+=`<circle cx="6" cy="${y}" r="3.5" fill="#f2d5a0" stroke="${K}" stroke-width="1.5"/>`);
+   s+=line(q([-28,-256],[-48,-205],[-42,-162]),16,K)+line(q([-28,-256],[-48,-205],[-42,-162]),9,'#a86b3c')+mitt(-42,-154,8);
+   s+=line(q([28,-256],[58,-216],[46,-190]),16,K)+line(q([28,-256],[58,-216],[46,-190]),9,'#a86b3c');
+   s+=`<path d="M30 -214 L64 -214 L60 -176 Q47 -170 34 -176Z" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M64 -206 Q76 -204 72 -190 Q70 -184 62 -186" fill="none" stroke="${K}" stroke-width="4"/>`+mitt(46,-188,-20);
+   s+=line('M40 -226 q-6 -10 2 -18 t0 -18 M52 -226 q-6 -10 2 -18 t0 -18',3.5,'#9aa3b5');
+   s+=head()+`<path d="M-55 -330 Q-62 -370 -38 -372 Q-46 -352 -44 -330Z M55 -330 Q62 -370 38 -372 Q46 -352 44 -330Z" fill="#d9dbe2" stroke="${K}" stroke-width="4"/>`;
+   s+=line('M-30 -352 Q-18 -360 -6 -352 M6 -352 Q18 -360 30 -352',6,'#9aa0ad')+eyesClosed().replace(/-334/g,'-338').replace(/-324/g,'-330');
+   s+=`<path d="M-30 -312 Q-14 -324 0 -314 Q14 -324 30 -312 Q24 -298 0 -306 Q-24 -298 -30 -312Z" fill="#d9dbe2" stroke="${K}" stroke-width="4"/>`;return s}},
+];
+const DEFS=`<defs><radialGradient id="aura" cx="50%" cy="50%" r="50%"><stop offset=".25" stop-color="#3fd0c9" stop-opacity=".55"/><stop offset=".75" stop-color="#a98bff" stop-opacity=".25"/><stop offset="1" stop-color="#a98bff" stop-opacity="0"/></radialGradient></defs>`;
+const page=+(new URLSearchParams(location.search).get('p')||1);
+let body='',lab='';
+C.slice((page-1)*5,page*5).forEach((c,i)=>{const k=(page-1)*5+i+1,x=210+i*375,y=810;
+ body+=`<g transform="translate(${x} ${y}) scale(1.4)">${c.draw()}</g>`;
+ lab+=`<div class="n" style="left:${x}px;top:${y+32}px"><b>${k}</b><span>${c.n}</span><i>${c.d}</i></div>`});
+document.getElementById('sv').innerHTML=DEFS+body;document.body.insertAdjacentHTML('beforeend',lab);document.body.dataset.ready=1;
+</script></body></html>
