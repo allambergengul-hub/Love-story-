@@ -74,3 +74,7 @@ psych-video/ep2/segs/
 psych-video/ep2/tts/*.wav
 psych-video/ep2/mix.wav
 psych-video/ep2/*.mp4
+psych-video/ep3/segs/
+psych-video/ep3/tts/*.wav
+psych-video/ep3/mix.wav
+psych-video/ep3/*.mp4
