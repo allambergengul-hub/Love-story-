@@ -1,0 +1,181 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:700;src:url(../fonts/Montserrat-700.ttf)}
+@font-face{font-family:Mont;font-weight:600;src:url(../fonts/Montserrat-600.ttf)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:radial-gradient(ellipse at 50% 38%,#f4efe6,#d9d1c3 85%)}
+.n{position:absolute;font-family:Mont;font-weight:700;color:#231e2b;transform:translateX(-50%);text-align:center;width:360px}
+.n b{display:inline-block;font-size:44px;color:#fff;background:#ff6b5a;border-radius:50%;width:66px;height:66px;line-height:66px;box-shadow:0 4px 0 #231e2b}
+.n span{display:block;margin-top:10px;font-size:30px}
+.n i{display:block;font-style:normal;font-weight:600;font-size:20px;color:#5b5466;margin-top:4px}
+</style></head><body>
+<svg id="sv" width="1920" height="1080" style="position:absolute;inset:0"></svg>
+<script>
+const OL='#231e2b';
+const f=n=>(+n).toFixed(1);
+const sh=(rx=90)=>`<ellipse cx="0" cy="6" rx="${rx}" ry="13" fill="#000" opacity=".16"/>`;
+function tube(d,w,col,olw=6){return `<path d="${d}" fill="none" stroke="${OL}" stroke-width="${w+olw}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`}
+function shoe(x,y,dir,col='#fff',sole='#e8e2f0'){return `<path d="M${x-16*dir} ${y+8} Q${x-20*dir} ${y-12} ${x} ${y-12} Q${x+30*dir} ${y-12} ${x+40*dir} ${y+2} Q${x+42*dir} ${y+10} ${x+30*dir} ${y+10} Z" fill="${col}" stroke="${OL}" stroke-width="4"/><path d="M${x-16*dir} ${y+6} L${x+38*dir} ${y+6}" stroke="${sole}" stroke-width="4"/>`}
+function glove(x,y,col='#fff',r=14){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="${OL}" stroke-width="4"/>`}
+function eyes(x1,x2,y,rx,ry,look=[0,0],pr=.42,col='#fff'){let s='';for(const x of [x1,x2]){s+=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${col}" stroke="${OL}" stroke-width="4"/>`;
+ const px=x+look[0]*rx*.4,py=y+look[1]*ry*.4;s+=`<circle cx="${px}" cy="${py}" r="${rx*pr}" fill="${OL}"/><circle cx="${px+rx*.15}" cy="${py-rx*.17}" r="${rx*.13}" fill="#fff"/>`}return s}
+function symPath(cx,cy,rx,ry,fn,n=40){const R=[],L=[];for(let i=0;i<=n;i++){const t=i/n*Math.PI,r=fn(t);R.push([cx+Math.sin(t)*rx*r,cy-Math.cos(t)*ry*r])}
+ for(let i=n;i>=0;i--)L.push([2*cx-R[i][0],R[i][1]]);const P=R.concat(L.slice(1));let d=`M${f(P[0][0])} ${f(P[0][1])}`;
+ for(let i=1;i<P.length-1;i++){const m=[(P[i][0]+P[i+1][0])/2,(P[i][1]+P[i+1][1])/2];d+=` Q${f(P[i][0])} ${f(P[i][1])} ${f(m[0])} ${f(m[1])}`}return d+'Z'}
+
+// 1. BLOT – a living Rorschach inkblot
+function c1(){let s=sh(100);
+ s+=tube('M-34 -110 Q-40 -60 -40 -10',22,'#17131f')+tube('M34 -110 Q40 -60 40 -10',22,'#17131f');
+ s+=`<ellipse cx="-44" cy="-4" rx="28" ry="13" fill="#17131f" stroke="${OL}" stroke-width="4"/><ellipse cx="44" cy="-4" rx="28" ry="13" fill="#17131f" stroke="${OL}" stroke-width="4"/>`;
+ s+=tube('M-112 -270 Q-160 -250 -168 -190',14,'#17131f')+tube('M112 -270 Q160 -250 168 -190',14,'#17131f');
+ s+=`<circle cx="-168" cy="-184" r="16" fill="#17131f"/><circle cx="168" cy="-184" r="16" fill="#17131f"/>`;
+ s+=`<path d="${symPath(0,-270,128,170,t=>1+.11*Math.sin(t*6+1)+.06*Math.sin(t*11)-.08*Math.exp(-((t-1.6)**2)*8))}" fill="url(#ink)" stroke="${OL}" stroke-width="4"/>`;
+ [].forEach(([x,y,h])=>s+=`<path d="M${x-9} ${y} L${x-9} ${y+h} A9 9 0 0 0 ${x+9} ${y+h} L${x+9} ${y}Z" fill="#17131f"/>`);
+ s+=`<ellipse cx="-55" cy="-360" rx="40" ry="22" fill="#9d86ff" opacity=".28" transform="rotate(-30 -55 -360)"/>`;
+ s+=eyes(-40,40,-300,30,37,[.2,0]);
+ s+=`<path d="M-26 -236 Q0 -214 26 -236" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`;
+ [[-150,-360,8],[150,-380,6],[-175,-300,5],[178,-310,9],[-140,-120,6],[150,-110,5]].forEach(([x,y,r])=>s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#17131f"/>`);
+ return s}
+// 2. LUMO – a lightbulb-headed person
+function c2(){let s=sh(80);
+ s+=`<circle cx="0" cy="-455" r="150" fill="url(#halo)"/>`;
+ s+=tube('M-18 -172 L-22 -12',24,'#2f3a56')+tube('M18 -172 L22 -12',24,'#2f3a56')+shoe(-24,-4,-1,'#f6f2ea')+shoe(24,-4,1,'#f6f2ea');
+ s+=tube('M-52 -318 Q-70 -250 -66 -196',22,'#e07a4f')+tube('M52 -318 Q70 -250 66 -196',22,'#e07a4f');
+ s+=glove(-66,-188,'#ffe0bd',13)+glove(66,-188,'#ffe0bd',13);
+ s+=`<path d="M-50 -335 Q0 -352 50 -335 L58 -190 Q0 -172 -58 -190Z" fill="#e07a4f" stroke="${OL}" stroke-width="4"/><path d="M-30 -338 Q0 -320 30 -338" fill="none" stroke="#b85a35" stroke-width="5"/>`;
+ [0,1,2,3].forEach(i=>s+=`<rect x="${-25+i*1.5}" y="${-380+i*11}" width="${50-i*3}" height="11" rx="4" fill="${i%2?'#9aa3ad':'#cfd5dc'}" stroke="${OL}" stroke-width="3"/>`);
+ s+=`<path d="M-24 -380 C-30 -410 -78 -420 -78 -470 A78 78 0 1 1 78 -470 C78 -420 30 -410 24 -380 Z" fill="url(#bulb)" stroke="${OL}" stroke-width="4"/>`;
+ s+=`<path d="M-8 -382 L-8 -420 M8 -382 L8 -420 M-8 -420 q4 -10 8 0 t8 0" fill="none" stroke="#e88a1a" stroke-width="3"/>`;
+ s+=`<path d="M-50 -505 A55 55 0 0 1 -10 -540" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85"/>`;
+ s+=`<circle cx="-24" cy="-468" r="8" fill="${OL}"/><circle cx="24" cy="-468" r="8" fill="${OL}"/><path d="M-18 -440 Q0 -426 18 -440" fill="none" stroke="${OL}" stroke-width="4.5" stroke-linecap="round"/>`;
+ [[-110,-520],[110,-500],[-95,-420],[100,-410]].forEach(([x,y],i)=>s+=`<path d="M${x} ${y} l${i%2?10:-10} -6" stroke="#ffcf3a" stroke-width="5" stroke-linecap="round"/>`);
+ return s}
+// 3. NOGGIN – a walking brain
+function c3(){let s=sh(90);
+ s+=tube('M-30 -250 Q-38 -130 -30 -12',13,'#ff9fb8')+tube('M30 -250 Q38 -130 30 -12',13,'#ff9fb8')+shoe(-32,-4,-1,'#fff','#ff6b8a')+shoe(32,-4,1,'#fff','#ff6b8a');
+ s+=tube('M-112 -320 Q-150 -270 -140 -215',11,'#ff9fb8')+tube('M112 -320 Q150 -270 140 -215',11,'#ff9fb8')+glove(-140,-208)+glove(140,-208);
+ s+=`<path d="${symPath(0,-335,122,95,t=>1+.06*Math.sin(t*9)-.12*Math.exp(-(t**2)*6))}" fill="url(#brain)" stroke="${OL}" stroke-width="4"/>`;
+ s+=`<path d="M0 -428 Q-8 -390 0 -360 Q6 -330 0 -300" fill="none" stroke="#d9637f" stroke-width="5" stroke-linecap="round"/>`;
+ const g=['M-95 -380 q15 -18 30 -2 t28 -6','M-108 -330 q18 10 30 -8 t26 4','M-80 -290 q14 -16 28 0','M95 -380 q-15 -18 -30 -2 t-28 -6','M108 -330 q-18 10 -30 -8 t-26 4','M80 -290 q-14 -16 -28 0','M-50 -410 q10 12 22 0','M50 -410 q-10 12 -22 0'];
+ g.forEach(d=>s+=`<path d="${d}" fill="none" stroke="#d9637f" stroke-width="4.5" stroke-linecap="round"/>`);
+ s+=eyes(-34,34,-318,24,29,[.1,.1]);
+ s+=`<path d="M-18 -268 Q0 -252 18 -268" fill="none" stroke="${OL}" stroke-width="4.5" stroke-linecap="round"/>`;
+ return s}
+// 4. PUFF – a little thought cloud
+function c4(){let s=sh(80);
+ s+=tube('M-28 -205 Q-34 -110 -30 -12',9,'#9db4d6')+tube('M28 -205 Q34 -110 30 -12',9,'#9db4d6')+shoe(-32,-4,-1,'#ffd24a','#e0a92a')+shoe(32,-4,1,'#ffd24a','#e0a92a');
+ s+=tube('M-112 -290 Q-150 -260 -150 -215',8,'#9db4d6')+tube('M112 -290 Q150 -260 150 -215',8,'#9db4d6')+glove(-150,-208,'#fff',12)+glove(150,-208,'#fff',12);
+ const C=[[-82,-300,58],[-30,-350,70],[40,-352,64],[90,-300,56],[-50,-252,56],[30,-246,60],[0,-300,70]];
+ C.forEach(([x,y,r])=>s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${OL}" stroke-width="9"/>`);
+ C.forEach(([x,y,r])=>s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="url(#cloud)"/>`);
+ s+=`<ellipse cx="0" cy="-232" rx="95" ry="26" fill="#c9d8f0" opacity=".7"/>`;
+ s+=`<ellipse cx="-30" cy="-305" rx="10" ry="14" fill="${OL}"/><ellipse cx="30" cy="-305" rx="10" ry="14" fill="${OL}"/><circle cx="-27" cy="-310" r="3.5" fill="#fff"/><circle cx="33" cy="-310" r="3.5" fill="#fff"/>`;
+ s+=`<ellipse cx="-55" cy="-282" rx="13" ry="7" fill="#ff9fb0" opacity=".7"/><ellipse cx="55" cy="-282" rx="13" ry="7" fill="#ff9fb0" opacity=".7"/>`;
+ s+=`<path d="M-14 -280 Q0 -266 14 -280" fill="#5a2430" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+ [[-150,-410,14],[-178,-445,9],[-196,-470,5]].forEach(([x,y,r])=>s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${OL}" stroke-width="4"/>`);
+ return s}
+// 5. ZAP – a neuron
+function c5(){let s=sh(90);
+ const den=(d,w=9)=>tube(d,w,'#7b5cf0',5);
+ s+=den('M-30 -240 Q-40 -120 -34 -14',12)+den('M30 -240 Q40 -120 34 -14',12);
+ s+=den('M-34 -14 l-24 6 M-34 -14 l-6 14 M-34 -14 l16 10',7)+den('M34 -14 l24 6 M34 -14 l6 14 M34 -14 l-16 10',7);
+ s+=den('M-88 -310 Q-140 -300 -160 -240 M-150 -262 l-24 -4 M-160 -240 l-18 14 M-160 -240 l4 20',9);
+ s+=den('M88 -310 Q140 -300 160 -240 M150 -262 l24 -4 M160 -240 l18 14 M160 -240 l-4 20',9);
+ s+=den('M-40 -385 Q-60 -440 -95 -460 M-75 -448 l-6 -26 M-95 -460 l-24 -2',8)+den('M40 -385 Q60 -440 95 -460 M75 -448 l6 -26 M95 -460 l24 -2',8);
+ [[-119,-462],[-81,-474],[119,-462],[81,-474]].forEach(([x,y])=>s+=`<circle cx="${x}" cy="${y}" r="9" fill="#7cf2ff" stroke="${OL}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="18" fill="#7cf2ff" opacity=".3"/>`);
+ s+=`<path d="M90 -250 Q160 -200 150 -130 Q140 -80 185 -60" fill="none" stroke="${OL}" stroke-width="12" stroke-linecap="round"/><path d="M90 -250 Q160 -200 150 -130 Q140 -80 185 -60" fill="none" stroke="#5a3fd6" stroke-width="6" stroke-linecap="round"/>`;
+ [[128,-214,30],[154,-160,75],[147,-108,95]].forEach(([x,y,a])=>s+=`<ellipse cx="${x}" cy="${y}" rx="14" ry="8" fill="#ffe9a8" stroke="${OL}" stroke-width="3" transform="rotate(${a} ${x} ${y})"/>`);
+ s+=`<circle cx="190" cy="-58" r="10" fill="#7cf2ff" stroke="${OL}" stroke-width="3"/>`;
+ s+=`<path d="${symPath(0,-310,100,92,t=>1+.16*Math.cos(t*5))}" fill="url(#soma)" stroke="${OL}" stroke-width="4"/>`;
+ s+=`<circle cx="0" cy="-310" r="62" fill="#b9a6ff" opacity=".45"/>`;
+ s+=eyes(-28,28,-318,22,27,[0,-.1]);
+ s+=`<path d="M-16 -272 Q0 -258 16 -272" fill="none" stroke="${OL}" stroke-width="4.5" stroke-linecap="round"/>`;
+ s+=`<path d="M-150 -400 l12 14 l-10 4 l14 16" fill="none" stroke="#7cf2ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M160 -390 l-12 14 l10 4 l-14 16" fill="none" stroke="#7cf2ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ return s}
+// 6. BERG – Freud's iceberg: small on top, huge below
+function c6(){let s='';
+ s+=`<path d="M-100 -200 L-170 -120 L-150 -40 L-80 -6 L40 -12 L140 -50 L170 -130 L105 -200Z" fill="#7cc8e6" stroke="${OL}" stroke-width="4" opacity=".9"/>`;
+ s+=`<path d="M-100 -200 L-60 -110 L-150 -40 M-60 -110 L40 -12 M-60 -110 L60 -140 L170 -130 M60 -140 L105 -200" fill="none" stroke="#4d9fc4" stroke-width="3"/>`;
+ s+=`<rect x="-200" y="-200" width="400" height="200" rx="18" fill="#1f6fb2" opacity=".55"/>`;
+ s+=`<path d="M-200 -200 q25 -12 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" fill="none" stroke="#e9f7ff" stroke-width="5" stroke-linecap="round"/>`;
+ s+=`<path d="M-100 -200 L-70 -320 L-30 -370 L10 -420 L60 -330 L105 -200Z" fill="#f4fbff" stroke="${OL}" stroke-width="4"/>`;
+ s+=`<path d="M10 -420 L20 -300 L105 -200 L60 -330Z" fill="#cfeaf6"/><path d="M-70 -320 L-40 -250 L-100 -200Z" fill="#dff2fa"/><path d="M10 -420 L60 -330 L105 -200 L-100 -200 L-70 -320 L-30 -370Z" fill="none" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+ s+=eyes(-22,24,-280,15,19,[.1,0]);
+ s+=`<path d="M-10 -240 Q2 -230 14 -240" fill="none" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>`;
+ s+=`<ellipse cx="-34" cy="-105" rx="12" ry="15" fill="#2d6f93"/><ellipse cx="34" cy="-105" rx="12" ry="15" fill="#2d6f93"/><circle cx="-31" cy="-110" r="4" fill="#bfe8f7"/><circle cx="37" cy="-110" r="4" fill="#bfe8f7"/>`;
+ [[-140,-150,7],[-120,-80,5],[150,-90,6],[120,-160,4]].forEach(([x,y,r])=>s+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#e9f7ff" stroke-width="3"/>`);
+ return s}
+// 7. BOXY – thinking inside the box
+function c7(){let s=sh(85);
+ s+=tube('M-20 -178 L-24 -12',26,'#3b5b8c')+tube('M20 -178 L24 -12',26,'#3b5b8c')+shoe(-26,-4,-1,'#f6f2ea','#d63b3b')+shoe(26,-4,1,'#f6f2ea','#d63b3b');
+ s+=`<path d="M-58 -350 Q0 -362 58 -350 L64 -175 Q0 -160 -64 -175Z" fill="#f2b134" stroke="${OL}" stroke-width="4"/>`;
+ s+=tube('M-56 -340 Q-82 -260 -46 -205',22,'#f2b134')+tube('M56 -340 Q82 -260 46 -205',22,'#f2b134');
+ s+=`<path d="M-58 -215 Q-40 -200 -22 -212 M58 -215 Q40 -200 22 -212" fill="none" stroke="${OL}" stroke-width="4"/>`;
+ s+=`<rect x="-12" y="-372" width="24" height="24" fill="#e8b58f" stroke="${OL}" stroke-width="4"/>`;
+ s+=`<path d="M-66 -372 L66 -372 L90 -394 L90 -506 L-42 -506 L-66 -484Z" fill="#b07a45" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+ s+=`<path d="M-66 -484 L-42 -506 L90 -506 L66 -484Z" fill="#dcaa72" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+ s+=`<rect x="-66" y="-484" width="132" height="112" fill="#c8935a" stroke="${OL}" stroke-width="4"/>`;
+ s+=`<path d="M66 -372 L90 -394 L90 -506 L66 -484Z" fill="#a46e3c" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+ s+=`<path d="M-66 -484 L-90 -520 L-40 -536 L-42 -506Z" fill="#d9a46b" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/><path d="M90 -506 L118 -538 L70 -548 L66 -506" fill="#c6905a" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+ s+=`<rect x="-8" y="-484" width="16" height="112" fill="#efe2bd" opacity=".75"/>`;
+ s+=`<g fill="none" stroke="${OL}" stroke-width="5" stroke-linecap="round"><path d="M-40 -455 l18 4 M40 -455 l-18 4"/><circle cx="-30" cy="-432" r="5" fill="${OL}"/><circle cx="30" cy="-432" r="5" fill="${OL}"/><path d="M-22 -398 q6 -6 11 0 t11 0 t11 0 t11 0"/></g>`;
+ return s}
+// 8. PERSONA – half happy, half sad mask
+function c8(){let s=sh(75);
+ s+=tube('M-16 -190 L-20 -12',20,'#2b2b38')+tube('M16 -190 L20 -12',20,'#2b2b38')+shoe(-22,-4,-1,'#1a1a22','#555')+shoe(22,-4,1,'#1a1a22','#555');
+ s+=`<path d="M-48 -350 Q0 -364 48 -350 L54 -185 Q0 -170 -54 -185Z" fill="#20202a" stroke="${OL}" stroke-width="4"/><rect x="-16" y="-380" width="32" height="34" rx="8" fill="#20202a" stroke="${OL}" stroke-width="4"/>`;
+ s+=tube('M-46 -340 Q-64 -270 -60 -205',18,'#20202a')+tube('M46 -340 Q64 -270 60 -205',18,'#20202a')+glove(-60,-196)+glove(60,-196);
+ const mask='M0 -540 C-70 -540 -88 -500 -84 -460 C-80 -410 -46 -380 0 -376 C46 -380 80 -410 84 -460 C88 -500 70 -540 0 -540Z';
+ s+=`<defs><clipPath id="mL"><rect x="-100" y="-560" width="100" height="200"/></clipPath><clipPath id="mR"><rect x="0" y="-560" width="100" height="200"/></clipPath></defs>`;
+ s+=`<path d="${mask}" fill="#fbf7ef" clip-path="url(#mL)"/><path d="${mask}" fill="#c9d3e6" clip-path="url(#mR)"/>`;
+ s+=`<path d="${mask}" fill="none" stroke="#d4a543" stroke-width="9"/><path d="${mask}" fill="none" stroke="${OL}" stroke-width="3"/><path d="M0 -540 L0 -376" stroke="${OL}" stroke-width="3"/>`;
+ s+=`<path d="M-58 -470 Q-40 -490 -20 -470 Q-40 -478 -58 -470Z" fill="${OL}"/><path d="M-50 -420 Q-28 -398 -6 -414" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/>`;
+ s+=`<path d="M20 -480 Q40 -464 58 -476 Q40 -468 20 -480Z" fill="${OL}"/><path d="M8 -404 Q28 -424 50 -404" fill="none" stroke="${OL}" stroke-width="6" stroke-linecap="round"/><path d="M42 -462 q-6 12 0 18 q6 -6 0 -18z" fill="#7ad3ff" stroke="${OL}" stroke-width="2.5"/>`;
+ s+=`<path d="M-84 -470 Q-110 -460 -118 -430" fill="none" stroke="#c0392b" stroke-width="7" stroke-linecap="round"/>`;
+ return s}
+// 9. SAM – a tired, relatable overthinker (hood up)
+function c9(){let s=sh(80);
+ s+=`<path d="M-40 -190 L-44 -12 L-14 -12 L-6 -150 L6 -150 L14 -12 L44 -12 L40 -190Z" fill="#2c3550" stroke="${OL}" stroke-width="4" stroke-linejoin="round"/>`;
+ s+=shoe(-30,-4,-1,'#f6f2ea','#9aa3ad')+shoe(30,-4,1,'#f6f2ea','#9aa3ad');
+ s+=`<path d="M-62 -360 Q0 -380 62 -360 Q74 -260 64 -178 Q0 -166 -64 -178 Q-74 -260 -62 -360Z" fill="#2f9e9a" stroke="${OL}" stroke-width="4"/>`;
+ s+=`<path d="M-36 -240 L36 -240 L30 -196 L-30 -196Z" fill="#268985" stroke="${OL}" stroke-width="3"/><path d="M-12 -350 L-14 -290 M12 -350 L14 -290" stroke="#e9f2f1" stroke-width="4" stroke-linecap="round"/>`;
+ s+=tube('M-60 -350 Q-84 -270 -74 -200',24,'#2f9e9a')+tube('M60 -350 Q84 -270 74 -200',24,'#2f9e9a');
+ s+=`<circle cx="-74" cy="-190" r="13" fill="#e2a982" stroke="${OL}" stroke-width="4"/><circle cx="74" cy="-190" r="13" fill="#e2a982" stroke="${OL}" stroke-width="4"/>`;
+ s+=`<rect x="64" y="-214" width="22" height="38" rx="4" fill="#20232d" stroke="${OL}" stroke-width="3"/><rect x="67" y="-210" width="16" height="28" rx="2" fill="#9fe3ff"/>`;
+ s+=`<path d="M-50 -362 Q-60 -340 -40 -330 M50 -362 Q60 -340 40 -330" fill="none" stroke="#5d6470" stroke-width="10" stroke-linecap="round"/><circle cx="-46" cy="-350" r="13" fill="#3c424e" stroke="${OL}" stroke-width="3"/><circle cx="46" cy="-350" r="13" fill="#3c424e" stroke="${OL}" stroke-width="3"/>`;
+ s+=`<path d="M0 -530 C-62 -530 -82 -480 -78 -430 C-74 -390 -52 -362 0 -360 C52 -362 74 -390 78 -430 C82 -480 62 -530 0 -530Z" fill="#268985" stroke="${OL}" stroke-width="4"/>`;
+ s+=`<ellipse cx="0" cy="-436" rx="50" ry="60" fill="#e8b58f" stroke="${OL}" stroke-width="4"/>`;
+ s+=`<path d="M-50 -456 Q-40 -500 0 -498 Q44 -500 50 -452 Q30 -476 12 -470 Q4 -486 -8 -472 Q-26 -484 -50 -456Z" fill="#3a2a22" stroke="${OL}" stroke-width="3"/>`;
+ s+=`<path d="M-30 -438 Q-20 -444 -10 -438 M10 -438 Q20 -444 30 -438" fill="none" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>`;
+ s+=`<ellipse cx="-20" cy="-430" rx="7" ry="6" fill="${OL}"/><ellipse cx="20" cy="-430" rx="7" ry="6" fill="${OL}"/><path d="M-27 -435 L-13 -435 M13 -435 L27 -435" stroke="#e8b58f" stroke-width="5"/>`;
+ s+=`<path d="M-28 -418 Q-20 -414 -12 -418 M12 -418 Q20 -414 28 -418" fill="none" stroke="#b97a5f" stroke-width="3" stroke-linecap="round"/>`;
+ s+=`<path d="M-3 -428 Q-6 -410 2 -408" fill="none" stroke="#b97a5f" stroke-width="3" stroke-linecap="round"/><path d="M-10 -396 L10 -398" stroke="${OL}" stroke-width="4" stroke-linecap="round"/>`;
+ return s}
+// 10. FOLD – an origami paper person
+function c10(){let s=sh(80);const st=`stroke="${OL}" stroke-width="3" stroke-linejoin="round"`;
+ const P=(pts,c)=>`<polygon points="${pts}" fill="${c}" ${st}/>`;
+ s+=P('-30,-185 -6,-185 -20,-6 -44,-6','#e6584a')+P('6,-185 30,-185 44,-6 20,-6','#ff8a70');
+ s+=P('-44,-6 -20,-6 -18,6 -64,6','#c9443a')+P('44,-6 20,-6 18,6 64,6','#e6584a');
+ s+=P('-70,-350 70,-350 0,-170','#ff8a70')+P('-70,-350 0,-300 0,-170','#ffa58f')+P('70,-350 0,-300 0,-170','#e6584a');
+ s+=P('-70,-350 -110,-250 -92,-200 -58,-300','#ffa58f')+P('70,-350 110,-250 92,-200 58,-300','#e6584a');
+ s+=P('-110,-250 -92,-200 -118,-194','#fff3e0')+P('110,-250 92,-200 118,-194','#f0d9bd');
+ s+=P('-10,-368 10,-368 10,-350 -10,-350','#f0d9bd');
+ s+=P('0,-520 62,-484 62,-412 0,-376 -62,-412 -62,-484','#fff3e0');
+ s+=P('0,-520 62,-484 0,-448','#f7e6cc')+P('62,-484 62,-412 0,-448','#ead2b2')+P('62,-412 0,-376 0,-448','#dfc29e')+P('0,-376 -62,-412 0,-448','#f3dcc0');
+ s+=`<path d="M-36 -452 L-16 -446 M36 -452 L16 -446" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><circle cx="-24" cy="-436" r="6" fill="${OL}"/><circle cx="24" cy="-436" r="6" fill="${OL}"/><path d="M-10 -406 L0 -400 L10 -406" fill="none" stroke="${OL}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+ return s}
+
+const DEFS=`<defs>
+<radialGradient id="ink" cx="35%" cy="28%" r="80%"><stop offset="0" stop-color="#3b3050"/><stop offset=".6" stop-color="#17131f"/><stop offset="1" stop-color="#0c0a12"/></radialGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffe680" stop-opacity=".75"/><stop offset="1" stop-color="#ffe680" stop-opacity="0"/></radialGradient>
+<radialGradient id="bulb" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".6" stop-color="#ffe58a"/><stop offset="1" stop-color="#ffc93c"/></radialGradient>
+<radialGradient id="brain" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#ffd0dc"/><stop offset=".6" stop-color="#ffa3bb"/><stop offset="1" stop-color="#f07f9e"/></radialGradient>
+<radialGradient id="cloud" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef3fb"/></radialGradient>
+<radialGradient id="soma" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#a68cff"/><stop offset="1" stop-color="#5a3fd6"/></radialGradient></defs>`;
+const CH=[[c1,'Blot','living inkblot test'],[c2,'Lumo','lightbulb head'],[c3,'Noggin','walking brain'],[c4,'Puff','little thought cloud'],[c5,'Zap','friendly neuron'],
+ [c6,'Berg','Freud\'s iceberg'],[c7,'Boxy','thinks inside the box'],[c8,'Persona','half happy, half sad'],[c9,'Sam','tired overthinker'],[c10,'Fold','origami paper person']];
+const page=+(new URLSearchParams(location.search).get('p')||1);
+let s=DEFS,lab='';
+CH.slice((page-1)*5,page*5).forEach(([fn,n,d],i)=>{const k=(page-1)*5+i+1,x=210+i*375,y=790;
+ s+=`<g transform="translate(${x} ${y}) scale(1.06)">${fn()}</g>`;
+ lab+=`<div class="n" style="left:${x}px;top:${y+40}px"><b>${k}</b><span>${n}</span><i>${d}</i></div>`});
+document.getElementById('sv').innerHTML=s;document.body.insertAdjacentHTML('beforeend',lab);document.body.dataset.ready=1;
+</script></body></html>
