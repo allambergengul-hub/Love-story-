@@ -8,6 +8,7 @@ HEAD='''<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:Inter;font-weight:600;src:url(../../../fonts/inter-latin-600-normal.woff2)}
 @font-face{font-family:Inter;font-weight:300;src:url(../../../fonts/inter-latin-300-normal.woff2)}
 html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0a0a0d}
+.edge{position:absolute;inset:0;box-shadow:inset 0 0 0 6px rgba(240,196,106,.0)}
 .abs{position:absolute}
 .h{white-space:nowrap;font-family:Play;color:#f3efe6;line-height:1;letter-spacing:-.5px;text-shadow:0 4px 30px rgba(0,0,0,.8)}
 .sc{font-family:Inter;font-weight:600;letter-spacing:7px;font-size:22px;color:#c9a45c}
@@ -56,5 +57,16 @@ V['3']='''
 s+=`<path d="M290 -10 L370 -10 L560 650 L100 650Z" fill="url(#cone)"/><ellipse cx="330" cy="652" rx="250" ry="46" fill="url(#pool)"/>`;
 for(const [x,f] of [[60,1],[600,-1]])s+=`<g opacity=".28">`+GUY({x,y:690,s:1.0,face:f,shirt:'#3a3a44',mouth:'flat',eyes:'open',look:[f*.2,1],arms:[[-20,30],[40,-100]],shadow:false})+`</g>`;
 s+=GUY({x:330,y:655,s:1.55,arms:[[-30,40],[-10,-150]],frontArm:0,head:{rot:-6},eyes:'closed',mouth:'wobble',sweat:1,shadow:false});
+document.getElementById('sv').innerHTML=s</script>'''
+V['4']='''
+<div class="abs" style="inset:0;background:#13233d"></div><div class="abs" style="inset:0;background:radial-gradient(ellipse at 26% 100%,rgba(255,236,190,.22),rgba(0,0,0,0) 55%)"></div><svg class="abs" width="1280" height="720" id="sv"></svg>
+<div class="abs h" style="left:640px;top:150px;font-size:124px;font-weight:900">Nobody</div>
+<div class="abs h" style="left:640px;top:272px;font-size:124px;font-weight:900">noticed.</div>
+<div class="abs h" style="left:646px;top:418px;font-size:82px;font-style:italic;font-weight:700;color:#f0c46a">Except you.</div>
+<div class="abs sc" style="left:650px;top:548px;font-size:22px;color:rgba(243,239,230,.75)">THE SPOTLIGHT EFFECT</div>
+<script>let s=`<defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4d6" stop-opacity=".0"/><stop offset=".25" stop-color="#fff4d6" stop-opacity=".22"/><stop offset="1" stop-color="#fff4d6" stop-opacity=".42"/></linearGradient><radialGradient id="pool"><stop offset="0" stop-color="#fff4d6" stop-opacity=".7"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient></defs>`;
+s+=`<path d="M290 -10 L370 -10 L560 650 L100 650Z" fill="url(#cone)"/><ellipse cx="330" cy="652" rx="250" ry="46" fill="url(#pool)"/>`;
+for(const [x,f] of [[60,1],[600,-1]])s+=`<g opacity=".5">`+GUY({x,y:690,s:1.0,face:f,shirt:'#2a3550',mouth:'flat',eyes:'open',look:[f*.2,1],arms:[[-20,30],[40,-100]],shadow:false})+`</g>`;
+s+=GUY({x:330,y:670,s:1.7,arms:[[-30,40],[-10,-150]],frontArm:0,head:{rot:-6},eyes:'closed',mouth:'wobble',sweat:1,shadow:false});
 document.getElementById('sv').innerHTML=s</script>'''
 for k,b in V.items():open(f'thumb_dark_{k}.html','w').write(HEAD+b+END)
