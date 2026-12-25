@@ -62,3 +62,7 @@ tobekoz-video/full/*.wav
 tobekoz-video/full/__pycache__/
 tobekoz-video/*.mp4
 psych-video/node_modules
+psych-video/ep1/segs/
+psych-video/ep1/tts/*.wav
+psych-video/ep1/mix.wav
+psych-video/ep1/*.mp4

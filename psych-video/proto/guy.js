@@ -30,6 +30,7 @@ window.GUY=function(o={}){
  s+=`<path d="M-22 ${SH} Q0 ${SH-8} 22 ${SH} L27 -146 Q0 -140 -27 -146Z" fill="${o.shirt||'#fff'}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>`;
  if(o.shirtMark) s+=o.shirtMark;
  AA.forEach((A,i)=>{if(!isB(i)&&!isF(i)) s+=sleeve(A)+armS(A)});
+ if(o.hand) s+=o.hand(A1.p2,A2.p2);
  // head
  const h=o.head||{}, hx=(h.dx||0)*F, hy=h.dy||0, hr=h.rot||0, C=[hx,-312+hy], R=52;
  s+=line(`M0 ${SH-4} L${f(hx*.4)} ${f(C[1]+R-4)}`,6);
