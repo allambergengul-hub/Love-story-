@@ -1,39 +1,42 @@
-CHANNEL NAME
-Hmm. Psychology
+HMM. PSYCHOLOGY: CHANNEL KIT
+==========================
 
-HANDLE (try in this order)
-@HmmPsychology
-@HmmPsych
-@TheHmmChannel
+CHANNEL NAME:   Hmm. Psychology
+HANDLE (try in this order):  @HmmPsychology  /  @HmmPsych  /  @TheHmmChannel
+MASCOT:         "Hmm", a white round-headed stick guy with big round eyes, a three-hair tuft,
+                a white T-shirt and black trousers. He acts out every idea in the video.
 
-(alternative names)
-Overthink Club
-Inside Your Hmm
+FILES
+- avatar.png      (800x800)   Profile picture
+- banner.jpg      (2560x1440) Banner, text inside the safe area
+- thumbnail_ep1.jpg (1280x720) Thumbnail for the first video
 
-DESCRIPTION
-Why do you replay embarrassing moments at 3 AM? Why do you procrastinate on things you care about? Why does one small thought turn into a hundred?
+DESCRIPTION (paste into "About")
+--------------------------------
+Why do you replay embarrassing moments at 3 AM? Why is it so hard to start, and so easy to scroll?
+Why do we care what strangers think?
 
-Hmm. Psychology explains the strange things your brain does, in short animated stories. Our little character Hmm walks through the inside of the mind: the memory archive, the overthinking spiral, the room where your worries live. Every episode turns a real idea from psychology into something you can see.
-
-Every video is based on real research, explained simply. No boring lectures.
+Hmm. Psychology explains the hidden rules of your mind in short, funny animated stories.
+Meet Hmm: a little stick guy who overthinks, procrastinates, panics, falls in love and gets
+back up, just like us. Every video takes one everyday feeling and breaks down the real
+science behind it, simply, without the boring lectures.
 
 New animated video every week.
+Subscribe and stay curious. Hmm...
 
-Topics: overthinking, anxiety, procrastination, memory, habits, relationships, self-esteem, dark psychology, cognitive biases, emotions, motivation.
+KEYWORDS (Settings > Channel > Keywords)
+psychology, animated psychology, psychology facts, human behavior, overthinking, anxiety,
+self improvement, mental health, brain, why do we, social psychology, cognitive biases,
+habits, motivation, procrastination, stick figure animation, explained
 
-This channel is for education and entertainment. It is not a substitute for professional mental health advice.
+FIRST VIDEO
+Title:  Why Your Brain Replays Embarrassing Moments at 3 AM
+Thumbnail: thumbnail_ep1.jpg ("3:07 AM - WHY DID I SAY THAT?!")
 
-CHANNEL KEYWORDS (YouTube Studio > Settings > Channel > Keywords)
-psychology, animated psychology, psychology explained, overthinking, anxiety, procrastination, human behavior, brain, mental health, self improvement, cognitive bias, dark psychology, psychology facts, why do we, mind, emotions, habits, motivation, relationships, animation
-
-WATERMARK (Branding > Video watermark)
-avatar.png
-
-WHAT TO CHANGE IN YOUTUBE STUDIO
-1. Customization > Branding > Picture: upload avatar.png
-2. Customization > Branding > Banner image: upload banner.jpg
-3. Customization > Basic info > Name: Hmm. Psychology
-4. Customization > Basic info > Handle: @HmmPsychology
-5. Customization > Basic info > Description: paste the description above
-6. Settings > Channel > Keywords: paste the keywords above
-7. Old horror videos: put them in a playlist "Kazakh Horror Legends (archive)", or set them to Unlisted so the channel looks consistent.
+YOUTUBE STUDIO STEPS
+1. Customization > Branding: upload avatar.png and banner.jpg
+2. Customization > Basic info: name, handle, description, links
+3. Settings > Channel: keywords, country, audience "No, it's not made for kids"
+4. Old horror videos: set them to Private (Content > Visibility > Private).
+   Do not delete them: keep them as a backup. Private videos are not shown to anyone
+   and do not confuse the algorithm about the new topic.

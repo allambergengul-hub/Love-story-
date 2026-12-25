@@ -1,9 +1,8 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:800px;height:800px;overflow:hidden;background:transparent}</style><script src="../proto/char.js"></script></head><body>
-<svg id="sv" width="800" height="800" viewBox="0 0 800 800"></svg>
-<script>
-let s='<defs>'+MODEFS+`<radialGradient id="bg" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#ffb04a"/><stop offset="1" stop-color="#ff6a3d"/></radialGradient></defs>`;
-s+=`<rect width="800" height="800" fill="url(#bg)"/>`;
-for(let i=0;i<14;i++){const a=i/14*6.28;s+=`<text x="${400+Math.cos(a)*330}" y="${430+Math.sin(a)*330}" font-family="Arial Black,Arial" font-weight="900" font-size="70" fill="#fff" opacity=".18" text-anchor="middle" transform="rotate(${i%2?-15:15} ${400+Math.cos(a)*330} ${430+Math.sin(a)*330})">?</text>`}
-s+=MO({x:400,y:1010,s:2.35,curl:'q',mouth:'smile',blush:1,look:[.25,-.15],brows:0,arms:[[-8,4],[8,-4]],shadow:false,col:'#ffe27a'});
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>html,body{margin:0;width:800px;height:800px;overflow:hidden;background:#ff7a45}</style><script src="../proto/guy.js"></script></head><body>
+<svg id="sv" width="800" height="800"></svg><script>
+const K='#16141b';
+let s=`<circle cx="400" cy="400" r="330" fill="#ffd166" opacity=".35"/>`;
+s+=`<text x="120" y="250" font-family="Arial Black,Arial" font-weight="900" font-size="120" fill="#fff" opacity=".9" transform="rotate(-14 120 250)">?</text><text x="640" y="200" font-family="Arial Black,Arial" font-weight="900" font-size="90" fill="#fff" opacity=".9" transform="rotate(12 640 200)">?</text>`;
+s+=GUY({x:380,y:1330,s:2.85,arms:[[-8,10],[18,-162]],frontArm:1,look:[.5,-1],mouth:'flat',head:{rot:-6},shadow:false});
 document.getElementById('sv').innerHTML=s;
 </script></body></html>

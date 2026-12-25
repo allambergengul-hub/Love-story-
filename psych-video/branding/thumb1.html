@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:700;src:url(../fonts/Montserrat-700.ttf)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:radial-gradient(ellipse at 30% 40%,#2d3a78,#10132b 75%)}
+.t{position:absolute;left:600px;top:150px;width:640px;font-family:Mont;font-weight:700;font-size:96px;line-height:.98;color:#fff;text-shadow:0 6px 0 #000}
+.t span{color:#ffd166}
+.c{position:absolute;left:70px;top:70px;font-family:Mont;font-weight:700;font-size:58px;color:#ff6a3d;background:#16141b;padding:6px 22px;border-radius:14px;border:4px solid #ff6a3d}
+</style><script src="../proto/guy.js"></script></head><body>
+<svg id="sv" width="1280" height="720" style="position:absolute;inset:0"></svg>
+<div class="c">3:07 AM</div>
+<div style="position:absolute;left:610px;top:420px;background:#fff;border:5px solid #16141b;border-radius:28px;padding:16px 30px;font-family:Mont;font-weight:700;font-size:40px;color:#16141b;transform:rotate(-3deg)">Waiter: "Enjoy!"<br>Me: <span style='color:#ff3d5a'>"You too!"</span></div><div class="t">WHY DID I <span>SAY</span> THAT?!</div>
+<script>
+const K='#16141b';
+let s=`<circle cx="330" cy="330" r="250" fill="#ffd166" opacity=".12"/>`;
+// memory bubble
+s+=`<g><circle cx="530" cy="470" r="12" fill="#fff" stroke="${K}" stroke-width="4"/><circle cx="575" cy="455" r="16" fill="#fff" stroke="${K}" stroke-width="4"/></g>`;
+s+=GUY({x:330,y:1060,s:1.95,arms:[[-30,-150],[30,150]],backArm:0,eyes:'wide',look:[0,-.2],mouth:'wobble',sweat:1,shock:1,shadow:false,shirt:'#fff'});
+document.getElementById('sv').innerHTML=s;document.body.dataset.ready=1;
+</script></body></html>

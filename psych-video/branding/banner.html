@@ -1,22 +1,31 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Mont;font-weight:800;src:url(../fonts/Montserrat-700.ttf)}
 @font-face{font-family:Mont;font-weight:700;src:url(../fonts/Montserrat-700.ttf)}
 @font-face{font-family:Mont;font-weight:600;src:url(../fonts/Montserrat-600.ttf)}
-html,body{margin:0;width:2560px;height:1440px;overflow:hidden;background:radial-gradient(ellipse 1400px 700px at 50% 50%,#2c3d7a,#0d1230 80%)}
-#t{position:absolute;left:990px;top:615px;white-space:nowrap;font-family:Mont;font-weight:700;color:#fff;line-height:1}
-.n{font-size:94px;letter-spacing:2px;text-shadow:0 8px 0 #060a1c}.n b{color:#ffb347}
-.g{margin-top:18px;font-size:44px;font-weight:600;color:#cfd8ff}
-.w{margin-top:20px;display:inline-block;background:#ff5a6e;color:#fff;font-size:32px;padding:10px 24px 12px;border-radius:12px;box-shadow:0 6px 0 #060a1c}
-</style><script src="../proto/char.js"></script></head><body>
+html,body{margin:0;width:2560px;height:1440px;overflow:hidden;background:#f7f2e8}
+.t{position:absolute;left:1030px;top:580px;font-family:Mont;font-weight:800;font-size:100px;color:#16141b;line-height:1;letter-spacing:-2px}
+.t span{color:#ff6a3d}
+.g{position:absolute;left:1036px;top:712px;font-family:Mont;font-weight:600;font-size:44px;color:#4a4552}
+.b{position:absolute;left:1036px;top:800px;font-family:Mont;font-weight:700;font-size:32px;color:#fff;background:#16141b;border-radius:40px;padding:14px 34px}
+</style><script src="../proto/guy.js"></script></head><body>
 <svg id="sv" width="2560" height="1440" style="position:absolute;inset:0"></svg>
-<div id="t"><div class="n">HMM<b>.</b> PSYCHOLOGY</div><div class="g">Why your brain does what it does</div><div class="w">New animated video every week</div></div>
+<div class="t">Hmm<span>.</span> Psychology</div>
+<div class="g">Why your brain does what it does</div>
+<div class="b">New animated video every week</div>
 <script>
-const pal=['#ff9f43','#ff6b8a','#7ad3ff','#b48cff','#ffe27a','#7bf0c0'];
-let s='<defs>'+MODEFS+'</defs>';
-let seed=5;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
-for(let i=0;i<70;i++){const x=r()*2560,y=r()*1440;if(x>480&&x<2080&&y>480&&y<960&&r()<.85)continue;const sz=40+r()*120;
- s+=`<text x="${x}" y="${y}" font-family="Arial Black,Arial" font-weight="900" font-size="${sz}" fill="${pal[i%6]}" opacity="${.25+r()*.5}" transform="rotate(${r()*60-30} ${x} ${y})" text-anchor="middle">${r()<.8?'?':'!'}</text>`}
-for(let k=0;k<6;k++)s+=`<ellipse cx="720" cy="720" rx="${260+k*150}" ry="${150+k*85}" fill="none" stroke="#7ad3ff" stroke-opacity="${.22-k*.03}" stroke-width="3"/>`;
-s+=`<g fill="#fff" stroke="#1c1a26" stroke-width="5"><circle cx="850" cy="600" r="11"/><circle cx="885" cy="560" r="17"/><path d="M870 520 q-40 -55 15 -80 q25 -55 95 -30 q65 -25 95 30 q45 30 0 75 q-25 40 -95 20 q-70 20 -110 -15z"/></g><text x="970" y="505" font-family="Arial Black,Arial" font-size="80" text-anchor="middle" fill="#ff6b8a">?</text>`;
-s+=MO({x:720,y:925,s:1.0,curl:'q',mouth:'flat',look:[.6,-1],arms:[[-12,8],{e:[44,-205],h:[12,-292]}],armFront:'R',headTilt:-6,shadow:true});
+const K='#16141b';const L=(d,w=6,c=K)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+let s=`<rect x="0" y="0" width="2560" height="1440" fill="url(#dots)"/><defs><pattern id="dots" width="48" height="48" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.5" fill="#16141b" opacity=".07"/></pattern></defs>`;
+// doodles
+const q=(x,y,sz,r,c='#ff6a3d')=>`<text x="${x}" y="${y}" font-family="Arial Black,Arial" font-weight="900" font-size="${sz}" fill="${c}" transform="rotate(${r} ${x} ${y})">?</text>`;
+s+=q(560,640,110,-14)+q(2200,520,90,14,'#16141b')+q(300,1000,140,10,'#16141b')+q(2300,980,120,-10)+q(1900,1180,80,8);
+// bulb
+const bulb=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M-34 0 C-34 -50 34 -50 34 0 C34 22 18 30 16 48 L-16 48 C-18 30 -34 22 -34 0Z" fill="#ffd166" stroke="${K}" stroke-width="6"/>${L('M-14 60 L14 60 M-10 72 L10 72')}${L('M0 -60 L0 -80 M42 -40 L58 -54 M-42 -40 L-58 -54 M52 0 L72 0 M-52 0 L-72 0',5)}</g>`;
+s+=bulb(1990,820);
+// brain doodle
+s+=`<g transform="translate(380 520)"><path d="M-70 10 C-90 -40 -40 -80 0 -60 C40 -80 90 -40 70 10 C80 50 30 70 0 56 C-30 70 -80 50 -70 10Z" fill="#ffb3c6" stroke="${K}" stroke-width="6"/>${L('M0 -60 L0 56 M-40 -30 q20 10 10 30 M40 -30 q-20 10 -10 30 M-50 20 q20 0 24 18 M50 20 q-20 0 -24 18',5)}</g>`;
+// spiral + stars
+
+// character
+s+=GUY({x:770,y:935,s:.98,arms:[[-40,100],[128,-8]],mouth:'grin',look:[.6,-.4],legs:[[-10,6],[12,-4]],eyes:'open'});
 document.getElementById('sv').innerHTML=s;
 </script></body></html>
