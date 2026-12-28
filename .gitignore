@@ -91,3 +91,8 @@ psych-video/ep6/segs/
 psych-video/ep6/tts/*.wav
 psych-video/ep6/mix.wav
 psych-video/ep6/*.mp4
+psych-video/kz1/segs/
+psych-video/kz1/tts/*.wav
+psych-video/kz1/tts_raw/*.wav
+psych-video/kz1/mix.wav
+psych-video/kz1/*.mp4
