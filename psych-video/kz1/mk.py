@@ -1,5 +1,5 @@
 h=open('../ep1/anim.html').read();p=open('../ep1/part2.js').read();e2=open('../ep2/ep2.js').read();e3=open('../ep3/ep3.js').read();e5=open('../ep5/ep5.js').read()
-kb=open('kz1_base.js').read();fx=open('kz_fx.js').read()
+kb=open('kz1_base.js').read();fx=open('kz_real.js').read()+'\n'+open('kz_fx.js').read()
 F='// =================== FRAME'
 TAIL="await document.fonts.load('700 60px Mont');"
 h=h[:h.index(F)].replace('src="timeline.js"','src="timeline.js?kz1"')

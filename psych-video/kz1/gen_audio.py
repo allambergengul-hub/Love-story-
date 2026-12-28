@@ -237,9 +237,9 @@ for l in L:
   pan={'A':-.2,'M':.2,'W':-.2,'H':.15,'F':.2,'R':.2,'L':.2,'S':.2,'O':-.15,'U':.2}.get(spk,0)
   if spk=='N':a=verb(a,'room',.08)
   put(VO,a,l['vs'],.95,pan)
-env=lp(np.abs(VO).mean(0),6);env=env/max(env.max(),1e-6);duck=1-.5*np.clip(env*4,0,1)
-mix=VO+MUS*duck*1.26+FX*.32
+env=lp(np.abs(VO).mean(0),6);env=env/max(env.max(),1e-6);duck=1-.7*np.clip(env*4,0,1)
+mix=VO*1.0+MUS*duck*.42+FX*.12
 mix=mix/np.abs(mix).max()*.9
 subprocess.run(['ffmpeg','-loglevel','error','-y','-f','f32le','-ar','48000','-ac','2','-i','-','-af',f'atrim=0:{TL["T"]:.3f},loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','mix.wav'],input=mix.T.astype(np.float32).tobytes(),check=True)
-for nm,x in (('VO',VO),('MUS',MUS*duck*1.26),('FX',FX*.32)):print(nm,round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1))
+for nm,x in (('VO',VO),('MUS',MUS*duck*.42),('FX',FX*.12)):print(nm,round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1))
 print('ok',round(TL['T'],2))

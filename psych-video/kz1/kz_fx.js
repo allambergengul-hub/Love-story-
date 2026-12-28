@@ -1,4 +1,5 @@
 // =================== KZ1: Kazakh tags, cold-open hook (time-remapped shots) and "juice" layer ===================
+window.__S={OFF,CLS,PRK,JAR,CAFE,HQ,TIT};
 Object.assign(TAG,{H:['ХМ','#ff7a45'],A:['АМИГДАЛА','#e2453c'],M:['МЕНЕДЖЕР','#2f6fd6'],O:['БАСТЫҚ','#1f3b5c'],S:['СЭМ','#41b3a3'],U:['КІТАПХАНАШЫ','#7a5cc8']});
 const FX={t:0,mult:1,shk:0,roll:0,cam:null};
 const LI=n=>L.find(l=>l.shot===n);

@@ -35,7 +35,7 @@ const slide=(title,lines,bg='#fffdf4')=>x=>{x.fillStyle=bg;x.fillRect(0,0,1024,5
 const offHmm=new Card(OFF,1.6),boss=new Card(OFF,1.65),samO=new Card(OFF,1.6),co1=new Card(OFF,1.6),co2=new Card(OFF,1.55);
 const ol=(t,c,b,W=1.2,fs=80)=>label3(OFF,t,{col:c,bg:b,fs,W,w:1024,h:170});
 const o300=ol('300-ДІҢ 1-І','#16141b','#ffd23f',.95,84),oMis=ol('ОЛАР ҚАТЕЛЕСТІ','#fff','#e2453c',1.4),oFind=ol('БІЛІП ҚОЯДЫ...','#fff','#7a5cc8',1.3),
- oEasy=ol('МАҒАН ОҢАЙ = БӘРІНЕ ОҢАЙ?','#16141b','#fff',1.9,60),oBack=ol('СЕНІҢ САХНА АРТЫҢ','#fff','#7a7f8c',1.4),oHigh=ol('ОЛАРДЫҢ ҮЗДІК СӘТТЕРІ','#16141b','#ffd23f',1.6,70),
+ oEasy=ol('МАҒАН ОҢАЙ = БӘРІНЕ ОҢАЙ?','#16141b','#fff',1.9,60),oBack=ol('СЕНІҢ ІШКІ ЖАҒЫҢ','#fff','#7a7f8c',1.4),oHigh=ol('ОЛАРДЫҢ СЫРТЫ','#16141b','#ffd23f',1.6,70),
  oBel=ol('МЕН МҰНДА ЛАЙЫҚПЫН БА?','#fff','#7a5cc8',1.6,70),oAsk=ol('СҰРАҚ ҚОЯДЫ ✓','#16141b','#9be37a',1.3),oEsc=ol('ӘРЕҢ ҚҰТЫЛДЫ...','#fff','#16141b',1.4),oTy=ol('«РАХМЕТ.»','#16141b','#9be37a',1.1,90);
 const offQ=[0,1,2].map(()=>iconCard(OFF,'qm',.4));
 
@@ -43,18 +43,18 @@ const offQ=[0,1,2].map(()=>iconCard(OFF,'qm',.4));
 const tl6=(t,c,b,W=1.3)=>label3(TIT,t,{col:c,bg:b,fs:80,W,w:1024,h:170});
 const typeL=[tl6('99% = СӘТСІЗДІК','#fff','#e2453c',1.5),tl6('ТАҒЫ БІР КУРС...','#16141b','#7ad3ff',1.4),tl6('БІРДЕН ШЫҚСЫН!','#16141b','#ffd23f',1.4),tl6('ӨЗІМ ІСТЕЙМІН','#fff','#16141b',1.4),tl6('БӘРІНЕ ИӘ!','#fff','#e2453c',1.2)];
 const paddleL=label3(CAFE,'БӘРІ ЕСКЕК ЕСІП ЖҮР',{col:'#16141b',bg:'#7ad3ff',fs:72,W:1.5,w:1024,h:160}),meTooL=label3(CAFE,'МЕН ДЕ!',{col:'#16141b',bg:'#ffd23f',fs:100,W:.9,w:768,h:190});
-const evL6=label3(JAR,'ДӘЛЕЛДЕР',{col:'#fff',bg:'#2f6fd6',fs:90,W:.95,w:768,h:180}),belL=label3(JAR,'МЕН ОСЫНДА ЛАЙЫҚПЫН',{col:'#16141b',bg:'#9be37a',fs:72,W:1.5,w:1024,h:170});
+const evL6=label3(JAR,'ЖЕТІСТІКТЕР',{col:'#fff',bg:'#2f6fd6',fs:90,W:.95,w:768,h:180}),belL=label3(JAR,'МЕН ОСЫНДА ЛАЙЫҚПЫН',{col:'#16141b',bg:'#9be37a',fs:72,W:1.5,w:1024,h:170});
 const winL=['ЖҰМЫСҚА АЛЫНДЫМ','МӘСЕЛЕНІ ШЕШТІМ','«РАХМЕТ!»'].map((t,i)=>label3(JAR,t,{col:'#16141b',bg:['#ffd23f','#7ad3ff','#ff8fc4'][i],fs:70,W:1.0,w:1024,h:160}));
 const growL=label3(PRK,'АЛАЯҚ СЕЗІНУ = ӨСІП ЖАТЫРСЫҢ',{col:'#16141b',bg:'#9be37a',fs:56,W:2.0,w:1024,h:140});
 
 // ---------- class board ----------
 function board6(key){if(board.key===key)return;board.key=key;const x=board.x;x.fillStyle='#fbfbf8';x.fillRect(0,0,1024,512);x.strokeStyle='#8a5a3a';x.lineWidth=24;x.strokeRect(0,0,1024,512);x.textAlign='center';
- const B={study:[['ИМПОСТОР ФЕНОМЕНІ',66,'#2f6fd6',150],['Клэнс пен Аймс · 1978',48,'#e2453c',240],['150+ табысты әйел',48,'#16141b',330]],
-  said:[['«МЕН ОНША АҚЫЛДЫ ЕМЕСПІН»',56,'#16141b',170],['«БӘРІН АЛДАДЫМ»',62,'#e2453c',280],['«БҰЛ ҚАТЕЛІК»',62,'#16141b',390]],
-  name:[['ИМПОСТОР',110,'#2f6fd6',200],['СИНДРОМЫ',110,'#e2453c',330]],
-  def:[['АУРУ ЕМЕС',70,'#2e9e6b',170],['ОЙЛАУ ҮЛГІСІ',70,'#16141b',280],['«менің табысым шынайы емес»',48,'#e2453c',380]],
+ const B={study:[['АЛАЯҚ СЕЗІМІ',72,'#2f6fd6',150],['алғашқы зерттеу',48,'#e2453c',240],['150+ табысты әйел',48,'#16141b',330]],
+  said:[['«МЕН ОНША АҚЫЛДЫ ЕМЕСПІН»',56,'#16141b',170],['«БӘРІН АЛДАП ЖҮРМІН»',58,'#e2453c',280],['«МЕНІ ҚАТЕЛЕСІП АЛҒАН»',56,'#16141b',390]],
+  name:[['ИМПОСТОР',110,'#2f6fd6',200],['= АЛАЯҚ',110,'#e2453c',330]],
+  def:[['АУРУ ЕМЕС',70,'#2e9e6b',170],['ОЙДЫҢ ӘДЕТІ',70,'#16141b',280],['«жетістігім шын емес»',52,'#e2453c',380]],
   praise:[['«СЕН ҚАНДАЙ АҚЫЛДЫСЫҢ!»',58,'#e2453c',190],['vs',48,'#888',270],['«ҚАНДАЙ ЖАҚСЫ ТЫРЫСТЫҢ!»',58,'#2e9e6b',360]],
-  choice:[['КЕЛЕСІ ЖҰМБАҚ?',72,'#16141b',150],['«АҚЫЛДЫЛАР» → ОҢАЙЫН 😌',52,'#e2453c',270],['«ЕҢБЕКҚОРЛАР» → ҚИЫНЫН 💪',52,'#2e9e6b',370]],
+  choice:[['КЕЛЕСІ ЖҰМБАҚ?',72,'#16141b',150],['«АҚЫЛДЫСЫҢ» → ОҢАЙЫН 😌',52,'#e2453c',270],['«ТЫРЫСТЫҢ» → ҚИЫНЫН 💪',52,'#2e9e6b',370]],
   yet:[['ІСТЕЙ АЛМАЙМЫН',86,'#16141b',220],['...ӘЗІРГЕ.',110,'#2e9e6b',380]]}[key];
  B.forEach(([t,s,c,y])=>{x.fillStyle=c;x.font=`900 ${s}px Mont`;x.fillText(t.replace(/ [😌💪]/u,''),512,y)});board.t.needsUpdate=true}
 
@@ -62,13 +62,13 @@ function board6(key){if(board.key===key)return;board.key=key;const x=board.x;x.f
 Object.assign(SCREENS,{
  evid:x=>{x.fillStyle='#fffdf4';x.fillRect(40,40,944,520);scrText(x,[['ЖАҢА ДӘЛЕЛ',70,'#16141b',170],['презентация: ТАМАША ✓',52,'#2e9e6b',290],['бәрі қол соқты ✓',54,'#2e9e6b',380]])},
  luck:x=>{x.fillStyle='#3a2a10';x.fillRect(0,0,1024,600);scrText(x,[['ПАПКА:',64,'#fff',220],['СӘТТІЛІК',130,'#ffd23f',390]])},
- attr:x=>{x.fillStyle='#fffdf4';x.fillRect(40,40,944,520);scrText(x,[['АТРИБУЦИЯ',64,'#16141b',140],['ТАБЫС → СӘТТІЛІК',70,'#7a7f8c',290],['СӘТСІЗДІК → ӨЗІМ',70,'#e2453c',410]])},
+ attr:x=>{x.fillStyle='#fffdf4';x.fillRect(40,40,944,520);scrText(x,[['МӘСЕЛЕ ОСЫНДА',64,'#16141b',140],['ЖАҚСЫ → «ЖОЛЫМ БОЛДЫ»',60,'#7a7f8c',290],['НАШАР → «ӨЗІМ КІНӘЛІ»',60,'#e2453c',410]])},
  expose:x=>{x.fillStyle='#5a0a0a';x.fillRect(0,0,1024,600);scrText(x,[['⚠ ӘШКЕРЕ БОЛУ ҚАУПІ',64,'#fff',250],['«СӘТТІЛІК» ЖЕҢІСТЕРІ: 12',52,'#ffd23f',360]])},
 });
 
 // ---------- DOM overlays ----------
 const cyc=mk('position:absolute;left:50%;top:80px;width:880px;height:880px;margin-left:-440px;opacity:0;font-family:Pop;font-weight:800');
-const CY=[['ЖАҢА ТАПСЫРМА','#7ad3ff'],['ҮРЕЙ','#e2453c'],['ТЫМ КӨП ДАЙЫНДАЛУ<br>не СОЗБАҚТАУ','#ffd23f'],['ТАБЫС!','#9be37a'],['«ЖОЛЫМ БОЛДЫ»<br>«ТЫМ КӨП ЕҢБЕКТЕНДІМ»','#ff8fc4']];
+const CY=[['ЖАҢА ІС','#7ad3ff'],['УАЙЫМ','#e2453c'],['ТЫМ КӨП ДАЙЫНДАЛУ<br>не СОЗУ','#ffd23f'],['ЖЕТІСТІК!','#9be37a'],['«ЖОЛЫМ БОЛДЫ»<br>«ТЫМ КӨП ЕҢБЕКТЕНДІМ»','#ff8fc4']];
 cyc.innerHTML=`<svg width="880" height="880" style="position:absolute;left:0;top:0"><circle cx="440" cy="440" r="300" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="10" stroke-dasharray="26 18"/><circle class="dot" r="20" fill="#ffd23f" stroke="#16141b" stroke-width="5"/></svg>`+
  CY.map(([t,c],i)=>{const a=-Math.PI/2+i*2*Math.PI/5;return `<div class="nd" style="position:absolute;left:${440+Math.cos(a)*300-150}px;top:${440+Math.sin(a)*300-60}px;width:300px;height:120px;display:flex;align-items:center;justify-content:center;text-align:center;background:#16141b;border:6px solid ${c};color:${c};border-radius:24px;font-size:32px;line-height:1.1">${t}</div>`}).join('');
 const ppl=mk('position:absolute;left:50%;top:430px;width:1300px;margin-left:-650px;display:flex;justify-content:center;gap:14px;opacity:0',
@@ -80,7 +80,7 @@ function duckSVG(t,n,cut){const W=1500,H=700,wl=cut?330:470;let s=`<svg width="$
   if(cut){for(const [dx,ph] of [[-30,0],[30,Math.PI]]){const a=Math.sin(t*16+ph+j)*40;s+=`<g transform="translate(${dx} 40) rotate(${a.toFixed(1)})"><path d="M0 0 L0 110" stroke="#f2a33a" stroke-width="12"/><path d="M-30 110 L30 110 L0 150Z" fill="#f2a33a" stroke="#16141b" stroke-width="5"/></g>`}
    for(let b=0;b<3;b++){const q=((t*1.2+b*.33+j*.2)%1);s+=`<circle cx="${Math.sin(b*3+t)*40}" cy="${170-q*160}" r="${8+b*3}" fill="none" stroke="#fff" stroke-width="3" opacity="${1-q}"/>`}}
   s+=`<ellipse cx="0" cy="0" rx="120" ry="60" fill="#fff" stroke="#16141b" stroke-width="7"/><path d="M-120 -10 q-40 -40 -10 -40 q20 10 30 30z" fill="#fff" stroke="#16141b" stroke-width="6"/><circle cx="90" cy="-80" r="52" fill="#fff" stroke="#16141b" stroke-width="7"/><path d="M136 -82 q40 6 40 14 q-14 10 -40 6z" fill="#f2a33a" stroke="#16141b" stroke-width="5"/><path d="M84 -90 q10 -8 20 0" stroke="#16141b" stroke-width="6" fill="none"/><path d="M-60 -6 q50 30 100 0" stroke="#16141b" stroke-width="5" fill="none"/></g>`});
- s+=`<text x="40" y="70" font-family="Pop" font-weight="800" font-size="46" fill="#16141b">ҮСТІНДЕ: САБЫР 😌</text>`;if(cut)s+=`<text x="40" y="${H-40}" font-family="Pop" font-weight="800" font-size="46" fill="#fff">АСТЫНДА: ҮРЕЙ!</text>`;return s+'</svg>'}
+ s+=`<text x="40" y="70" font-family="Pop" font-weight="800" font-size="46" fill="#16141b">СЫРТЫ: ТЫНЫШ 😌</text>`;if(cut)s+=`<text x="40" y="${H-40}" font-family="Pop" font-weight="800" font-size="46" fill="#fff">АСТЫ: ҚИНАЛЫП ЖАТЫР!</text>`;return s+'</svg>'}
 const bar6=mk('position:absolute;right:120px;top:180px;width:620px;background:rgba(10,12,30,.88);border-radius:26px;padding:30px;font-family:Pop;font-weight:800;color:#fff;opacity:0',
  '<div class="lb" style="font-size:38px;margin-bottom:18px">презентация_СОҢҒЫ.ppt</div><div style="height:50px;background:#333;border-radius:25px;overflow:hidden"><div class="ff" style="height:100%;width:0;background:#9be37a"></div></div><div class="pc" style="font-size:44px;margin-top:16px;color:#ffd23f"></div>');
 const hrs=mk('position:absolute;left:70px;top:150px;font-family:"DejaVu Sans Mono",monospace;font-weight:bold;font-size:80px;color:#ffd23f;background:rgba(10,12,30,.82);padding:16px 36px;border-radius:24px;opacity:0');
@@ -193,7 +193,7 @@ window.frame=async function(t){await bigPanelP;await arcPanelP;await pbP;await h
  // ================= PARK: duck + growth =================
  if(sn.startsWith('why_duck')){scene=PRK;pHmm.g.visible=true;pHmm.g.position.set(-.3,0,.8);draws.push(pHmm.draw(G({face:1,mouth:'smile',eyes:'open',look:[1,0],arms:[[-20,30],[20,-30]]})));autoCam(t,S,V(-.3,1.0,.8),3.6);
   dkA=sn==='why_duck'?clamp((k-1.2)/.4):1;duck.innerHTML=duckSVG(t,sn==='why_duck3'?3:1,sn!=='why_duck'&&!(sn==='why_duck2'&&t<wt(S.i,'under')));
-  if(sn==='why_duck3'){const w=wt(S.i,'pluralistic');if(t>w){const lb=duck.querySelector('svg');lb.insertAdjacentHTML('beforeend',`<rect x="330" y="560" width="840" height="100" rx="20" fill="#ffd23f" stroke="#16141b" stroke-width="5"/><text x="750" y="628" text-anchor="middle" font-family="Pop" font-weight="800" font-size="50" fill="#16141b">ПЛЮРАЛИСТІК БІЛМЕСТІК</text>`)}}}
+  if(sn==='why_duck3'){const w=wt(S.i,'pluralistic');if(t>w){const lb=duck.querySelector('svg');lb.insertAdjacentHTML('beforeend',`<rect x="330" y="560" width="840" height="100" rx="20" fill="#ffd23f" stroke="#16141b" stroke-width="5"/><text x="750" y="628" text-anchor="middle" font-family="Pop" font-weight="800" font-size="50" fill="#16141b">ӘРКІМ «ТЕК МЕН» ДЕП ОЙЛАЙДЫ</text>`)}}}
  if(sn==='good_grow'){scene=PRK;pHmm.g.visible=true;pHmm.g.position.set(-.4,0,.6);plant.visible=true;const g=clamp(k/(D*.85));plant.position.set(.5,0,.5);plant.scale.set(1.4,Math.max(.05,g)*1.4,1.4);leaves.forEach((l,i)=>l.scale.setScalar(clamp(g*4-i)));flower.scale.setScalar(clamp(g*4-3));
   draws.push(pHmm.draw(G({face:1,mouth:'grin',eyes:'happy',look:[1,-.4],arms:[[-20,30],[120,-30]]})));show(growL,k>D*.6,V(0,2.4,.5),.8*back(clamp((k-D*.6)/.3)));autoCam(t,S,V(0,1.2,.5),3.2)}
  // ================= TITLE-STYLE =================
@@ -233,10 +233,10 @@ window.frame=async function(t){await bigPanelP;await arcPanelP;await pbP;await h
  const cr=$('corner');if(ex.corner){cr.textContent=ex.corner;const prevSame=L[S.i-1]&&L[S.i-1].ex&&L[S.i-1].ex.corner===ex.corner;cr.style.opacity=prevSame?1:clamp(k/.3);cr.style.transform=`translateX(${prevSame?0:lerp(-40,0,eo(clamp(k/.3)))}px)`}else cr.style.opacity=0;
  const sb=$('stat');const stt=(l1,l2,v1,v2,p1,p2,w1,w2)=>{sb.style.opacity=1;const r1=$('st1'),r2=$('st2');r1.querySelector('.lb').textContent=l1;r2.querySelector('.lb').textContent=l2;const g1=clamp((t-w1+.2)/1.0),g2=clamp((t-w2+.1)/1.0);
   r1.style.opacity=clamp((t-w1+.4)/.3);r1.querySelector('.ff').style.width=(v1*eo(g1))+'%';r1.querySelector('.pc').textContent=p1;r2.style.opacity=clamp((t-w2+.3)/.3);r2.querySelector('.ff').style.width=(v2*eo(g2))+'%';r2.querySelector('.pc').textContent=p2};
- if(sn==='why_dk2')stt('НАҚТЫ НӘТИЖЕ','ӨЗ БАҒАСЫ',86,62,'ҮЗДІК 14%','ОРТАШАДАН ЖОҒАРЫ?',wt(S.i,'top'),wt(S.i,'guessed'));
- else if(sn==='good_study')stt('ИМПОСТОР ОЙЛАРЫ БАР','ИМПОСТОР ОЙЛАРЫ ЖОҚ',80,60,'ЖАҚСЫРАҚ БАҒАЛАНДЫ','',wt(S.i,'coworkers'),wt(S.i,'better'));
+ if(sn==='why_dk2')stt('НАҚТЫ НӘТИЖЕ','ӨЗ БАҒАСЫ',86,62,'ЕҢ АЛДЫҢҒЫ','«ОРТАША»?',wt(S.i,'top'),wt(S.i,'guessed'));
+ else if(sn==='good_study')stt('АЛАЯҚ СЕЗІНЕТІНДЕР','БАСҚАЛАР',80,60,'ЖАҚСЫРАҚ БАҒАЛАНДЫ','',wt(S.i,'coworkers'),wt(S.i,'better'));
  else sb.style.opacity=0;
- const rc=$('recap');if(sn==='recap'||sn==='recap2'){const items=sn==='recap'?[['ТАБЫС «ШЫНАЙЫ ЕМЕС» СИЯҚТЫ','real'],['ИМПОСТОР ЦИКЛІ','cycle'],['ЖЕҢІС = «СӘТТІЛІК»','luck'],['МАМАНДАР ӨЗІН КЕМ БАҒАЛАЙДЫ','underestimate'],['БӘРІ ЕСКЕГІН ЖАСЫРАДЫ','paddling']]:[['ДАУЫСТАП АЙТ','say'],['ДӘЛЕЛ БАНКАСЫН ЖИНА','jar'],['«ЖОЛЫМ БОЛДЫ» ДЕМЕ','luck'],['«ЖЕТКІЛІКТІ» ДЕЙ БІЛ','enough'],['«ӘЗІРГЕ» СӨЗІН ҚОС','yet']];
+ const rc=$('recap');if(sn==='recap'||sn==='recap2'){const items=sn==='recap'?[['ЖЕТІСТІК «ШЫН ЕМЕС» СИЯҚТЫ','real'],['ТҰЙЫҚ ШЕҢБЕР','cycle'],['ЖЕҢІС = «СӘТТІЛІК»','luck'],['БІЛІМДІЛЕР ӨЗІН КЕМ САНАЙДЫ','underestimate'],['БӘРІ ҚИНАЛҒАНЫН ЖАСЫРАДЫ','paddling']]:[['БІРЕУГЕ АЙТ','say'],['ЖЕТІСТІК БАНКАСЫ','jar'],['«ЖОЛЫМ БОЛДЫ» ДЕМЕ','luck'],['«ЖЕТЕДІ» ДЕЙ БІЛ','enough'],['«ӘЗІРГЕ» СӨЗІН ҚОС','yet']];
   const key=items.map(x=>x[0]).join();if(rc.dataset.k!==key){rc.dataset.k=key;rc.innerHTML=items.map(([x],i)=>`<div class="it"><b>${sn==='recap2'?i+1:'✓'}</b>${x}</div>`).join('')}
   rc.style.opacity=1;rc.style.left='62%';rc.style.width='1100px';rc.querySelectorAll('.it').forEach((el,i)=>{el.style.fontSize='42px';const w=wt(S.i,items[i][1]);const a=clamp((t-w+.2)/.3);el.style.opacity=a;el.style.transform=`translateX(${(1-eo(a))*-80}px)`})}else rc.style.opacity=0;
  const sbb=$('subs2');if(sn==='outro'){const a=clamp(k/.4);sbb.style.opacity=a;const cl=k>2.2;sbb.querySelector('.btn').className='btn'+(cl?' on':'');sbb.querySelector('.btn').innerHTML=cl?'✓ ЖАЗЫЛДЫҢЫЗ':'🔔 ЖАЗЫЛУ';
@@ -245,10 +245,10 @@ window.frame=async function(t){await bigPanelP;await arcPanelP;await pbP;await h
  const quote=(html,top=150,fs=70)=>{b3.style.opacity=clamp((k-.3)/.4);b3.innerHTML=html;b3.style.fontSize=fs+'px';b3.style.top=top+'px';b3.style.left='560px';b3.style.right='40px';b3.style.textAlign='left';b3.style.transform='none';b3.style.background='rgba(10,12,30,.82)';b3.style.padding='30px 40px';b3.style.borderRadius='24px'};
  if(sn==='tricks'){resetB();const w=wt(S.i,'5');const a=clamp((t-w)/.25);b3.style.opacity=a;b3.textContent='5 ӘДІС';b3.style.fontSize='220px';b3.style.transform=`scale(${lerp(.4,1,back(a)).toFixed(3)})`;b3.style.top='170px'}
  else if(sn==='stat70'){resetB();const w=wt(S.i,'70');const a=clamp((t-w)/.25);b3.style.opacity=a;b3.innerHTML='~70%<div style="font-size:50px;margin-top:-20px">БІР РЕТ БОЛСА ДА СЕЗІНЕДІ</div>';b3.style.fontSize='190px';b3.style.top='110px';b3.style.transform=`scale(${lerp(.4,1,back(a)).toFixed(3)})`}
- else if(sn==='quote_maya')quote('«Мен он бір кітап жаздым, бірақ әр жолы ойлаймын: <span style=\'color:#ffd23f\'>ой-ой, қазір олар мені әшкерелейді</span>.»<div style="font-size:40px;margin-top:20px;color:#bbb">— Майя Энджелоу</div>',140,56);
+ else if(sn==='quote_maya')quote('«Мен он бір кітап жаздым, бірақ әр жолы ойлаймын: <span style=\'color:#ffd23f\'>ой-ой, қазір олар мені әшкерелейді</span>.»<div style="font-size:40px;margin-top:20px;color:#bbb">— Майя Энджелоу, жазушы</div>',140,56);
  else if(sn==='quote_ein')quote('«...Өзімді <span style=\'color:#ffd23f\'>еріксіз алаяқ</span> сияқты сезінемін.»<div style="font-size:40px;margin-top:20px;color:#bbb">— Альберт Эйнштейн</div>',160,58);
  else if(sn==='quote_end')quote('Сезім —<br>шындық <span style=\'color:#e2453c\'>емес</span>.',200);
- else if(sn==='why_dk')quote('Даннинг-Крюгердің<br><span style=\'color:#ffd23f\'>екінші жағы бар</span>',210);
+ else if(sn==='why_dk')quote('Көп білген сайын<br><span style=\'color:#ffd23f\'>өзіңді кем санайсың</span>',200);
  else if(sn==='why_kids')quote('Бала кезіңде<br>сені қалай <span style=\'color:#ffd23f\'>мақтады</span>?',210);
  else if(sn==='why_kids4')quote('«Ақылды бала»<br>→ әр қателік<br><span style=\'color:#e2453c\'>дәлел</span> сияқты.',190);
  else if(sn==='bonus')quote('Мақтады ма?<br>Жай ғана айт:<br><span style=\'color:#9be37a\'>«Рахмет.»</span>',190);
