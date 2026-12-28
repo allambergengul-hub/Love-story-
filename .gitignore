@@ -87,3 +87,7 @@ psych-video/ep5/tts/*.wav
 psych-video/ep5/mix.wav
 psych-video/ep5/*.mp4
 tobekoz-video/v3d/_r*.js
+psych-video/ep6/segs/
+psych-video/ep6/tts/*.wav
+psych-video/ep6/mix.wav
+psych-video/ep6/*.mp4
