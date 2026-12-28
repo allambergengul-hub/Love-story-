@@ -98,3 +98,9 @@ psych-video/kz1/mix.wav
 psych-video/kz1/*.mp4
 psych-video/hdri/*.hdr
 psych-video/kz1/tts_raw/
+psych-video/kz2/segs/
+psych-video/kz2/tts/*.wav
+psych-video/kz2/tts_raw/
+psych-video/kz2/mix.wav
+psych-video/kz2/*.mp4
+psych-video/kz2/__pycache__/

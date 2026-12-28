@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:PTS;font-weight:700;src:url(../../fonts/pt-serif-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:PTS;font-weight:700;src:url(../../fonts/pt-serif-cyrillic-700-normal.woff2);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:PTS;font-weight:700;src:url(../../fonts/pt-serif-cyrillic-ext-700-normal.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:PTS;font-weight:700;font-style:italic;src:url(../../fonts/pt-serif-latin-700-italic.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:PTS;font-weight:700;font-style:italic;src:url(../../fonts/pt-serif-cyrillic-700-italic.woff2);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:PTS;font-weight:700;font-style:italic;src:url(../../fonts/pt-serif-cyrillic-ext-700-italic.woff2);unicode-range:U+0460-052F}
+@font-face{font-family:MK;font-weight:800;src:url(../../fonts/montserrat-cyrillic-800-normal.woff2);unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}
+@font-face{font-family:MK;font-weight:800;src:url(../../fonts/montserrat-cyrillic-ext-800-normal.woff2);unicode-range:U+0460-052F}
+
+@font-face{font-family:Play;font-weight:400;src:url(../../fonts/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:Play;font-weight:400;font-style:italic;src:url(../../fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Play;font-weight:700;src:url(../../fonts/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Play;font-weight:700;font-style:italic;src:url(../../fonts/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Play;font-weight:900;src:url(../../fonts/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../../fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:300;src:url(../../fonts/inter-latin-300-normal.woff2)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0a0a0d}
+.edge{position:absolute;inset:0;box-shadow:inset 0 0 0 6px rgba(240,196,106,.0)}
+.abs{position:absolute}
+.h{white-space:nowrap;font-family:Play;color:#f3efe6;line-height:1;letter-spacing:-.5px;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.sc{font-family:MK;font-weight:800;font-weight:600;letter-spacing:7px;font-size:22px;color:#c9a45c}
+.brand{font-family:Inter;font-weight:600;letter-spacing:5px;font-size:15px;color:rgba(243,239,230,.45)}
+.led{font-family:"DejaVu Sans Mono",monospace;font-weight:bold;color:#ff3b30;text-shadow:0 0 12px #ff3b30,0 0 40px rgba(255,40,30,.7)}
+.grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:screen}
+</style><script src="../../proto/guy.js"></script></head><body>
+<div class="abs" style="inset:0;background:#3a1420"></div><svg class="abs" width="1280" height="720" id="sv"></svg>
+<div class="abs h" style="left:600px;top:150px;font-family:PTS;font-size:88px;font-weight:700;line-height:1.05">Анама<br>айтпадым.</div>
+<div class="abs h" style="left:604px;top:350px;font-family:PTS;font-size:72px;font-style:italic;font-weight:700;color:#f0c46a;line-height:1.05">...бөтен адамға<br>бәрін айттым.</div>
+<div class="abs sc" style="left:620px;top:540px;font-size:20px;white-space:nowrap;color:rgba(243,239,230,.75)">«ПОЙЫЗДАҒЫ БЕЙТАНЫС» ЭФФЕКТІСІ</div>
+<script>let s=`<defs><radialGradient id="sp" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".33"/><stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/></radialGradient></defs><ellipse cx="320" cy="400" rx="300" ry="360" fill="url(#sp)"/>`;
+const tea=(p)=>`<g transform="translate(${p[0]} ${p[1]-40}) scale(1.6)"><rect x="-13" y="-22" width="26" height="40" rx="3" fill="#c8731e" stroke="#16141b" stroke-width="3.5"/><path d="M-15 -4 h30 v22 h-30z" fill="#b9b9c4" stroke="#16141b" stroke-width="3.5"/><path d="M15 0 q12 0 12 9 q0 9 -12 9" fill="none" stroke="#16141b" stroke-width="3.5"/><path d="M-6 -34 q6 -8 0 -16 M6 -34 q6 -8 0 -16" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3"/></g>`;
+s+=GUY({x:320,y:760,s:1.38,face:1,arms:[[-30,40],[60,-90]],frontArm:0,hand:(p1,p2)=>tea(p2),mouth:'o',eyes:'open',look:[1,0],shadow:false,shirt:'#1f3b5c'});
+
+document.getElementById('sv').innerHTML=s</script><div class="abs brand" style="left:48px;bottom:38px;font-family:MK;font-weight:800">ХМ. НЕГЕ?</div><svg class="grain" width="1280" height="720"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.3"/></filter><rect width="1280" height="720" filter="url(#g)"/></svg></body></html>
