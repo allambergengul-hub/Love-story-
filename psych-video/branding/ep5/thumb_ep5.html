@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Play;font-weight:400;src:url(../../fonts/playfair-display-latin-400-normal.woff2)}
+@font-face{font-family:Play;font-weight:400;font-style:italic;src:url(../../fonts/playfair-display-latin-400-italic.woff2)}
+@font-face{font-family:Play;font-weight:700;src:url(../../fonts/playfair-display-latin-700-normal.woff2)}
+@font-face{font-family:Play;font-weight:700;font-style:italic;src:url(../../fonts/playfair-display-latin-700-italic.woff2)}
+@font-face{font-family:Play;font-weight:900;src:url(../../fonts/playfair-display-latin-900-normal.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(../../fonts/inter-latin-600-normal.woff2)}
+@font-face{font-family:Inter;font-weight:300;src:url(../../fonts/inter-latin-300-normal.woff2)}
+html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:#0a0a0d}
+.edge{position:absolute;inset:0;box-shadow:inset 0 0 0 6px rgba(240,196,106,.0)}
+.abs{position:absolute}
+.h{white-space:nowrap;font-family:Play;color:#f3efe6;line-height:1;letter-spacing:-.5px;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.sc{font-family:Inter;font-weight:600;letter-spacing:7px;font-size:22px;color:#c9a45c}
+.brand{font-family:Inter;font-weight:600;letter-spacing:5px;font-size:15px;color:rgba(243,239,230,.45)}
+.led{font-family:"DejaVu Sans Mono",monospace;font-weight:bold;color:#ff3b30;text-shadow:0 0 12px #ff3b30,0 0 40px rgba(255,40,30,.7)}
+.grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:screen}
+</style><script src="../../proto/guy.js"></script></head><body>
+<div class="abs" style="inset:0;background:#13233d"></div><svg class="abs" width="1280" height="720" id="sv"></svg>
+<div class="abs h" style="left:640px;top:160px;font-size:112px;font-weight:900;line-height:1">Seen.</div>
+<div class="abs h" style="left:640px;top:280px;font-size:112px;font-weight:900;line-height:1">No reply.</div>
+<div class="abs h" style="left:644px;top:420px;font-size:60px;font-style:italic;font-weight:700;color:#f0c46a;line-height:1.1">...so why do I want<br>them more?</div>
+<script>let s='';
+s+=`<g transform="translate(330 360) rotate(-8)"><rect x="-130" y="-230" width="260" height="470" rx="34" fill="#0b0f18" stroke="#f0c46a" stroke-width="5"/><rect x="-114" y="-212" width="228" height="434" rx="22" fill="#f4f1ea"/>
+<rect x="-70" y="-150" width="170" height="64" rx="26" fill="#2f6fd6"/><text x="15" y="-108" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="26" fill="#fff">hey! :)</text>
+<text x="96" y="-60" text-anchor="end" font-family="Inter,sans-serif" font-weight="800" font-size="30" fill="#e2453c">Seen ✓✓</text>
+<text x="0" y="90" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="120" fill="#c9c4b8">…</text></g>`;
+s+=GUY({x:170,y:720,s:1.25,face:1,arms:[[-20,30],[110,-70]],mouth:'wobble',eyes:'wide',look:[1,-.6],sweat:true,shadow:false});
+document.getElementById('sv').innerHTML=s</script><div class="abs brand" style="left:48px;bottom:38px">HMM. PSYCHOLOGY</div><svg class="grain" width="1280" height="720"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 -.3"/></filter><rect width="1280" height="720" filter="url(#g)"/></svg></body></html>
