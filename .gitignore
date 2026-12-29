@@ -104,3 +104,9 @@ psych-video/kz2/tts_raw/
 psych-video/kz2/mix.wav
 psych-video/kz2/*.mp4
 psych-video/kz2/__pycache__/
+psych-video/kz3/segs/
+psych-video/kz3/tts/*.wav
+psych-video/kz3/tts_raw/
+psych-video/kz3/mix.wav
+psych-video/kz3/*.mp4
+psych-video/kz3/__pycache__/
