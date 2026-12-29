@@ -19,7 +19,7 @@ tail=("await document.fonts.load('700 60px Mont');await document.fonts.load('900
  "await document.fonts.load('900 60px Mont','ӘҚҢӨҰҮІ');await document.fonts.load('800 60px Pop','ӘҚҢӨҰҮІ');await document.fonts.load('700 60px Mont','ӘҚҢӨҰҮІ');\n"
  "await window.frame(0);\ndocument.body.dataset.ready=1;\n</script></body></html>")
 out=hpre+p2pre+fr1+'\n'+fr2+'\n'+open('kz3_sets.js').read()+'\n'+open('kz_real3.js').read()+'\n'+open('kz3_fx.js').read()+'\n'+tail
-R=[("'\"YOU TOO?!\"'","'«СІЗГЕ ДЕ?!»'"),('>"You too!"<','>«Сізге де!»<'),('>"Thanks, Mom!"<','>«Рахмет, апа!»<'),("'\"Hi, I\\'m Alex!\"'","'«Сәлем, мен Әлихан!»'"),
+R=[("x.font=`900 ${sz}px Mont`;x.fillStyle=c||col;x.fillText(t,512,y)","let z=sz;x.font=`900 ${z}px Mont`;while(x.measureText(t).width>900&&z>20){z-=2;x.font=`900 ${z}px Mont`}x.fillStyle=c||col;x.fillText(t,512,y)"),("'\"YOU TOO?!\"'","'«СІЗГЕ ДЕ?!»'"),('>"You too!"<','>«Сізге де!»<'),('>"Thanks, Mom!"<','>«Рахмет, апа!»<'),("'\"Hi, I\\'m Alex!\"'","'«Сәлем, мен Әлихан!»'"),
  ("'2014 · CAFÉ · \"YOU TOO!\"'","'2021 · КАФЕ · «СІЗГЕ ДЕ!»'"),("'5:00 MIN'","'5:00 МИН'"),("'ALARM VOLUME'","'ДАБЫЛ ДЫБЫСЫ'"),("'ALARM: OFF'","'ДАБЫЛ: ӨШІК'"),
  ("'AUTOPILOT: ON'","'АВТОПИЛОТ: ҚОСУЛЫ'"),("'AUTOPILOT'","'АВТОПИЛОТ'"),("'B · E · D'","'ЗАТТАР'"),("'BRAIN HQ'","'МИ ШТАБЫ'"),
  ("'BRAIN.exe  v50,000 BC'","'МИ.exe  б.з.д. 50 000'"),("'Cake  3.5'","'Торт  1200'"),("'Coffee  2.5'","'Кофе  900'"),("'Soup  4.0'","'Сорпа  1800'"),("'Tea  2.0'","'Шай  400'"),

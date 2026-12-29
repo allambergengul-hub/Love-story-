@@ -430,7 +430,7 @@ const papers=[];for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.PlaneGeom
 const SCR_IMG={};
 async function screenDraw(i,key,fn){const s=screens[i];if(s.key===key)return;s.key=key;const x=s.x;x.fillStyle='#0d1030';x.fillRect(0,0,1024,600);await fn(x);s.t.needsUpdate=true}
 let cafeImg=null;
-const scrText=(x,lines,col='#7ad3ff')=>{x.textAlign='center';lines.forEach(([t,sz,c,y])=>{x.font=`900 ${sz}px Mont`;x.fillStyle=c||col;x.fillText(t,512,y)})};
+const scrText=(x,lines,col='#7ad3ff')=>{x.textAlign='center';lines.forEach(([t,sz,c,y])=>{let z=sz;x.font=`900 ${z}px Mont`;while(x.measureText(t).width>900&&z>20){z-=2;x.font=`900 ${z}px Mont`}x.fillStyle=c||col;x.fillText(t,512,y)})};
 const SCREENS={
  logo:x=>{scrText(x,[['МИ ШТАБЫ',120,'#ff8fc4',300],['бәрі қалыпты',40,'#9be37a',390]])},
  cafe:x=>{if(cafeImg)x.drawImage(cafeImg,112,40,800,520);x.fillStyle='#ff2d40';x.font='900 46px Mont';x.fillText('● ҚАЙТАЛАУ',180,570)},
