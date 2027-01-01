@@ -128,3 +128,9 @@ psych-video/kz6/tts_raw/
 psych-video/kz6/mix.wav
 psych-video/kz6/*.mp4
 psych-video/kz6/__pycache__/
+psych-video/kz7/segs/
+psych-video/kz7/tts/*.wav
+psych-video/kz7/tts_raw/
+psych-video/kz7/mix.wav
+psych-video/kz7/*.mp4
+psych-video/kz7/__pycache__/
